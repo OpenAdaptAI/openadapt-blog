@@ -26,3 +26,15 @@ post. Mine it for future posts; see docs/AUTOMATION.md.
 - **Verdict tiers and entity-scoped frames to stop false-stops from unrelated row movement** — Names a real, general trap in write-verification design: a whole-database 'did anything else change' check stops correct writes whenever unrelated rows move for benign reasons (scheduler rows, recomputed totals, per-watcher notifications), which is a non-obvious lesson for anyone building strict read-back verifiers.
   - Missing: No measured false-stop rate before/after (how many of how many runs were wrongly blocked), and no worked example walkthrough -- needs the evidence artifact (openadapt-internal evidence/false-stops-2026-11) turned into citable numbers.
   - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2425
+
+## Scan 2026-11-28
+
+- **Arm A vs Arm B OCR constellation grounder benchmark (#2749)** — A scale-normalized, local, no-egress grounding method resolving duplicate/blank UI fields via OCR constellations is a legitimately hard, general problem with a clean reader takeaway if the benchmark numbers show a surprising gap.
+  - Missing: needs the actual Arm A vs Arm B benchmark results (pass rates, cost/latency) on the EMR fixture and vision_hardening suite
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2749
+- **General four-level on-screen verification ladder (same_screen checks) (#2730, openadapt-ops #392)** — Extends the silent-wrong-action thesis to UIs with no separate post-save screen (grids, toggles, auto-save), which is a real-world gap practitioners hit constantly.
+  - Missing: needs new data showing how often same_screen checks catch or miss errors versus the previously published separate-read numbers; otherwise it's a restatement of the earlier post's thesis
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2730, https://github.com/OpenAdaptAI/openadapt-ops/pull/392
+- **openadapt.wrap 2-line SDK + SimplexTransducer safety stack (#2732, #2735, #2737, #2739, #2744, #2748)** — A general pattern of wrapping any agent/function with commit-boundary protections (WAL, CoW rollback, egress gates) is a broadly applicable idea about safe automation of flaky agents.
+  - Missing: needs a concrete failure story or benchmark showing the wrap catching a specific class of silent failure in practice, with before/after numbers, not just a feature list
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2732, https://github.com/OpenAdaptAI/OpenAdapt/pull/2735, https://github.com/OpenAdaptAI/OpenAdapt/pull/2737, https://github.com/OpenAdaptAI/OpenAdapt/pull/2739, https://github.com/OpenAdaptAI/OpenAdapt/pull/2744, https://github.com/OpenAdaptAI/OpenAdapt/pull/2748
