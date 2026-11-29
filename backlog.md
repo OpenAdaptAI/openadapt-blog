@@ -38,3 +38,15 @@ post. Mine it for future posts; see docs/AUTOMATION.md.
 - **openadapt.wrap 2-line SDK + SimplexTransducer safety stack (#2732, #2735, #2737, #2739, #2744, #2748)** — A general pattern of wrapping any agent/function with commit-boundary protections (WAL, CoW rollback, egress gates) is a broadly applicable idea about safe automation of flaky agents.
   - Missing: needs a concrete failure story or benchmark showing the wrap catching a specific class of silent failure in practice, with before/after numbers, not just a feature list
   - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2732, https://github.com/OpenAdaptAI/OpenAdapt/pull/2735, https://github.com/OpenAdaptAI/OpenAdapt/pull/2737, https://github.com/OpenAdaptAI/OpenAdapt/pull/2739, https://github.com/OpenAdaptAI/OpenAdapt/pull/2744, https://github.com/OpenAdaptAI/OpenAdapt/pull/2748
+
+## Scan 2026-11-29
+
+- **PR #2758: exact closed-loop read-back fix (SequenceMatcher 0.92 threshold let dropped letters like 'Lovelace'→'Lovelce' pass)** — It's a concrete instance of a verifier trusting a fuzzy match and silently accepting wrong data, which is the same class of problem as the published silent-wrong-action study
+  - Missing: This re-applies an already-published thesis to one more component; would need a broader, novel angle (e.g. a survey of how many places in the codebase had similar fuzzy-match fail-opens) or new data to stand alone
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2758
+- **PR #2757/#2755: ConstellationGrounder + Set-of-Mark bakeoff reaching 0 wrong clicks across benchmarks** — A '0 wrong clicks' claim across multiple arms is the kind of surprising-result-with-data that could anchor a post about how grounding actually gets made reliable
+  - Missing: Needs the actual bakeoff numbers/table (run counts, cost, arm-by-arm comparison) pulled out and presented; currently only described qualitatively in PR text
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2757, https://github.com/OpenAdaptAI/OpenAdapt/pull/2755, https://github.com/OpenAdaptAI/OpenAdapt/pull/2751
+- **PR #2753/#2765: 'living program' coincidence pruning preventing wrong-row/wrong-patient clicks across repeated runs** — Describes a general trap (icon-only row actions losing identity when adjacent constant columns look like labels) that could illuminate a broader lesson about automation generalizing across runs
+  - Missing: Needs a concrete before/after example or screenshot showing the wrong-patient click prevented, plus data on how often this would have misfired in practice
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2753, https://github.com/OpenAdaptAI/OpenAdapt/pull/2765, https://github.com/OpenAdaptAI/OpenAdapt/pull/2761
