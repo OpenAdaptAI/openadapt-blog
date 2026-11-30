@@ -127,7 +127,7 @@ the machine, and accepted the fix only after a live check passed. All 60 then pa
 
     safe_agent = openadapt.wrap(your_agent, wal=WriteAheadSagaLog("session.wal"))
 
-To run the local demo without an API key: `uvx --python 3.12 openadapt@latest quickstart`.
+To run the local demo without an API key: `uvx --python 3.12 openadapt@latest quickstart --no-break`.
 
 - Paper: [arXiv:[ARXIV_ID]](https://arxiv.org/abs/[ARXIV_ID])
 - Runtime (MIT): [github.com/OpenAdaptAI/OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt)
