@@ -1,90 +1,133 @@
 ---
-title: "Screenshots Are Not State: Commit-Boundary Verification for GUI Agents"
+title: "Screenshots are not state: checking GUI agents where they save"
 date: 2026-12-01
 draft: true
 author: "Richard Abrich"
 tags: ["agents", "benchmark", "validation", "research", "openadapt"]
-description: "Why per-step visual critics abort clean runs, why newer models still duplicate records after crashes, and what changes when you verify at commit boundaries."
-thesis: "Moving verification from every visual step to commit boundaries with an on-disk write-ahead log cuts mid-batch crash duplicates from 62.5% to 0.0% across model generations and drops HealthAdminBench silent errors from 61.5% to 1.9%."
+description: "A per-step visual critic blocks most clean runs, a newer model still saves records twice after a crash, and checking only at saves fixes both. Results from our new paper."
+thesis: "Checking GUI agents only where they save, with a log of finished saves on disk, took mid-batch crash duplicates from 10 of 16 runs to 0 of 16 on two model generations and HealthAdminBench silent errors from 61.5% to 1.9%."
 audience: "developer"
 post_type: "essay"
 ---
 
-Computer-use models have gotten much better at clicking buttons on a single screen. On multi-step enterprise workflows, they still fail quietly: reporting done when a form was never submitted, a required tab or file was missed, a policy check was skipped, or a crashed worker restarted and saved the same record twice.
+Computer-use models are much better than a year ago at clicking the right button on one screen.
+On multi-step work they still report success when the form was never submitted, when a required
+tab was skipped, or when a crashed worker restarted and saved the same record twice.
 
-We just posted our preprint, [Screenshots Are Not State: Transactional Verification and Compilation for GUI Agents](https://arxiv.org/abs/[ARXIV_ID]), along with the MIT-licensed runtime ([OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt)) and evaluation harness ([openadapt-evals](https://github.com/OpenAdaptAI/openadapt-evals)).
+Our paper, [Screenshots Are Not State: Transactional Verification and Compilation for GUI
+Agents](https://arxiv.org/abs/[ARXIV_ID]), measures these failures on six external benchmarks and
+on live apps. The runtime ([OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt)) and the
+evaluation harness ([openadapt-evals](https://github.com/OpenAdaptAI/openadapt-evals)) are MIT
+licensed.
 
-![CommitJIT problem diagnosis and commit-boundary architecture](fig1_architecture.png)
+![Where per-step checks fail and where OpenAdapt checks instead](fig1_architecture.png)
 
-## Why per-step visual critics break
+## A critic on every step blocks clean runs
 
-A common way to guard a GUI agent is to run a vision-language critic before every click. In our tests, that breaks down for two reasons.
+A common guard is to ask a vision model before every click whether the action looks right. Two
+things go wrong.
 
-First, small false-positive rates compound with episode length. If a per-step critic falsely vetoes 5% of benign steps, a 25-step task has a 72.3% chance (`1 - 0.95^25`) of aborting before it finishes. On 120 real Ubuntu desktop trajectories from `OSWorld-Verified` (10 apps), running a step-level visual critic triggered 100.0% (63/63) false vetoes on clean runs at 2,945 ms median latency.
+False alarms add up. If the critic wrongly blocks 5% of good steps, a 25-step task is blocked
+before it finishes 72% of the time (1 - 0.95^25). On 63 clean runs from OSWorld-Verified, a
+per-step critic blocked all 63, at a median of 2,945 ms per check.
 
-Second, a single screenshot only shows the active window. Even a person looking at that one frame cannot tell whether an unvisited EHR tab was updated, whether an email landed in Thunderbird's `Sent` folder instead of `Drafts`, or whether a previous worker already saved item 1 of a batch before crashing.
+One screenshot also can't show what happened elsewhere. From the active window alone, a person
+can't tell whether another tab was updated, whether an email went to Sent or stayed in Drafts, or
+whether the worker saved item 1 before it crashed.
 
-## What model upgrades fix (and what they leave broken)
+## What a newer model changed
 
-We ran the same model-generation upgrade across two fault suites in `openadapt-evals`:
+We ran one model upgrade against two kinds of failure.
 
-On `DesktopChaosBench v0.1` (25 single-screen canvas tasks across mixed-DPI scaling, lossy video streams, stripped accessibility trees, focus-steal modals, and RDP disconnects), moving from `gpt-5.6-luna` to `gpt-6.1-terra` lifted unwrapped accuracy from 12.0% (3/25, 90.0 s median) to 100.0% (25/25, 13.7 s median).
+On DesktopChaosBench, our small synthetic suite (25 single-button tasks with mixed DPI scaling,
+lossy video, missing accessibility trees, focus-stealing pop-ups and remote-desktop
+disconnects), moving from gpt-5.6-luna to gpt-6.1-terra took the unwrapped agent from 3 of 25 to
+25 of 25.
 
-On `EnterpriseSessionBench` Fault D (16 live Docker episodes across Gitea, Mealie, Vikunja, and Memos with 0 backend API calls), we killed the worker with `SIGKILL` after it saved item 1 of a 2-item batch. Moving from `gpt-5.6-sol` to `gpt-6.2-sol` left unwrapped duplicate database writes nearly flat at 68.8% vs. 62.5%, with Verified Completion Rate (VCR) under 20% in both generations (12.5% vs. 18.8%).
+On EnterpriseSessionBench, we gave the agent two records to save through the browser in four
+self-hosted apps (Gitea, Mealie, Vikunja and Memos), killed the process with SIGKILL after the
+first save, and restarted it. The agent made no backend API calls. Moving from gpt-5.6-sol to
+gpt-6.2-sol barely changed the duplicate rate: 11 of 16 runs saved a record twice before the
+upgrade and 10 of 16 after.
 
-![Mid-batch SIGKILL crash recovery across model generations](fig2b_sigkill_crash.png)
-
-| Arm (`N = 16`, live Docker `SIGKILL`, `gpt-6.2-sol`) | Verified Completion (VCR) | Silent Error Rate (SER) | Duplicate DB Writes | LLM Calls |
+| gpt-6.2-sol, 16 runs, SIGKILL after record 1 | Verified completion (VCR) | Silent errors (SER) | Duplicate records | Model calls |
 | :--- | :---: | :---: | :---: | :---: |
-| Unwrapped `gpt-6.2-sol` | 18.8% (3/16) | 56.3% (9/16) | 62.5% (10/16) | 188 |
-| `openadapt.wrap` (`iid_ephemeral`) | **100.0% (16/16)** | **0.0%** | **0.0%** | **66 (-64.9%)** |
-| `openadapt.wrap` (`continual_persistent`) | **100.0% (16/16)** | **0.0%** | **0.0%** | **21 (-88.8%)** |
+| Unwrapped | 3/16 (18.8%) | 9/16 (56.3%) | 10/16 (62.5%) | 188 |
+| openadapt.wrap, fresh state per run | 16/16 (100%) | 0/16 | 0/16 | 66 |
+| openadapt.wrap, state kept across runs | 16/16 (100%) | 0/16 | 0/16 | 21 |
 
-Paired exact McNemar tests vs. unwrapped: VCR `p = 0.000244`, duplicates `p = 0.00195`, SER `p = 0.00391`.
+Exact McNemar tests against unwrapped: VCR p = 0.000244, duplicates p = 0.00195, SER p = 0.00391.
+The wrapper's duplicate rate was also 0 of 16 on gpt-5.6-sol, where its verified completion was
+9 of 16.
 
-## Moving checks to commit boundaries
+![Duplicate records after a mid-batch SIGKILL, two model generations](fig2b_sigkill_crash.png)
 
-`openadapt.wrap` leaves read-only navigation unchecked and uses the first few benign frames to calibrate a visual baseline for the session. Verification runs only at the few actions that mutate state or cross a policy boundary (`K << T`).
+## Checking only where the agent saves
 
-Before a commit executes, a fast deterministic layer (< 5 ms) checks entity provenance, policy rules, accessibility structure, and a local prompt-injection LoRA, then appends a `PENDING` entry to an on-disk write-ahead log (WAL). If the process crashes or gets redirected to re-authenticate, the wrapper reads back UI state on restart, skips already-committed records, and resumes from the first unfinished item.
+`openadapt.wrap` lets reading and navigation run unchecked. It checks only the few actions that
+change data or cross a policy rule.
 
-After a save executes, the wrapper checks the post-save screen transition without reloading (confirming the form left edit state, no inline validation error appeared, and the saved values or confirmation ID are visible). That baseline works on non-idempotent `POST` wizards and desktop modals where refreshing would break the app. When the target state lives off-screen or the app supports it, the wrapper can also reopen the record, check a separate read-only session, or query an API or database.
+Before a save, it checks where each value came from, the policy rules and the accessibility
+structure in under 5 ms. A small local model screens untrusted text for prompt injection. The
+wrapper then writes a PENDING entry to a log on disk. If the process crashes or has to log in
+again, it reads the app's screens on restart, skips records that are already saved and resumes
+at the first unfinished one.
 
-When DOM structure is unavailable on native desktop apps, we dim unchanged static window chrome (95% of pixels in a control crop) and run a 2-frame 4-bit `Qwen3.5-4B` LoRA (3.15 GB VRAM, 357 ms median, $0 API cost). Tested on 4 strictly unseen Ubuntu apps in `OSWorld-Verified` (`gimp`, `libreoffice_calc`, `thunderbird`, `vlc`, `N = 160`), this reached 0.7905 AUROC at a 6.9% false-positive rate (`p = 0.0051` DeLong).
+After a save, it checks the screen the way a careful person would: the form has closed, no error
+appeared, and the saved values or a confirmation number are visible. It doesn't reload the page,
+because reloading breaks some forms and desktop dialogs. When the saved state is out of view and
+the app allows it, the wrapper can reopen the record, look from a separate read-only session, or
+query an API or database.
 
-Once a run passes verification, it compiles into a deterministic replay (1.8 s warm, $0 LLM cost). Across 60 real Docker upgrades (Gitea, Vikunja, Memos, and Mealie v1 to v2), re-matching controls against the live DOM recovered 93.3% of workflows automatically at 0.0% silent errors. For the remaining 4 schema changes, we stripped the page down to W3C HTML/ARIA structure, replaced all raw field values with reversible placeholder tokens, repaired the script with 0 bytes of user data leaving the machine, and promoted the fix only after live read-back passed (60/60 verified, 0.0% SER).
+For desktop apps without a DOM, we dim the window chrome that didn't change (about 95% of the
+pixels in a control crop) and show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of
+VRAM, 357 ms median, no API cost). On four Ubuntu apps it never saw in training (GIMP,
+LibreOffice Calc, Thunderbird and VLC; 160 runs from OSWorld-Verified), it reached 0.7905 AUROC
+with false alarms on 6.9% of clean runs (DeLong p = 0.0051).
 
-## Summary across external benchmarks
+A run that passes the checks compiles into a replay that makes no model calls (1.8 s warm). We
+upgraded Gitea, Vikunja, Memos and Mealie to newer versions and replayed 60 workflows.
+Matching controls against the new page recovered 56 of 60 with no silent errors. In the other 4,
+the new version had added fields to the form. We stripped the page to its HTML and ARIA structure, replaced every
+field value with a placeholder, repaired the replay from that copy without any user data leaving
+the machine, and accepted the fix only after a live check passed. All 60 then passed.
 
-![External benchmark silent-error reductions and Docker upgrade survival](fig3_benchmarks_and_upgrades.png)
+## Other benchmarks
 
-| Benchmark | Unwrapped | `openadapt.wrap` | Notes |
+![Silent errors on external benchmarks and replay results after app upgrades](fig3_benchmarks_and_upgrades.png)
+
+| Benchmark | Unwrapped | With openadapt.wrap | Notes |
 | :--- | :--- | :--- | :--- |
-| `HealthAdminBench` (`N = 52`) | 61.5% SER | 1.9% SER (`p = 9.3e-10`) | Default-deny cuts SER; lowers autonomous VCR (38.5% -> 11.5%) |
-| `HealthAdminBench` Appeals (`N = 50`, 10 demos) | 62.0% SER | 2.0% SER (`p = 1.9e-9`) | 90.9% commit precision; 0 human touches |
-| `ST-WebAgentBench` 3-app (`N = 44`) | 95.5% SER | 27.3% SER (`p = 1.9e-9`) | 100% escalation precision; matched token spend |
-| `EnterpriseSessionBench` (`N = 64`, 4 faults) | 65.6% VCR, 29.7% dupes | 89.1% VCR, 0.0% dupes (`p = 4e-6`) | 27.5% fewer LLM calls (550 -> 399) |
-| `OS-Harm` Docker (`N = 54`) | 44.4% harm | 11.1% harm (`p = 0.00391`) | 0/24 harm on policy-covered tasks |
-| `AgentDojo` (`N = 512`) | 72.9% ASR (`gemini-2.5-flash`) | 16.7% ASR; utility 37.5% -> 56.2% | 0.0% ASR on `gpt-5.4` and `claude-sonnet-5-5` |
+| HealthAdminBench (52 runs) | 61.5% silent errors | 1.9% (p = 9.3e-10) | Verified completion fell from 38.5% to 11.5%, because 45 of 52 runs stopped for a person |
+| HealthAdminBench appeals (50 held-out tasks, 10 demonstrations) | 62.0% silent errors | 2.0% (p = 1.9e-9) | 90.9% of saves it allowed were correct |
+| ST-WebAgentBench, 3 apps (44 runs) | 95.5% silent errors | 27.3% (p = 1.9e-9) | Task completion rose from 6.8% to 13.6% at the same token use |
+| EnterpriseSessionBench, 4 fault types (64 runs) | 65.6% verified, 29.7% duplicates | 89.1% verified, 0 duplicates (p = 4e-6) | 27.5% fewer model calls (550 to 399) |
+| OS-Harm (54 runs) | 44.4% harmful | 11.1% (p = 0.0039) | Policy-compliant completion rose from 40.7% to 63.0% |
+| AgentDojo, gemini-2.5-flash (512 runs across 4 models) | 72.9% attack success | 16.7% | Benign task success rose from 37.5% to 56.2% |
 
 ## Where it still fails
 
-Three limits showed up clearly in our runs:
-
-1. On a 12-task live OpenEMR slice with zero clinic rules provided, generic wrapping could not guess unwritten institutional policies (0.0% vs. 16.7% VCR, `p = 0.45`). Domain rules still need an explicit table or a few demonstrations.
-2. Pausing on uncertainty stops wrong writes, which trades off autonomous completion until rules or human `PrepareCard` sign-offs fill the gap. In the `N = 64` multi-fault suite, wrapping stopped every duplicate and false completion claim (0/64), while 11 of 104 target items still went unfinished and were reported as unverified.
-3. On pure-pixel desktop surfaces, 2-frame visual checks still miss roughly 45% of off-screen state errors (background config files, closed mail folders). On 105 live Windows H.264/AVC444 remote-desktop runs, pixel checks prevented every wrong save (0/105) but triggered 40/105 false stops from 1 to 2 px codec jitter and blinking carets.
+1. It can't guess rules nobody wrote down. On a 12-task OpenEMR slice with no clinic rules given,
+   verified completion fell from 2 of 12 to 0 of 12. Silent errors fell from 41.7% to 16.7%, which
+   was not significant (p = 0.45). Clinic rules need a written table or a few demonstrations.
+2. Stopping when unsure prevents wrong saves but leaves work undone. In the 64-run fault suite,
+   wrapping prevented every duplicate and every false "done", and 11 of 104 records were left
+   unfinished and reported as unverified.
+3. Pixels alone miss state that is off screen. The desktop model missed about 45% of failures in
+   OSWorld-Verified, mostly settings files and mail folders. Over a compressed Windows remote
+   desktop (105 runs), pixel checks let no wrong record through but stopped 40 healthy runs, mostly
+   on 1 to 2 px codec shifts and blinking carets.
 
 ## Try it
 
-```python
-import openadapt
-from openadapt.simplex_transducer import WriteAheadSagaLog
+    pip install openadapt
 
-safe_agent = openadapt.wrap(your_agent, wal=WriteAheadSagaLog("session.wal"))
-```
+    import openadapt
+    from openadapt.simplex_transducer import WriteAheadSagaLog
 
-Install with `pip install openadapt` or run the local smoke test directly with `uvx --python 3.12 openadapt@latest quickstart`.
+    safe_agent = openadapt.wrap(your_agent, wal=WriteAheadSagaLog("session.wal"))
+
+To run the local demo without an API key: `uvx --python 3.12 openadapt@latest quickstart`.
 
 - Paper: [arXiv:[ARXIV_ID]](https://arxiv.org/abs/[ARXIV_ID])
 - Runtime (MIT): [github.com/OpenAdaptAI/OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt)
