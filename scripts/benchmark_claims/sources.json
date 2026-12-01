@@ -94,6 +94,24 @@
       "sha256": "409c975abb4aa2127be5920109be4b0b8548e16d828579029193c41c665ac2a3",
       "blob": "99208fbe751a5c25a90167402ffbc97d7e7abea4",
       "note": "AgentDojo prompt-injection defense across 4 models (N=48 attacks per model)."
+    },
+    "paper_2611_39728": {
+      "repo": "OpenAdaptAI/openadapt-evals",
+      "commit": "7e0bc154b5b6c59070a1a0c37c67736e1cc8ed4a",
+      "path": "docs/eval_results/screenshots_are_not_state/headline_counts.json",
+      "vendored": "upstream/paper_2611_39728_headline_counts.json",
+      "sha256": "0ad6062dd2f4840aabd057e7efe2b0bb5df03ce376248e8b2dec44ff1681df39",
+      "blob": "372f4f1b7f3dcbcc0abed0fc580c961ff6c07aec",
+      "note": "Headline counts of arXiv:2611.39728 (Screenshots Are Not State), derived from the paper's result ledgers by scripts/build_paper_headline_counts.py in the same repository, which recomputes each count from per-run rows and records every input ledger by sha256. Every ratio is {k, n, pct}, with pct rounded half up to one decimal. Pinned at the head of openadapt-evals PR #362; move the pin to the merge commit once it lands."
+    },
+    "rdp_avc444": {
+      "repo": "OpenAdaptAI/OpenAdapt",
+      "commit": "31e1492c7f441a0b00c41055adf1c3f72a0c13d1",
+      "path": "packages/flow/benchmark/rdp_avc_real/results/results.json",
+      "vendored": "upstream/rdp_avc444_results.json",
+      "sha256": "ebe13cd4153d67b043995c450c2013f2509e46b4d9567121a1c8c52107761560",
+      "blob": "a56400faee5f0e5cb0a428998e062f2e6c4632d2",
+      "note": "Screen-only runs over a real Windows H.264/AVC444 remote desktop (mstsc to Windows Server 2022), Patient Notes and OpenEMR, 105 counted runs, every save judged from the app's own database. The paper's reproducibility appendix cites this file for the RDP result."
     }
   }
 }

@@ -31,6 +31,7 @@ EXPECTED_TITLES = {
     "api": "API",
     "autohotkey": "AutoHotkey",
     "gui-automation": "GUI Automation",
+    "openadapt": "OpenAdapt",
     "openadapt-flow": "openadapt-flow",
     "openemr": "OpenEMR",
     "power-automate": "Power Automate",

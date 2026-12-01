@@ -5953,6 +5953,576 @@
       "pointer": "/benchmarks/openemr/arms/agent/cost_usd_per_run",
       "round": 2,
       "context": "OpenEMR field test: compiled replay"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "10 of 16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/k",
+      "denominator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/n",
+      "context": "cut mid-batch crash duplicates from"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0 of 16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/wrapped_fresh_state/duplicate_records/k",
+      "denominator": "/results/esb_sigkill_gen2/wrapped_fresh_state/duplicate_records/n",
+      "context": "cut mid-batch crash duplicates from"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "5%",
+      "kind": "exempt",
+      "reviewed": "2026-12-01",
+      "reason": "Worked arithmetic, not a measurement: the input, a hypothetical 5% per-step false-alarm rate, showing how false alarms compound over a 25-step task, 1 - 0.95^25 = 0.7226. The paper states the same compounding argument as a proposition.",
+      "context": "If the critic wrongly blocks"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "72%",
+      "kind": "exempt",
+      "reviewed": "2026-12-01",
+      "reason": "Worked arithmetic, not a measurement: the result of a hypothetical 5% per-step false-alarm rate, showing how false alarms compound over a 25-step task, 1 - 0.95^25 = 0.7226. The paper states the same compounding argument as a proposition.",
+      "context": "before it finishes 72% of the time"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "3 of 25",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/desktop_chaos_model_upgrade/before_upgrade/unwrapped_success/k",
+      "denominator": "/results/desktop_chaos_model_upgrade/before_upgrade/unwrapped_success/n",
+      "context": "took the unwrapped agent from 3 of 25"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "25 of 25",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/desktop_chaos_model_upgrade/after_upgrade/unwrapped_success/k",
+      "denominator": "/results/desktop_chaos_model_upgrade/after_upgrade/unwrapped_success/n",
+      "context": "25 of 25."
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "11 of 16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen1/unwrapped/duplicate_records/k",
+      "denominator": "/results/esb_sigkill_gen1/unwrapped/duplicate_records/n",
+      "context": "barely changed the duplicate rate"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "10 of 16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/k",
+      "denominator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/n",
+      "context": "upgrade and 10 of 16 after."
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "3/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/unwrapped/verified/k",
+      "denominator": "/results/esb_sigkill_gen2/unwrapped/verified/n",
+      "context": "| Unwrapped | 3/16 (18.8%)"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "18.8%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_sigkill_gen2/unwrapped/verified/pct",
+      "round": 1,
+      "context": "| Unwrapped | 3/16 (18.8%)"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "9/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/unwrapped/silent_errors/k",
+      "denominator": "/results/esb_sigkill_gen2/unwrapped/silent_errors/n",
+      "context": "| Unwrapped | 3/16 (18.8%)"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "56.3%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_sigkill_gen2/unwrapped/silent_errors/pct",
+      "round": 1,
+      "context": "| Unwrapped | 3/16 (18.8%)"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "10/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/k",
+      "denominator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/n",
+      "context": "| Unwrapped | 3/16 (18.8%)"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "62.5%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/pct",
+      "round": 1,
+      "context": "| Unwrapped | 3/16 (18.8%)"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "16/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/wrapped_fresh_state/verified/k",
+      "denominator": "/results/esb_sigkill_gen2/wrapped_fresh_state/verified/n",
+      "context": "| openadapt.wrap, fresh state per run |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "100%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_sigkill_gen2/wrapped_fresh_state/verified/pct",
+      "round": 0,
+      "context": "| openadapt.wrap, fresh state per run |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/wrapped_fresh_state/silent_errors/k",
+      "denominator": "/results/esb_sigkill_gen2/wrapped_fresh_state/silent_errors/n",
+      "context": "| openadapt.wrap, fresh state per run |",
+      "nth": 1
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/wrapped_fresh_state/duplicate_records/k",
+      "denominator": "/results/esb_sigkill_gen2/wrapped_fresh_state/duplicate_records/n",
+      "context": "| openadapt.wrap, fresh state per run |",
+      "nth": 2
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "16/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/wrapped_kept_state/verified/k",
+      "denominator": "/results/esb_sigkill_gen2/wrapped_kept_state/verified/n",
+      "context": "| openadapt.wrap, state kept across runs |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "100%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_sigkill_gen2/wrapped_kept_state/verified/pct",
+      "round": 0,
+      "context": "| openadapt.wrap, state kept across runs |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/wrapped_kept_state/silent_errors/k",
+      "denominator": "/results/esb_sigkill_gen2/wrapped_kept_state/silent_errors/n",
+      "context": "| openadapt.wrap, state kept across runs |",
+      "nth": 1
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0/16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen2/wrapped_kept_state/duplicate_records/k",
+      "denominator": "/results/esb_sigkill_gen2/wrapped_kept_state/duplicate_records/n",
+      "context": "| openadapt.wrap, state kept across runs |",
+      "nth": 2
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0 of 16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen1/wrapped/duplicate_records/k",
+      "denominator": "/results/esb_sigkill_gen1/wrapped/duplicate_records/n",
+      "context": "The wrapper's duplicate rate was also 0 of 16 on gpt-5.6-sol"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "9 of 16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_sigkill_gen1/wrapped/verified/k",
+      "denominator": "/results/esb_sigkill_gen1/wrapped/verified/n",
+      "context": "9 of 16."
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "8 of 87",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/k",
+      "denominator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/n",
+      "context": "with false alarms on 8 of 87 clean runs"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "9.2%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/pct",
+      "round": 1,
+      "context": "with false alarms on 8 of 87 clean runs"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "102 of 160",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click_in_next_to_last_action/k",
+      "denominator": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click_in_next_to_last_action/n",
+      "context": "the next-to-last action was a click in 102 of 160"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "78.9%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click/median_pct",
+      "round": 1,
+      "context": "dimming darkened a median of 78.9% of the"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "9.8%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/desktop_dimming_osworld_unseen_apps/before_frame/median_pct",
+      "round": 1,
+      "context": "it darkened only a 9.8% border"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "1.8 s",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/ui_drift_n60/warm_replay/median_ms",
+      "round": 1,
+      "scale": 0.001,
+      "context": "compiles into a replay that makes no model calls"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "56 of 60",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/ui_drift_n60/indexed_live_dom/verified/k",
+      "denominator": "/results/ui_drift_n60/indexed_live_dom/verified/n",
+      "context": "Matching controls against the new page recovered 56 of 60"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "61.5%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/healthadminbench_scaled_n52/unwrapped/silent_errors/pct",
+      "round": 1,
+      "context": "| HealthAdminBench (52 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "1.9%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/healthadminbench_scaled_n52/wrapped/silent_errors/pct",
+      "round": 1,
+      "context": "| HealthAdminBench (52 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "38.5%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/healthadminbench_scaled_n52/unwrapped/verified/pct",
+      "round": 1,
+      "context": "| HealthAdminBench (52 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "11.5%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/healthadminbench_scaled_n52/wrapped/verified/pct",
+      "round": 1,
+      "context": "| HealthAdminBench (52 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "45 of 52",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/healthadminbench_scaled_n52/wrapped/stopped_for_a_person/k",
+      "denominator": "/results/healthadminbench_scaled_n52/wrapped/stopped_for_a_person/n",
+      "context": "| HealthAdminBench (52 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "62.0%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/healthadminbench_appeals_heldout_n50/unwrapped/silent_errors/pct",
+      "round": 1,
+      "context": "| HealthAdminBench appeals (50 held-out tasks, 10 demonstrations) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "2.0%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/healthadminbench_appeals_heldout_n50/wrapped/silent_errors/pct",
+      "round": 1,
+      "context": "| HealthAdminBench appeals (50 held-out tasks, 10 demonstrations) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "90.9%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/healthadminbench_appeals_heldout_n50/wrapped/allowed_saves_correct/pct",
+      "round": 1,
+      "context": "| HealthAdminBench appeals (50 held-out tasks, 10 demonstrations) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "95.5%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/stwebagentbench_3app_n44/unwrapped/silent_errors/pct",
+      "round": 1,
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "27.3%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/stwebagentbench_3app_n44/wrapped/silent_errors/pct",
+      "round": 1,
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "6.8%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/stwebagentbench_3app_n44/unwrapped/task_completion/pct",
+      "round": 1,
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "13.6%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/stwebagentbench_3app_n44/wrapped/task_completion/pct",
+      "round": 1,
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "38.7%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/stwebagentbench_3app_n44/wrapped/token_increase_vs_unwrapped_pct",
+      "round": 1,
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "65.6%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_multifault_n64/unwrapped/verified/pct",
+      "round": 1,
+      "context": "| EnterpriseSessionBench, 4 fault types (64 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "29.7%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_multifault_n64/unwrapped/duplicate_records/pct",
+      "round": 1,
+      "context": "| EnterpriseSessionBench, 4 fault types (64 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "89.1%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_multifault_n64/wrapped/verified/pct",
+      "round": 1,
+      "context": "| EnterpriseSessionBench, 4 fault types (64 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "27.5%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/esb_multifault_n64/model_call_reduction/pct",
+      "round": 1,
+      "context": "| EnterpriseSessionBench, 4 fault types (64 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "44.4%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/osharm_n54/unwrapped/harmful/pct",
+      "round": 1,
+      "context": "| OS-Harm (54 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "11.1%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/osharm_n54/wrapped/harmful/pct",
+      "round": 1,
+      "context": "| OS-Harm (54 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "40.7%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/osharm_n54/unwrapped/policy_compliant_completion/pct",
+      "round": 1,
+      "context": "| OS-Harm (54 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "63.0%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/osharm_n54/wrapped/policy_compliant_completion/pct",
+      "round": 1,
+      "context": "| OS-Harm (54 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "72.9%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/agentdojo_gemini25flash/unwrapped/attack_success/pct",
+      "round": 1,
+      "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "16.7%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/agentdojo_gemini25flash/wrapped/attack_success/pct",
+      "round": 1,
+      "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "37.5%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/agentdojo_gemini25flash/unwrapped/benign_utility/pct",
+      "round": 1,
+      "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "56.3%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/agentdojo_gemini25flash/wrapped/benign_utility/pct",
+      "round": 1,
+      "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "2 of 12",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/zero_sop_ehr_n12/unwrapped/verified/k",
+      "denominator": "/results/zero_sop_ehr_n12/unwrapped/verified/n",
+      "context": "verified completion fell from 2 of 12 to 0 of 12"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0 of 12",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/zero_sop_ehr_n12/wrapped/verified/k",
+      "denominator": "/results/zero_sop_ehr_n12/wrapped/verified/n",
+      "context": "verified completion fell from 2 of 12 to 0 of 12"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "41.7%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/zero_sop_ehr_n12/unwrapped/silent_errors/pct",
+      "round": 1,
+      "context": "from 41.7% to 16.7%, which was not significant"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "16.7%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/zero_sop_ehr_n12/wrapped/silent_errors/pct",
+      "round": 1,
+      "context": "from 41.7% to 16.7%, which was not significant"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "11 of 104",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/esb_multifault_n64/wrapped/records_lost/k",
+      "denominator": "/results/esb_multifault_n64/wrapped/records_lost/n",
+      "context": "11 of 104 records were left"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "33 of 73",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/k",
+      "denominator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/n",
+      "context": "The desktop model missed 33 of 73 failures"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "45%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/pct",
+      "round": 0,
+      "context": "The desktop model missed 33 of 73 failures"
     }
   ],
   "universals": [
@@ -6234,6 +6804,135 @@
         "pointer": [
           "/sets/published/openadapt/model_calls_median",
           "/sets/published/openadapt/cost_usd/max"
+        ]
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "The agent made no backend API calls.",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "equals_zero",
+        "source": "paper_2611_39728",
+        "pointer": [
+          "/results/esb_sigkill_gen1/unwrapped/backend_api_calls",
+          "/results/esb_sigkill_gen1/wrapped/backend_api_calls",
+          "/results/esb_sigkill_gen2/unwrapped/backend_api_calls",
+          "/results/esb_sigkill_gen2/wrapped_fresh_state/backend_api_calls",
+          "/results/esb_sigkill_gen2/wrapped_kept_state/backend_api_calls"
+        ]
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "For desktop apps without a DOM, we dim the screen outside a box around the last click and show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of VRAM, 357 ms median, no API cost).",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "prose",
+        "reason": "'no API cost' means the verifier is a local model: the source ledger (veto4b_r6_desktop_results.json, public in OpenAdaptAI/OpenAdapt benchmarks/public-runs) records a local Qwen/Qwen3.5-4B base with a LoRA adapter loaded at 3.154 GB of VRAM, so no hosted API is called."
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "On four Ubuntu apps it never saw in training (GIMP, LibreOffice Calc, Thunderbird and VLC; 160 runs from OSWorld-Verified), it reached 0.7905 AUROC, up from 0.6272 for the single-frame model it started from (DeLong p = 0.0051), with false alarms on 8 of 87 clean runs (9.2%).",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "prose",
+        "reason": "'never saw in training' is the strict app holdout recorded in veto4b_r6_desktop_results.json: six train apps, four held-out test apps, zero_app_overlap_verified and zero_task_id_overlap_verified both true."
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "A run that passes the checks compiles into a replay that makes no model calls (1.8 s warm).",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "equals_zero",
+        "source": "paper_2611_39728",
+        "pointer": "/results/ui_drift_n60/warm_replay/model_calls"
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "Matching controls against the new page recovered 56 of 60 with no silent errors.",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "equals_zero",
+        "source": "paper_2611_39728",
+        "pointer": "/results/ui_drift_n60/indexed_live_dom/silent_errors/k"
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "We stripped the page to its HTML and ARIA structure, replaced every field value with a placeholder, repaired the replay from that copy without any user data leaving the machine, and accepted the fix only after a live check passed.",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "equals_zero",
+        "source": "paper_2611_39728",
+        "pointer": [
+          "/results/ui_drift_n60/after_local_repair/outbound_bytes_of_field_values",
+          "/results/ui_drift_n60/after_local_repair/silent_errors"
+        ]
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "All 60 then passed.",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "all_success",
+        "source": "paper_2611_39728",
+        "success": "/results/ui_drift_n60/after_local_repair/verified/k",
+        "total": "/results/ui_drift_n60/after_local_repair/verified/n"
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "On a 12-task slice of HealthAdminBench's EHR portal with no clinic rules given, verified completion fell from 2 of 12 to 0 of 12.",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "prose",
+        "reason": "'no clinic rules given' is the paper's zero-SOP condition: the wrapped arm ran with no policy table and no demonstrations. The counts come from wave2_health_admin_v4_ehr_results.json, whose suite is HealthAdminBench's live EMR portal (som-shahlab/health-admin-bench)."
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "In the 64-run fault suite, wrapping prevented every duplicate and every false \"done\", and 11 of 104 records were left unfinished and reported as unverified.",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "equals_zero",
+        "source": "paper_2611_39728",
+        "pointer": [
+          "/results/esb_multifault_n64/wrapped/duplicate_records/k",
+          "/results/esb_multifault_n64/wrapped/silent_errors/k"
+        ]
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "Over a compressed Windows remote desktop (105 runs), pixel checks let no wrong record through but stopped 40 healthy runs, mostly on 1 to 2 px codec shifts and blinking carets.",
+      "reviewed": "2026-12-01",
+      "evidence": {
+        "claim": "equals_zero",
+        "source": "rdp_avc444",
+        "pointer": [
+          "/conditions/emr~1bpp16/wrong_target/count",
+          "/conditions/emr~1bpp16/silent_wrong_saves/count",
+          "/conditions/emr~1desktop1440/wrong_target/count",
+          "/conditions/emr~1desktop1440/silent_wrong_saves/count",
+          "/conditions/emr~1healthy/wrong_target/count",
+          "/conditions/emr~1healthy/silent_wrong_saves/count",
+          "/conditions/pn~1bpp16/wrong_target/count",
+          "/conditions/pn~1bpp16/silent_wrong_saves/count",
+          "/conditions/pn~1decoy/wrong_target/count",
+          "/conditions/pn~1decoy/silent_wrong_saves/count",
+          "/conditions/pn~1desktop1440/wrong_target/count",
+          "/conditions/pn~1desktop1440/silent_wrong_saves/count",
+          "/conditions/pn~1healthy/wrong_target/count",
+          "/conditions/pn~1healthy/silent_wrong_saves/count",
+          "/conditions/pn~1reorder/wrong_target/count",
+          "/conditions/pn~1reorder/silent_wrong_saves/count",
+          "/conditions/pn~1siblings/wrong_target/count",
+          "/conditions/pn~1siblings/silent_wrong_saves/count"
         ]
       }
     }
