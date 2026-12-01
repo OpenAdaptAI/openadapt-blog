@@ -1,7 +1,7 @@
 ---
 title: "Screenshots are not state: checking GUI agents where they save"
 date: 2026-12-01
-draft: false
+draft: true
 author: "Richard Abrich"
 tags: ["agents", "benchmark", "validation", "research", "openadapt"]
 description: "A per-step visual critic blocks most clean runs, and a newer model still saves records twice after a crash. Checking only at saves fixes both."
