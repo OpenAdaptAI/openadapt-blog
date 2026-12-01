@@ -50,3 +50,15 @@ post. Mine it for future posts; see docs/AUTOMATION.md.
 - **PR #2753/#2765: 'living program' coincidence pruning preventing wrong-row/wrong-patient clicks across repeated runs** — Describes a general trap (icon-only row actions losing identity when adjacent constant columns look like labels) that could illuminate a broader lesson about automation generalizing across runs
   - Missing: Needs a concrete before/after example or screenshot showing the wrong-patient click prevented, plus data on how often this would have misfired in practice
   - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2753, https://github.com/OpenAdaptAI/OpenAdapt/pull/2765, https://github.com/OpenAdaptAI/OpenAdapt/pull/2761
+
+## Scan 2026-12-01
+
+- **Step-cap false VERIFIED fixes (#2797, #2836) and strict evidence matcher (#2784)** — Continues the silent-wrong-action story: 38/38 and then 7/7 additional step-capped episodes were getting VERIFIED despite no real save, and toast/sentence read-backs were silently passing fake confirmations -- concrete new fault classes with real counts.
+  - Missing: A fresh angle beyond the already-published thesis: ideally a roundup after the fault classes stabilize, with a total count of silent-wrong-action modes closed and whether any new category of miss remains, mirroring the structure of the original study but with a genuinely new number or named residual miss.
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2797, https://github.com/OpenAdaptAI/OpenAdapt/pull/2836, https://github.com/OpenAdaptAI/OpenAdapt/pull/2784
+- **Quickstart Act 3: crash and restart of a batch using an idempotency ledger** — A concrete, demoable story about at-most-once delivery across a process crash -- the kind of 'how a hard thing actually works' piece readers like, especially non-technical ones watching a tutorial recover from SIGKILL.
+  - Missing: Needs a screenshot/terminal transcript of the actual quickstart run and ideally a count of how often this scenario surfaces in real usage, to make it more than 'we built a demo'.
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2840
+- **Windows UIA strict census caused a 25x read amplification and a crash** — A good debugging story: one safety guard (#2291) turned a single value read into ~25 provider calls, causing timeouts and an access-violation crash -- a general lesson about guard re-entrancy costs.
+  - Missing: Needs to be generalized beyond 'we fixed our own regression' into a broader lesson for practitioners building similar guards/wrappers, plus before/after latency numbers.
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2787, https://github.com/OpenAdaptAI/OpenAdapt/pull/2788, https://github.com/OpenAdaptAI/OpenAdapt/pull/2795
