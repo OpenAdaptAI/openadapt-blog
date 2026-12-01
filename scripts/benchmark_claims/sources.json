@@ -97,11 +97,11 @@
     },
     "paper_2611_39728": {
       "repo": "OpenAdaptAI/openadapt-evals",
-      "commit": "a5db0ea501ce65c5ed7c91c8a2b7b7d731372196",
+      "commit": "7e0bc154b5b6c59070a1a0c37c67736e1cc8ed4a",
       "path": "docs/eval_results/screenshots_are_not_state/headline_counts.json",
       "vendored": "upstream/paper_2611_39728_headline_counts.json",
-      "sha256": "b6ab4aeb874cfa64a5224058b41347046183b44de4b53cce5f89089485c35c70",
-      "blob": "ed1276e8f8f3538bffd3de6b89ddfdc65b675250",
+      "sha256": "0ad6062dd2f4840aabd057e7efe2b0bb5df03ce376248e8b2dec44ff1681df39",
+      "blob": "372f4f1b7f3dcbcc0abed0fc580c961ff6c07aec",
       "note": "Headline counts of arXiv:2611.39728 (Screenshots Are Not State), derived from the paper's result ledgers by scripts/build_paper_headline_counts.py in the same repository, which recomputes each count from per-run rows and records every input ledger by sha256. Every ratio is {k, n, pct}, with pct rounded half up to one decimal. Pinned at the head of openadapt-evals PR #362; move the pin to the merge commit once it lands."
     },
     "rdp_avc444": {

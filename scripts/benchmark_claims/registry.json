@@ -6174,15 +6174,6 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "95%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/desktop_verifier_osworld_unseen_apps/dim_the_chrome/unchanged_pixel_pct_mean",
-      "round": 0,
-      "context": "On a web form, dimming the chrome"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
       "token": "8 of 87",
       "kind": "ratio",
       "source": "paper_2611_39728",
@@ -6198,6 +6189,33 @@
       "pointer": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/pct",
       "round": 1,
       "context": "with false alarms on 8 of 87 clean runs"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "102 of 160",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click_in_next_to_last_action/k",
+      "denominator": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click_in_next_to_last_action/n",
+      "context": "the next-to-last action was a click in 102 of 160"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "78.9%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click/median_pct",
+      "round": 1,
+      "context": "dimming darkened a median of 78.9% of the"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "9.8%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/desktop_dimming_osworld_unseen_apps/before_frame/median_pct",
+      "round": 1,
+      "context": "it darkened only a 9.8% border"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",

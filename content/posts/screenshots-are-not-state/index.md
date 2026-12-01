@@ -80,12 +80,14 @@ because reloading breaks some forms and desktop dialogs. When the saved state is
 the app allows it, the wrapper can reopen the record, look from a separate read-only session, or
 query an API or database.
 
-On a web form, dimming the chrome that didn't change darkens about 95% of the pixels in a control
-crop. For desktop apps without a DOM, we dim the screen outside a box around the last click and
-show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of VRAM, 357 ms median, no API
-cost). On four Ubuntu apps it never saw in training (GIMP, LibreOffice Calc, Thunderbird and VLC;
-160 runs from OSWorld-Verified), it reached 0.7905 AUROC, up from 0.6272 for the single-frame
-model it started from (DeLong p = 0.0051), with false alarms on 8 of 87 clean runs (9.2%).
+For desktop apps without a DOM, we dim the screen outside a box around the last click and show a
+before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of VRAM, 357 ms median, no API cost).
+On four Ubuntu apps it never saw in training (GIMP, LibreOffice Calc, Thunderbird and VLC; 160
+runs from OSWorld-Verified), it reached 0.7905 AUROC, up from 0.6272 for the single-frame model it
+started from (DeLong p = 0.0051), with false alarms on 8 of 87 clean runs (9.2%). In those runs
+the next-to-last action was a click in 102 of 160, and dimming darkened a median of 78.9% of the
+final screenshot. On the first screenshot, and on the final one when that action wasn't a click,
+it darkened only a 9.8% border.
 
 A run that passes the checks compiles into a replay that makes no model calls (1.8 s warm). We
 upgraded Gitea, Vikunja, Memos and Mealie to newer versions and replayed 60 workflows.
