@@ -1,11 +1,11 @@
 ---
 title: "Screenshots are not state: checking GUI agents where they save"
 date: 2026-12-01
-draft: true
+draft: false
 author: "Richard Abrich"
 tags: ["agents", "benchmark", "validation", "research", "openadapt"]
-description: "A per-step visual critic blocks most clean runs, a newer model still saves records twice after a crash, and checking only at saves fixes both. Results from our new paper."
-thesis: "Checking GUI agents only where they save, with a log of finished saves on disk, took mid-batch crash duplicates from 10 of 16 runs to 0 of 16 on two model generations and HealthAdminBench silent errors from 61.5% to 1.9%."
+description: "A per-step visual critic blocks most clean runs, and a newer model still saves records twice after a crash. Checking only at saves fixes both."
+thesis: "Checking GUI agents only where they save, with an on-disk log of finished saves, cut mid-batch crash duplicates from 10 of 16 runs to 0 of 16."
 audience: "developer"
 post_type: "essay"
 ---
@@ -15,9 +15,9 @@ On multi-step work they still report success when the form was never submitted, 
 tab was skipped, or when a crashed worker restarted and saved the same record twice.
 
 Our paper, [Screenshots Are Not State: Transactional Verification and Compilation for GUI
-Agents](https://arxiv.org/abs/[ARXIV_ID]), measures these failures on six external benchmarks and
+Agents](https://arxiv.org/abs/2611.39728), measures these failures on six external benchmarks and
 on live apps. The runtime ([OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt)) and the
-evaluation harness ([openadapt-evals](https://github.com/OpenAdaptAI/openadapt-evals)) are MIT
+evaluation code ([openadapt-evals](https://github.com/OpenAdaptAI/openadapt-evals)) are MIT
 licensed.
 
 ![Where per-step checks fail and where OpenAdapt checks instead](fig1_architecture.png)
@@ -129,6 +129,6 @@ the machine, and accepted the fix only after a live check passed. All 60 then pa
 
 To run the local demo without an API key: `uvx --python 3.12 openadapt@latest quickstart --no-break`.
 
-- Paper: [arXiv:[ARXIV_ID]](https://arxiv.org/abs/[ARXIV_ID])
+- Paper: [arXiv:2611.39728](https://arxiv.org/abs/2611.39728)
 - Runtime (MIT): [github.com/OpenAdaptAI/OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt)
 - Benchmarks (MIT): [github.com/OpenAdaptAI/openadapt-evals](https://github.com/OpenAdaptAI/openadapt-evals)
