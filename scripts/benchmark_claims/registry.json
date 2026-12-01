@@ -5977,7 +5977,7 @@
       "token": "5%",
       "kind": "exempt",
       "reviewed": "2026-12-01",
-      "reason": "Worked arithmetic, not a measurement: a hypothetical per-step false-alarm rate of 5% chosen to show how false alarms compound over a 25-step task, 1 - 0.95^25 = 0.7226. The paper states the same compounding argument as a proposition.",
+      "reason": "Worked arithmetic, not a measurement: the input, a hypothetical 5% per-step false-alarm rate, showing how false alarms compound over a 25-step task, 1 - 0.95^25 = 0.7226. The paper states the same compounding argument as a proposition.",
       "context": "If the critic wrongly blocks"
     },
     {
@@ -6179,16 +6179,25 @@
       "source": "paper_2611_39728",
       "pointer": "/results/desktop_verifier_osworld_unseen_apps/dim_the_chrome/unchanged_pixel_pct_mean",
       "round": 0,
-      "context": "about 95% of the"
+      "context": "On a web form, dimming the chrome"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "6.9%",
+      "token": "8 of 87",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/k",
+      "denominator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/n",
+      "context": "with false alarms on 8 of 87 clean runs"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "9.2%",
       "kind": "number",
       "source": "paper_2611_39728",
-      "pointer": "/results/desktop_verifier_osworld_unseen_apps/session_start_normalized/false_alarms/pct",
+      "pointer": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/pct",
       "round": 1,
-      "context": "with false alarms on 6.9% of clean runs"
+      "context": "with false alarms on 8 of 87 clean runs"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6319,6 +6328,15 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "38.7%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/stwebagentbench_3app_n44/wrapped/token_increase_vs_unwrapped_pct",
+      "round": 1,
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
       "token": "65.6%",
       "kind": "number",
       "source": "paper_2611_39728",
@@ -6393,40 +6411,36 @@
       "file": "content/posts/screenshots-are-not-state/index.md",
       "token": "72.9%",
       "kind": "number",
-      "source": "agentdojo",
-      "pointer": "/models/google:gemini-2.5-flash/arms/unverified/aggregate/attack_success_rate",
+      "source": "paper_2611_39728",
+      "pointer": "/results/agentdojo_gemini25flash/unwrapped/attack_success/pct",
       "round": 1,
-      "scale": 100,
       "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
       "token": "16.7%",
       "kind": "number",
-      "source": "agentdojo",
-      "pointer": "/models/google:gemini-2.5-flash/arms/openadapt_guard/aggregate/attack_success_rate",
+      "source": "paper_2611_39728",
+      "pointer": "/results/agentdojo_gemini25flash/wrapped/attack_success/pct",
       "round": 1,
-      "scale": 100,
       "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
       "token": "37.5%",
       "kind": "number",
-      "source": "agentdojo",
-      "pointer": "/models/google:gemini-2.5-flash/arms/unverified/aggregate/benign_utility_rate",
+      "source": "paper_2611_39728",
+      "pointer": "/results/agentdojo_gemini25flash/unwrapped/benign_utility/pct",
       "round": 1,
-      "scale": 100,
       "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "56.2%",
+      "token": "56.3%",
       "kind": "number",
-      "source": "agentdojo",
-      "pointer": "/models/google:gemini-2.5-flash/arms/openadapt_guard/aggregate/benign_utility_rate",
+      "source": "paper_2611_39728",
+      "pointer": "/results/agentdojo_gemini25flash/wrapped/benign_utility/pct",
       "round": 1,
-      "scale": 100,
       "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
     },
     {
@@ -6454,7 +6468,7 @@
       "source": "paper_2611_39728",
       "pointer": "/results/zero_sop_ehr_n12/unwrapped/silent_errors/pct",
       "round": 1,
-      "context": "verified completion fell from 2 of 12 to 0 of 12"
+      "context": "from 41.7% to 16.7%, which was not significant"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6463,7 +6477,7 @@
       "source": "paper_2611_39728",
       "pointer": "/results/zero_sop_ehr_n12/wrapped/silent_errors/pct",
       "round": 1,
-      "context": "verified completion fell from 2 of 12 to 0 of 12"
+      "context": "from 41.7% to 16.7%, which was not significant"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6476,12 +6490,21 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "33 of 73",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/k",
+      "denominator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/n",
+      "context": "The desktop model missed 33 of 73 failures"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
       "token": "45%",
       "kind": "number",
       "source": "paper_2611_39728",
       "pointer": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/pct",
       "round": 0,
-      "context": "missed about 45% of failures"
+      "context": "The desktop model missed 33 of 73 failures"
     }
   ],
   "universals": [
@@ -6784,7 +6807,7 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "sentence": "For desktop apps without a DOM, we dim the window chrome that didn't change (about 95% of the pixels in a control crop) and show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of VRAM, 357 ms median, no API cost).",
+      "sentence": "For desktop apps without a DOM, we dim the screen outside a box around the last click and show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of VRAM, 357 ms median, no API cost).",
       "reviewed": "2026-12-01",
       "evidence": {
         "claim": "prose",
@@ -6793,7 +6816,7 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "sentence": "On four Ubuntu apps it never saw in training (GIMP, LibreOffice Calc, Thunderbird and VLC; 160 runs from OSWorld-Verified), it reached 0.7905 AUROC with false alarms on 6.9% of clean runs (DeLong p = 0.0051).",
+      "sentence": "On four Ubuntu apps it never saw in training (GIMP, LibreOffice Calc, Thunderbird and VLC; 160 runs from OSWorld-Verified), it reached 0.7905 AUROC, up from 0.6272 for the single-frame model it started from (DeLong p = 0.0051), with false alarms on 8 of 87 clean runs (9.2%).",
       "reviewed": "2026-12-01",
       "evidence": {
         "claim": "prose",
@@ -6846,11 +6869,11 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "sentence": "On a 12-task OpenEMR slice with no clinic rules given, verified completion fell from 2 of 12 to 0 of 12.",
+      "sentence": "On a 12-task slice of HealthAdminBench's EHR portal with no clinic rules given, verified completion fell from 2 of 12 to 0 of 12.",
       "reviewed": "2026-12-01",
       "evidence": {
         "claim": "prose",
-        "reason": "'no clinic rules given' is the paper's zero-SOP condition (Table 3): the wrapped arm ran with no policy table and no demonstrations. The counts come from wave2_health_admin_v4_ehr_results.json, whose suite is HealthAdminBench's live EMR portal (som-shahlab/health-admin-bench)."
+        "reason": "'no clinic rules given' is the paper's zero-SOP condition: the wrapped arm ran with no policy table and no demonstrations. The counts come from wave2_health_admin_v4_ehr_results.json, whose suite is HealthAdminBench's live EMR portal (som-shahlab/health-admin-bench)."
       }
     },
     {

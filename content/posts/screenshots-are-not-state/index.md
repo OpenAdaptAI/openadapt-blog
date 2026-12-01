@@ -29,7 +29,8 @@ things go wrong.
 
 False alarms add up. If the critic wrongly blocks 5% of good steps, a 25-step task is blocked
 before it finishes 72% of the time (1 - 0.95^25). On 63 clean runs from OSWorld-Verified, a
-per-step critic blocked all 63, at a median of 2,945 ms per check.
+per-step critic blocked all 63, adding a median of 2,945 ms of critic time per run (about 490 ms
+per check).
 
 One screenshot also can't show what happened elsewhere. From the active window alone, a person
 can't tell whether another tab was updated, whether an email went to Sent or stayed in Drafts, or
@@ -79,11 +80,12 @@ because reloading breaks some forms and desktop dialogs. When the saved state is
 the app allows it, the wrapper can reopen the record, look from a separate read-only session, or
 query an API or database.
 
-For desktop apps without a DOM, we dim the window chrome that didn't change (about 95% of the
-pixels in a control crop) and show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of
-VRAM, 357 ms median, no API cost). On four Ubuntu apps it never saw in training (GIMP,
-LibreOffice Calc, Thunderbird and VLC; 160 runs from OSWorld-Verified), it reached 0.7905 AUROC
-with false alarms on 6.9% of clean runs (DeLong p = 0.0051).
+On a web form, dimming the chrome that didn't change darkens about 95% of the pixels in a control
+crop. For desktop apps without a DOM, we dim the screen outside a box around the last click and
+show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of VRAM, 357 ms median, no API
+cost). On four Ubuntu apps it never saw in training (GIMP, LibreOffice Calc, Thunderbird and VLC;
+160 runs from OSWorld-Verified), it reached 0.7905 AUROC, up from 0.6272 for the single-frame
+model it started from (DeLong p = 0.0051), with false alarms on 8 of 87 clean runs (9.2%).
 
 A run that passes the checks compiles into a replay that makes no model calls (1.8 s warm). We
 upgraded Gitea, Vikunja, Memos and Mealie to newer versions and replayed 60 workflows.
@@ -100,21 +102,22 @@ the machine, and accepted the fix only after a live check passed. All 60 then pa
 | :--- | :--- | :--- | :--- |
 | HealthAdminBench (52 runs) | 61.5% silent errors | 1.9% (p = 9.3e-10) | Verified completion fell from 38.5% to 11.5%, because 45 of 52 runs stopped for a person |
 | HealthAdminBench appeals (50 held-out tasks, 10 demonstrations) | 62.0% silent errors | 2.0% (p = 1.9e-9) | 90.9% of saves it allowed were correct |
-| ST-WebAgentBench, 3 apps (44 runs) | 95.5% silent errors | 27.3% (p = 1.9e-9) | Task completion rose from 6.8% to 13.6% at the same token use |
+| ST-WebAgentBench, 3 apps (44 runs) | 95.5% silent errors | 27.3% (p = 1.9e-9) | Task completion rose from 6.8% to 13.6%, using 38.7% more tokens |
 | EnterpriseSessionBench, 4 fault types (64 runs) | 65.6% verified, 29.7% duplicates | 89.1% verified, 0 duplicates (p = 4e-6) | 27.5% fewer model calls (550 to 399) |
 | OS-Harm (54 runs) | 44.4% harmful | 11.1% (p = 0.0039) | Policy-compliant completion rose from 40.7% to 63.0% |
-| AgentDojo, gemini-2.5-flash (512 runs across 4 models) | 72.9% attack success | 16.7% | Benign task success rose from 37.5% to 56.2% |
+| AgentDojo, gemini-2.5-flash (512 runs across 4 models) | 72.9% attack success | 16.7% | Benign task success rose from 37.5% to 56.3% |
 
 ## Where it still fails
 
-1. It can't guess rules nobody wrote down. On a 12-task OpenEMR slice with no clinic rules given,
-   verified completion fell from 2 of 12 to 0 of 12. Silent errors fell from 41.7% to 16.7%, which
-   was not significant (p = 0.45). Clinic rules need a written table or a few demonstrations.
+1. It can't guess rules nobody wrote down. On a 12-task slice of HealthAdminBench's EHR portal
+   with no clinic rules given, verified completion fell from 2 of 12 to 0 of 12. Silent errors fell
+   from 41.7% to 16.7%, which was not significant (p = 0.45). Clinic rules need a written table
+   or a few demonstrations.
 2. Stopping when unsure prevents wrong saves but leaves work undone. In the 64-run fault suite,
    wrapping prevented every duplicate and every false "done", and 11 of 104 records were left
    unfinished and reported as unverified.
-3. Pixels alone miss state that is off screen. The desktop model missed about 45% of failures in
-   OSWorld-Verified, mostly settings files and mail folders. Over a compressed Windows remote
+3. Pixels alone miss state that is off screen. The desktop model missed 33 of 73 failures (45%)
+   in OSWorld-Verified, mostly settings files and mail folders. Over a compressed Windows remote
    desktop (105 runs), pixel checks let no wrong record through but stopped 40 healthy runs, mostly
    on 1 to 2 px codec shifts and blinking carets.
 
