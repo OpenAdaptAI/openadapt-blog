@@ -112,3 +112,15 @@ idea named below.
 - **Qualification-from-a-demo pin automation (PR #436, #440)** — Turns a claimed '$15k consulting sprint' manual step into an automated pinning flow with a real adversarial break-it gate before acceptance
   - Missing: needs a before/after time or cost number, and a walkthrough/demo to show the automation actually closes the gap it claims to close
   - Source: https://github.com/OpenAdaptAI/openadapt-flow/pull/436, https://github.com/OpenAdaptAI/openadapt-flow/pull/440
+
+## Scan 2026-12-02
+
+- **Pre-action policy gate + versioned ST-WebAgentBench rerun (#2861)** — Shows that cutting silent errors (42->22 of 44) did not reduce policy-violating runs, and traces this to a flawed per-episode consent check and shared app state between baseline arms — a lesson about benchmark evaluation itself being gameable.
+  - Missing: The PR body is truncated before the final rerun numbers; need the completed ledger and its headline comparison to write this without inventing results.
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2861
+- **Shared work lease and bounded settle-and-reconcile for concurrent transducer workers (#2902)** — A real concurrency primitive (fenced SQLite lease, uncertain-outcome handling) that prevents double-submission across crashed workers — a 'how a hard thing works' candidate.
+  - Missing: No demonstrated failure scenario or benchmark showing it actually prevented a duplicate submit in practice; needs a concrete before/after story or incident.
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2902
+- **Signed A2A Agent Card and full TCK conformance (#2828)** — Could be a 'how a hard thing works' deep dive on building a spec-conformant signed agent discovery protocol.
+  - Missing: Needs a reader takeaway beyond 'we passed the conformance suite'; no surprising data point or broader lesson yet.
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2828
