@@ -1,19 +1,17 @@
-{{- /* Monumental Plate IX: Sculptural Laboratory Optical Bench (Clean Run vs. --break-it)
-       (layouts/partials/plates/openadapt-quickstart-break-it.html, 1200x480 viewBox).
-       Shows the deceptive upper UI "Encounter saved" beam alongside the lower server-persistence
-       conduit and 45-degree read-back mirror catching the injected server rejection. */ -}}
+{{- /* Article plate (layouts/partials/plates/openadapt-quickstart-break-it.html, 1200x480 viewBox): clean run vs. --break-it.
+       Shows the screen reporting "Encounter saved" while the server rejects the save, and the read-back check that catches it. */ -}}
 <div class="oa-plate-breakit" id="oa-plate-breakit" data-brk-mode="broken">
   <div class="oa-article-plate__bar">
     <span class="oa-mono-tag">Clean run vs. quickstart --break-it</span>
     <div class="oa-plate-switches" role="tablist" aria-label="Toggle clean run versus --break-it fault injection">
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-brk-toggle="clean" data-brk-readout="PASS 1 · CLEAN RUN · EFFECT 2/2 · VERIFIED" data-brk-caption="Clean Run (VERIFIED): MockMed accepts the triage note and persists 1 encounter row. The 45-degree read-back mirror confirms 1/1 matching record via an independent read-only endpoint and issues a shareable verified report.">Clean Run (VERIFIED)</button>
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-brk-toggle="broken" data-brk-readout="PASS 2 · --break-it · SCREEN 9/9 GREEN · EFFECT 0/2 · STOPPED" data-brk-caption="--break-it (STOPPED): The server rejects the save after the UI already displays 'Encounter saved' (9/9 screen checks pass). The read-back mirror finds 0 matching records, halts at Save Encounter (RECONCILIATION_REQUIRED), and refuses to retry.">--break-it (STOPPED)</button>
+      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-brk-toggle="clean" data-brk-readout="PASS 1 · CLEAN RUN · EFFECT 2/2 · VERIFIED" data-brk-caption="Clean Run (VERIFIED): MockMed accepts the triage note and persists 1 encounter row. The read-back check confirms 1/1 matching record via an independent read-only endpoint and issues a shareable verified report.">Clean Run (VERIFIED)</button>
+      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-brk-toggle="broken" data-brk-readout="PASS 2 · --break-it · SCREEN 9/9 GREEN · EFFECT 0/2 · STOPPED" data-brk-caption="--break-it (STOPPED): The server rejects the save after the UI already displays 'Encounter saved' (9/9 screen checks pass). The read-back check finds 0 matching records, halts at Save Encounter (RECONCILIATION_REQUIRED), and refuses to retry.">--break-it (STOPPED)</button>
     </div>
   </div>
 
   <svg class="oa-article-plate__svg" id="oa-brk-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="brk-plate-title brk-plate-desc" xmlns="http://www.w3.org/2000/svg">
     <title id="brk-plate-title">A clean verified save compared with a --break-it run where the server rejects the save</title>
-    <desc id="brk-plate-desc">A graduated precision optical rail with four mounted stations: Collimated Replay Emitter on the left, Dichroic Beam-Splitter separating the upper green UI mirage from the lower server persistence beam, a SQLite crystal vault with a fault-injection guillotine shutter, and a 45-degree silvered read-back mirror routing mismatches to a human review lantern.</desc>
+    <desc id="brk-plate-desc">Four steps, left to right: the recorded replay runs; the save is shown twice, as the screen reports it (top) and as the server stores it (bottom); a SQLite store where --break-it makes the server reject the save; and a read-back check that compares the stored record with the expected one and sends mismatches to a person.</desc>
 
     <defs>
       <radialGradient id="brk-aura" cx="55%" cy="46%" r="46%">
@@ -91,7 +89,7 @@
         <circle cx="0" cy="0" r="11" fill="none" stroke="var(--art-brass)" stroke-width="1.1" stroke-dasharray="4 3" />
       </g>
       <circle cx="-8" cy="210" r="3.5" fill="var(--art-emerald)" />
-      <text x="0" y="178" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="7.8" font-weight="700">REPLAY EMITTER</text>
+      <text x="0" y="178" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="7.8" font-weight="700">REPLAY</text>
     </g>
 
     <!-- Primary Incident Actuation Beam (x=194 -> x=352, y=210) -->
@@ -108,7 +106,7 @@
       <polygon points="-32,210 0,178 32,210 0,242" fill="url(#brk-mirror-sheen)" stroke="var(--art-ink)" stroke-width="1.4" />
       <line x1="-22" y1="188" x2="22" y2="232" stroke="var(--art-cobalt)" stroke-width="1.6" />
       <circle cx="0" cy="210" r="4" fill="var(--art-emerald)" />
-      <text x="0" y="164" text-anchor="middle" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="7.8" font-weight="700">SAVE SPLITTER</text>
+      <text x="0" y="164" text-anchor="middle" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="7.8" font-weight="700">SCREEN / SERVER</text>
     </g>
 
     <!-- ======================================================================= -->
@@ -192,7 +190,7 @@
         <circle cx="0" cy="0" r="26" fill="var(--art-panel)" fill-opacity="0.7" stroke="var(--art-rule)" stroke-width="1" />
         <line x1="-20" y1="20" x2="20" y2="-20" stroke="var(--art-cobalt)" stroke-width="3.2" />
         <line x1="-17" y1="23" x2="23" y2="-17" stroke="var(--art-rule)" stroke-width="1.2" />
-        <text x="0" y="42" text-anchor="middle" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="7.6" font-weight="700">READ-BACK MIRROR</text>
+        <text x="0" y="42" text-anchor="middle" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="7.6" font-weight="700">READ-BACK CHECK</text>
       </g>
 
       <!-- Vertical Reflected Truth Beam Rising to Interferometer (y=282 -> y=114) -->
@@ -255,7 +253,7 @@
 
   <div class="oa-observatory__placard">
     <p class="oa-observatory__caption" id="oa-brk-caption">
-      --break-it (STOPPED): The server rejects the save after the UI already displays "Encounter saved" (9/9 screen checks pass). The read-back mirror finds 0 matching records, halts at Save Encounter (RECONCILIATION_REQUIRED), and refuses to retry.
+      --break-it (STOPPED): The server rejects the save after the UI already displays "Encounter saved" (9/9 screen checks pass). The read-back check finds 0 matching records, halts at Save Encounter (RECONCILIATION_REQUIRED), and refuses to retry.
     </p>
   </div>
 </div>

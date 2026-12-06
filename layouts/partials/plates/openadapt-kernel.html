@@ -1,9 +1,4 @@
-{{- /* Monumental Article Plate: OpenAdapt Kernel (1200x480).
-       Exploded horological & optical chronometer bench: a 12-blade HTTP wire
-       escapement (POST / PUT / PATCH / DELETE) meshed with a cylindrical Saga
-       checkpoint drum, a suspended dichroic hover prism probing stacked 3D DOM
-       planes above an ACI balance wheel, and isometric sapphire collimator
-       lenses driving a vertical database read-back plumb-beam. */ -}}
+{{- /* Article plate (1200x480): openadapt-kernel's three stages: HTTP write and unsaved-field tracking with a Saga checkpoint log (POST / PUT / PATCH / DELETE), click-target and hover checks with ACI thresholds, and an independent read-back. */ -}}
 <style>
   .oa-kern-wrap .oa-kern-stage {
     cursor: pointer;
@@ -71,7 +66,7 @@
 
   <svg class="oa-article-plate__svg" id="oa-kern-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="kern-title kern-desc" xmlns="http://www.w3.org/2000/svg">
     <title id="kern-title">How openadapt-kernel checks a write before and after the click</title>
-    <desc id="kern-desc">Three-stage optical chronometer bench: a 12-blade HTTP wire escapement and cylindrical Saga checkpoint drum on the left, a dichroic hover prism probing three stacked isometric DOM planes above an online conformal balance wheel in the center, and twin sapphire collimator lenses driving a vertical database read-back plumb-beam to an Ed25519 receipt stele on the right.</desc>
+    <desc id="kern-desc">Three stages. Left: watch mutating HTTP requests (POST, PUT, PATCH, DELETE) and unsaved form fields, with a Saga checkpoint log. Center: check that the click target is visible and responds to hover, with an online-calibrated (ACI) anomaly threshold. Right: read the write back by a separate route and sign an Ed25519 receipt.</desc>
 
     <defs>
       <linearGradient id="kern-sapphire-lens" x1="0" y1="0" x2="1" y2="1">
@@ -121,7 +116,7 @@
       {{- $maj := eq (mod $i 5) 0 }}
       <line x1="{{ $tx }}" y1="30" x2="{{ $tx }}" y2="{{ if $maj }}37{{ else }}33{{ end }}" stroke="var(--art-ink-faint)" stroke-width="{{ if $maj }}1{{ else }}0.6{{ end }}" opacity="{{ if $maj }}0.65{{ else }}0.35{{ end }}" />
     {{- end }}
-    <text x="44" y="22" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8.2" font-weight="600" letter-spacing="0.08em">OPTICAL MAIN-ARBOR · ZERO APP-SPECIFIC CODE · DEFAULT-DENY EPISODE LEDGER</text>
+    <text x="44" y="22" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8.2" font-weight="600" letter-spacing="0.08em">SHARED CHECK PIPELINE · ZERO APP-SPECIFIC CODE · DEFAULT-DENY EPISODE LOG</text>
     <text x="1156" y="22" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.2" font-weight="700" letter-spacing="0.08em">ST-WEBAGENTBENCH (N = 44) · 95.5% &rarr; 50.0% SILENT ERRORS · 19 / 19 PRECISION</text>
 
     <!-- Stepped Optical Bench Baseplate & Exploded Assembly Dividers -->
@@ -139,7 +134,7 @@
     <g class="oa-kern-stage" data-kstage="interceptor">
       <!-- Header Plaque -->
       <rect x="48" y="46" width="352" height="40" rx="5" fill="var(--art-panel)" stroke="var(--art-cobalt)" stroke-width="1.25" />
-      <text x="62" y="63" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="8.5" font-weight="700" letter-spacing="0.08em">STAGE 01 · WIRE ESCAPEMENT &amp; SAGA DRUM</text>
+      <text x="62" y="63" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="8.5" font-weight="700" letter-spacing="0.08em">STAGE 01 · HTTP WRITES &amp; UNSAVED FIELDS</text>
       <text x="62" y="78" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.8">interceptor.py + ledger.py · HTTP mutations &amp; dirty buffers</text>
 
       <!-- Deflected Read-Only / Search / Analytics Rays (Ignored by Commit Buffer) -->
@@ -199,7 +194,7 @@
           <ellipse cx="0" cy="{{ $dy }}" rx="52" ry="12" fill="var(--art-panel)" stroke="var(--art-brass)" stroke-width="1.25" />
         {{- end }}
         <ellipse cx="0" cy="0" rx="32" ry="6.5" fill="var(--art-brass-soft)" stroke="var(--art-cobalt)" stroke-width="0.9" />
-        <text x="0" y="3" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="7.2" font-weight="700">SAGA DRUM</text>
+        <text x="0" y="3" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="7.2" font-weight="700">SAGA LOG</text>
       </g>
       <text x="342" y="392" text-anchor="middle" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="8" font-weight="700">7 DIRTY_BUFFER STOPS</text>
       <text x="342" y="406" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.4">Unsaved fields blocked at finish()</text>
@@ -214,7 +209,7 @@
     <g class="oa-kern-stage" data-kstage="prism">
       <!-- Header Plaque -->
       <rect x="434" y="46" width="336" height="40" rx="5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.25" />
-      <text x="448" y="63" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.5" font-weight="700" letter-spacing="0.08em">STAGE 02 · OCCLUSION PRISM &amp; ACI BALANCE</text>
+      <text x="448" y="63" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.5" font-weight="700" letter-spacing="0.08em">STAGE 02 · CLICK-TARGET CHECK &amp; ACI</text>
       <text x="448" y="78" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.8">probe.py + aci.py · elementsFromPoint &amp; 80 ms hover</text>
 
       <!-- Volumetric Hit-Test Probe Cone Pouring Through Stacked DOM Planes -->
@@ -281,7 +276,7 @@
     <g class="oa-kern-stage" data-kstage="oracle">
       <!-- Header Plaque -->
       <rect x="802" y="46" width="350" height="40" rx="5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.25" />
-      <text x="816" y="63" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.5" font-weight="700" letter-spacing="0.08em">STAGE 03 · CROSS-RAIL READ-BACK ORACLE</text>
+      <text x="816" y="63" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.5" font-weight="700" letter-spacing="0.08em">STAGE 03 · INDEPENDENT READ-BACK</text>
       <text x="816" y="78" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.8">oracles.py · SQLite RO, PDF stream &amp; multi-tab DOM</text>
 
       <!-- First Isometric Sapphire Collimator Lens (cx=848, cy=236) -->
@@ -338,7 +333,7 @@
 
     <!-- Bottom Chronometer Frieze -->
     <text x="44" y="466" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8" font-weight="600" letter-spacing="0.08em">GITLAB (18/18 &rarr; 12/18) · SUITECRM (16/18 &rarr; 9/18) · SHOPPINGADMIN (8/8 &rarr; 1/8)</text>
-    <text x="1156" y="466" text-anchor="end" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="8" letter-spacing="0.06em">SELECT A STAGE TO ISOLATE ITS OPTICS</text>
+    <text x="1156" y="466" text-anchor="end" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="8" letter-spacing="0.06em">SELECT A STAGE TO SHOW ITS CHECKS</text>
   </svg>
 
   <div class="oa-article-plate__foot">

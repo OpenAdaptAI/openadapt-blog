@@ -1,13 +1,12 @@
-{{- /* Monumental Plate VII: Isometric Clinical Chart Chronograph & 12-Column SQL Cylinder Comparator
-       (layouts/partials/plates/openemr-benchmark.html, 1200x480 viewBox).
+{{- /* Article plate (layouts/partials/plates/openemr-benchmark.html, 1200x480 viewBox).
        Compares 29.7 s DOM-compiled replay ($0 model fees) against 36.5 s Claude Sonnet 5.5
-       across 63 OpenEMR referrals, with an interactive 12-column SQL cylinder read-back sweep. */ -}}
+       across 63 OpenEMR referrals, with an interactive 12-column SQL read-back view. */ -}}
 <div class="oa-plate-emr" id="oa-plate-emr">
   <div class="oa-article-plate__bar">
     <span class="oa-mono-tag">Replay vs. agent on OpenEMR, checked across 12 SQL columns</span>
     <div class="oa-plate-switches" role="tablist" aria-label="Inspect OpenEMR benchmark instruments">
       <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-emr-mode="all" data-emr-caption="Local OpenEMR 8.0.0.3 referral benchmark (63 new-patient runs per arm): DOM-compiled replay saved 62/63 at a 29.7 s warm median with $0 in model fees, against 36.5 s and ~$0.08/run for Claude Sonnet 5.5. Every correct chart matched 12/12 SQL fields.">Full Comparator</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-emr-mode="chrono" data-emr-caption="Chronograph Dials: Compiled replay executes 41 deterministic browser actions in 29.7 s median (0 screens sent to a model), 19% faster than the agent's 36.5 s median (49 actions, 10 screens sent). On the July public demo, replay ran in 39.2 s vs. 70.4 s (1.8x faster).">Chronograph (29.7 s vs. 36.5 s)</button>
+      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-emr-mode="chrono" data-emr-caption="Timing Dials: Compiled replay executes 41 deterministic browser actions in 29.7 s median (0 screens sent to a model), 19% faster than the agent's 36.5 s median (49 actions, 10 screens sent). On the July public demo, replay ran in 39.2 s vs. 70.4 s (1.8x faster).">Timing (29.7 s vs. 36.5 s)</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-emr-mode="sweep" data-emr-caption="12-Column SQL Read-Back Sweep: After Save, an independent read-only query checks 12 patient-referral columns directly in OpenEMR's database in 1.43 s median, confirming 12/12 fields on all 62 correct saves and 0 new charts on all 9 duplicate-patient probes.">Sweep 12 SQL Columns</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-emr-mode="hybrid" data-emr-caption="Drift &amp; Hybrid Fallback: When 30% of runs hit injected UI blockers on MockMed, running compiled-first with an agent fallback only on stops finished 20/20 runs at $0.029/run, 8x cheaper than running the agent on every pass ($0.238).">Hybrid Fallback (8x Lower Fee)</button>
     </div>
@@ -15,7 +14,7 @@
 
   <svg class="oa-article-plate__svg" id="oa-emr-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="emr-plate-title emr-plate-desc" xmlns="http://www.w3.org/2000/svg">
     <title id="emr-plate-title">Replay and agent runs on OpenEMR, each checked across 12 SQL columns</title>
-    <desc id="emr-plate-desc">Left: concentric horological chronograph dials comparing OpenAdapt's 29.7 second DOM-compiled replay at $0 model cost against Claude Sonnet's 36.5 second run. Right: twelve 3D isometric SQL database cylinders scanned by an optical read-back bridge confirming 12 of 12 referral fields.</desc>
+    <desc id="emr-plate-desc">Left: timing dials comparing OpenAdapt's 29.7 second DOM-compiled replay at $0 model cost with Claude Sonnet's 36.5 second run. Right: the twelve SQL columns read back after each save, confirming 12 of 12 referral fields.</desc>
 
     <defs>
       <radialGradient id="emr-aura" cx="32%" cy="48%" r="45%">

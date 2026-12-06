@@ -1,9 +1,4 @@
-{{- /* Monumental Article Plate: Sixty Web App Upgrades (1200x480).
-       Isometric architectural cutaway of four translucent 3D glass application
-       pavilions (Gitea, Vikunja, Memos, Mealie) shifting along twin brass upgrade
-       rails above a subterranean vault of cylindrical database ledgers, with
-       refracting optical verification beams, deflected red drift trajectories,
-       and interactive pavilion spotlight filters. */ -}}
+{{- /* Article plate (1200x480): Gitea, Vikunja, Memos, and Mealie across 60 real upgrades, with drifted steps, verified repairs, REST API read-back, and per-app filters. */ -}}
 <style>
   .oa-u60-wrap .oa-upgrade-bay {
     cursor: pointer;
@@ -61,7 +56,7 @@
 <div class="oa-u60-wrap" id="oa-u60-stage" data-active-app="all">
   <div class="oa-article-plate__bar">
     <span class="oa-mono-tag">60 web app upgrades, each save read back (N = 60)</span>
-    <div class="oa-plate-switches" role="tablist" aria-label="Spotlight upgraded web application pavilion">
+    <div class="oa-plate-switches" role="tablist" aria-label="Show one upgraded web application">
       <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-u60-btn="all">All 60 Upgrades</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-u60-btn="gitea">Gitea</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-u60-btn="vikunja">Vikunja</button>
@@ -72,7 +67,7 @@
 
   <svg class="oa-article-plate__svg" id="oa-u60-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="u60-title u60-desc" xmlns="http://www.w3.org/2000/svg">
     <title id="u60-title">Four web apps across 60 upgrades, with each save read back from the database</title>
-    <desc id="u60-desc">Isometric architectural plate showing Gitea, Vikunja, Memos, and Mealie shifting along brass v1-to-v2 upgrade rails. Unverified drift trajectories deflect in coral while verified DOM repairs refract vertically into subterranean database cylinders with 60 of 60 Ed25519 receipts.</desc>
+    <desc id="u60-desc">Gitea, Vikunja, Memos, and Mealie, each upgraded from an older to a newer release. Unverified repairs of drifted steps are shown in coral; verified repairs connect down to a REST API read-back of the saved record, and all 60 runs carry an Ed25519 receipt.</desc>
 
     <defs>
       <linearGradient id="u60-glass-front" x1="0" y1="0" x2="1" y2="1">
@@ -127,7 +122,7 @@
       {{- $maj := eq (mod $i 6) 0 }}
       <line x1="{{ $tx }}" y1="30" x2="{{ $tx }}" y2="{{ if $maj }}37{{ else }}33{{ end }}" stroke="var(--art-ink-faint)" stroke-width="{{ if $maj }}1{{ else }}0.6{{ end }}" opacity="{{ if $maj }}0.65{{ else }}0.35{{ end }}" />
     {{- end }}
-    <text x="48" y="22" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8.2" font-weight="600" letter-spacing="0.08em">MEZZANINE · REAL V1 &rarr; V2 DOCKER UPGRADE RAILS (56 DRIFTED · 4 CONTROLS)</text>
+    <text x="48" y="22" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8.2" font-weight="600" letter-spacing="0.08em">REAL V1 &rarr; V2 DOCKER UPGRADES (56 DRIFTED · 4 CONTROLS)</text>
     <text x="1152" y="22" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.2" font-weight="700" letter-spacing="0.08em">0 / 60 SILENT WRITE ERRORS · 60 / 60 SIGNED ED25519 RECEIPTS</text>
 
     <!-- Subtle Overhead Coffered Arch Spanning All Four Pavilions -->
@@ -438,8 +433,8 @@
     </g>
 
     <!-- Bottom Vault Frieze Engraving -->
-    <text x="48" y="466" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8" font-weight="600" letter-spacing="0.08em">SUBTERRANEAN VAULT · INDEPENDENT REST API READ-BACK BEFORE SELECTOR PROMOTION</text>
-    <text x="1152" y="466" text-anchor="end" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="8" letter-spacing="0.06em">CLICK ANY PAVILION OR TAB TO INSPECT</text>
+    <text x="48" y="466" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8" font-weight="600" letter-spacing="0.08em">INDEPENDENT REST API READ-BACK BEFORE SELECTOR PROMOTION</text>
+    <text x="1152" y="466" text-anchor="end" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="8" letter-spacing="0.06em">CLICK ANY APP OR TAB TO INSPECT</text>
   </svg>
 
   <div class="oa-article-plate__foot">

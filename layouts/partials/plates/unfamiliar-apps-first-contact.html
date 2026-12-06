@@ -1,7 +1,4 @@
-{{- /* Bespoke Monumental SVG Plate: Testing our write verifier on four unfamiliar apps.
-       17th-century celestial & nautical cartographic sea chart (1200x480): four isometric architectural
-       islands (InvenTree, Snipe-IT, Kimai, OpenMRS) with bathymetric contours, rotating brass sextant
-       and compass rose, 106/106 caught reefs, and offshore vermilion shoal F20. */ -}}
+{{- /* Article plate (1200x480): a frozen write verifier tested on InvenTree, Snipe-IT, Kimai, and OpenMRS; 106/106 in-scope harms caught, one out-of-scope miss (F20). */ -}}
 <style>
   #oa-plate-chart .oa-chart-island {
     transition: opacity 240ms var(--ease-editorial), filter 240ms var(--ease-editorial);
@@ -32,7 +29,7 @@
 
   <svg class="oa-article-plate__svg" viewBox="0 0 1200 480" role="img" aria-labelledby="pchart-title pchart-desc" xmlns="http://www.w3.org/2000/svg">
     <title id="pchart-title">A frozen write verifier tested on four unfamiliar applications</title>
-    <desc id="pchart-desc">A 17th-century nautical chart showing four isometric islands for InvenTree, Snipe-IT, Kimai, and OpenMRS surrounded by bathymetric depth rings, a central brass compass rose and sextant marking 106 of 106 in-scope harmful writes caught, and vermilion offshore shoal F20 marking the single delayed out-of-scope write.</desc>
+    <desc id="pchart-desc">Four unfamiliar apps (InvenTree, Snipe-IT, Kimai, and OpenMRS) around a central total of 106 of 106 in-scope harmful writes caught. One out-of-scope Snipe-IT write, F20, landed after the snapshot and was missed.</desc>
 
     <defs>
       <radialGradient id="pchart-sea-glow" cx="42%" cy="48%" r="52%">
@@ -69,7 +66,7 @@
     </g>
 
     <!-- ======================================================================= -->
-    <!-- ISLAND I (NW): ISLA INVENTREE · INVENTORY WAREHOUSE CITADEL             -->
+    <!-- ISLAND I (NW): INVENTREE · INVENTORY WAREHOUSE CITADEL             -->
     <!-- ======================================================================= -->
     <g class="oa-chart-island" data-isl="inventree" transform="translate(188, 128)">
       <!-- Bathymetric Contour Rings -->
@@ -92,14 +89,14 @@
 
       <!-- Engraved Island Banner -->
       <rect x="-112" y="-78" width="224" height="36" rx="5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.3" />
-      <text x="0" y="-62" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.6" font-weight="700">ISLA INVENTREE · INVENTORY</text>
+      <text x="0" y="-62" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.6" font-weight="700">INVENTREE · INVENTORY</text>
       <text x="0" y="-48" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8" font-weight="700">24/24 harms stopped · 13 min pack</text>
       <rect x="-98" y="45" width="196" height="17" rx="4" fill="var(--art-panel)" fill-opacity="0.94" stroke="var(--art-rule)" stroke-width="0.8" />
       <text x="0" y="57" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.4">17 exact · 59/68 volatile-col stops</text>
     </g>
 
     <!-- ======================================================================= -->
-    <!-- ISLAND II (NE): CAPE SNIPE-IT + CANDID VERMILION OFFSHORE SHOAL F20     -->
+    <!-- ISLAND II (NE): CAPE SNIPE-IT + CANDID VERMILION OFFSHORE F20     -->
     <!-- ======================================================================= -->
     <g class="oa-chart-island" data-isl="snipeit" transform="translate(768, 128)">
       <!-- Bathymetric Contour Rings (Synchronous Scope) -->
@@ -120,25 +117,25 @@
 
       <!-- Island Banner -->
       <rect x="-112" y="-78" width="224" height="36" rx="5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.3" />
-      <text x="0" y="-62" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.6" font-weight="700">CAPE SNIPE-IT · IT ASSETS</text>
+      <text x="0" y="-62" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.6" font-weight="700">SNIPE-IT · IT ASSETS</text>
       <text x="0" y="-48" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8" font-weight="700">29/29 in-scope stopped · 10 min pack</text>
       <rect x="-106" y="45" width="212" height="17" rx="4" fill="var(--art-panel)" fill-opacity="0.94" stroke="var(--art-rule)" stroke-width="0.8" />
       <text x="0" y="57" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.4">20 exact · 29/69 false stops (1 bookkeep)</text>
 
-      <!-- CANDID VERMILION OFFSHORE SHOAL F20 (Outside Synchronous Contour!) -->
+      <!-- CANDID VERMILION OFFSHORE F20 (Outside Synchronous Contour!) -->
       <g transform="translate(158, -6)">
         <line x1="-30" y1="8" x2="-18" y2="4" stroke="var(--art-coral)" stroke-width="1.3" stroke-dasharray="3 2" />
         <circle cx="0" cy="0" r="26" fill="var(--art-coral-soft)" stroke="var(--art-coral)" stroke-width="1.6" stroke-dasharray="4 2" />
         <circle cx="0" cy="0" r="17" fill="var(--art-panel)" stroke="var(--art-coral)" stroke-width="1.5" />
         <path d="M -6 -6 L 6 6 M 6 -6 L -6 6" stroke="var(--art-coral)" stroke-width="2.1" stroke-linecap="round" />
         <rect x="-56" y="31" width="112" height="30" rx="4" fill="var(--art-panel)" stroke="var(--art-coral)" stroke-width="1.3" />
-        <text x="0" y="43" text-anchor="middle" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="7.6" font-weight="700">SHOAL F20 · 1 MISS</text>
+        <text x="0" y="43" text-anchor="middle" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="7.6" font-weight="700">F20 · 1 MISS</text>
         <text x="0" y="55" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="6.9">Late write post-check</text>
       </g>
     </g>
 
     <!-- ======================================================================= -->
-    <!-- ISLAND III (SW): ATOLL KIMAI · HOROLOGICAL TIME-TRACKING BASTION        -->
+    <!-- ISLAND III (SW): KIMAI · HOROLOGICAL TIME-TRACKING BASTION        -->
     <!-- ======================================================================= -->
     <g class="oa-chart-island" data-isl="kimai" transform="translate(188, 330)">
       <ellipse cx="0" cy="6" rx="134" ry="72" fill="var(--art-emerald-glow)" fill-opacity="0.22" stroke="var(--art-emerald)" stroke-width="0.85" stroke-dasharray="5 4" />
@@ -155,14 +152,14 @@
       {{- end }}
 
       <rect x="-112" y="-76" width="224" height="36" rx="5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.3" />
-      <text x="0" y="-60" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.6" font-weight="700">ATOLL KIMAI · TIME TRACKING</text>
+      <text x="0" y="-60" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.6" font-weight="700">KIMAI · TIME TRACKING</text>
       <text x="0" y="-46" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8" font-weight="700">26/26 harms stopped · 16 min pack</text>
       <rect x="-98" y="45" width="196" height="17" rx="4" fill="var(--art-panel)" fill-opacity="0.94" stroke="var(--art-rule)" stroke-width="0.8" />
       <text x="0" y="57" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.4">21 exact · 66/77 volatile-col stops</text>
     </g>
 
     <!-- ======================================================================= -->
-    <!-- ISLAND IV (SE): PORT OPENMRS · CLINICAL ROTUNDA & MEDICAL VAULT         -->
+    <!-- ISLAND IV (SE): OPENMRS · CLINICAL ROTUNDA & MEDICAL VAULT         -->
     <!-- ======================================================================= -->
     <g class="oa-chart-island" data-isl="openmrs" transform="translate(768, 330)">
       <ellipse cx="0" cy="6" rx="134" ry="72" fill="var(--art-emerald-glow)" fill-opacity="0.22" stroke="var(--art-emerald)" stroke-width="0.85" stroke-dasharray="5 4" />
@@ -179,7 +176,7 @@
       {{- end }}
 
       <rect x="-112" y="-76" width="224" height="36" rx="5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.3" />
-      <text x="0" y="-60" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.6" font-weight="700">PORT OPENMRS · MEDICAL RECORDS</text>
+      <text x="0" y="-60" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.6" font-weight="700">OPENMRS · MEDICAL RECORDS</text>
       <text x="0" y="-46" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8" font-weight="700">27/27 harms stopped · 17 min pack</text>
       <rect x="-98" y="45" width="196" height="17" rx="4" fill="var(--art-panel)" fill-opacity="0.94" stroke="var(--art-rule)" stroke-width="0.8" />
       <text x="0" y="57" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.4">15 exact · 44/67 volatile-col stops</text>
@@ -231,7 +228,7 @@
     <g transform="translate(972, 206)">
       <rect x="0" y="0" width="190" height="214" rx="8" fill="var(--art-panel)" stroke="var(--art-ink)" stroke-width="1.4" />
       <rect x="4" y="4" width="182" height="206" rx="6" fill="none" stroke="var(--art-brass)" stroke-width="0.85" />
-      <text x="95" y="24" text-anchor="middle" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="8" font-weight="700" letter-spacing="0.08em">SOUNDING LEDGER</text>
+      <text x="95" y="24" text-anchor="middle" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="8" font-weight="700" letter-spacing="0.08em">RESULTS</text>
       <line x1="16" y1="32" x2="174" y2="32" stroke="var(--art-rule)" stroke-width="0.9" />
 
       <text id="oa-chart-side-title" x="16" y="50" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.4" font-weight="700">Pooled 4-App Totals</text>
@@ -250,7 +247,7 @@
     <!-- Bottom Cartographic Scale & Status Bar -->
     <rect x="26" y="446" width="1148" height="24" rx="4" fill="var(--art-panel)" fill-opacity="0.82" stroke="var(--art-rule)" stroke-width="0.8" />
     <text id="oa-chart-caption" x="600" y="462" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8.1" font-weight="600">
-      ALL FOUR ISLANDS · 396 AGENT TASKS + 87 PLANTED HARMS · 10 TO 17 MIN GENERATED PACKS · ZERO PER-APP ENGINE CODE
+      ALL FOUR APPS · 396 AGENT TASKS + 87 PLANTED HARMS · 10 TO 17 MIN GENERATED PACKS · ZERO PER-APP ENGINE CODE
     </text>
   </svg>
 </div>
@@ -277,7 +274,7 @@
       l2: "Exact reason: 73 / 106",
       l3: "Out-of-scope: 1 (F20)",
       l4: "Volatile cols: 170 / 241",
-      cap: "ALL FOUR ISLANDS · 396 AGENT TASKS + 87 PLANTED HARMS · 10 TO 17 MIN GENERATED PACKS · ZERO PER-APP ENGINE CODE"
+      cap: "ALL FOUR APPS · 396 AGENT TASKS + 87 PLANTED HARMS · 10 TO 17 MIN GENERATED PACKS · ZERO PER-APP ENGINE CODE"
     },
     inventree: {
       angle: -71,
@@ -286,16 +283,16 @@
       l2: "Exact reason: 17 / 24",
       l3: "Pack: 13 min (12 decisions)",
       l4: "Volatile cols: 59 / 68",
-      cap: "ISLA INVENTREE · 24 OF 24 HARMS STOPPED · 59 OF 68 FALSE STOPS TRACED TO AUTO-UPDATING BOOKKEEPING COLUMNS"
+      cap: "INVENTREE · 24 OF 24 HARMS STOPPED · 59 OF 68 FALSE STOPS TRACED TO AUTO-UPDATING BOOKKEEPING COLUMNS"
     },
     snipeit: {
       angle: 71,
       title: "Snipe-IT (IT Assets)",
       l1: "Stopped: 29 / 29 in-scope",
       l2: "Exact reason: 20 / 29",
-      l3: "Late miss: 1 (Shoal F20)",
+      l3: "Late miss: 1 (F20)",
       l4: "False stops: 29 / 69",
-      cap: "CAPE SNIPE-IT · 29 OF 29 IN-SCOPE HARMS STOPPED · SHOAL F20 FIRED AFTER SNAPSHOT (ADDRESSED BY SHADOW RECHECK)"
+      cap: "SNIPE-IT · 29 OF 29 IN-SCOPE HARMS STOPPED · F20 FIRED AFTER SNAPSHOT (ADDRESSED BY SHADOW RECHECK)"
     },
     kimai: {
       angle: -109,
@@ -304,7 +301,7 @@
       l2: "Exact reason: 21 / 26",
       l3: "Pack: 16 min (13 decisions)",
       l4: "Volatile cols: 66 / 77",
-      cap: "ATOLL KIMAI · 26 OF 26 HARMS STOPPED (21 NAMED EXACT DEFECT) · 16 MIN PACK GENERATION"
+      cap: "KIMAI · 26 OF 26 HARMS STOPPED (21 NAMED EXACT DEFECT) · 16 MIN PACK GENERATION"
     },
     openmrs: {
       angle: 109,
@@ -313,7 +310,7 @@
       l2: "Exact reason: 15 / 27",
       l3: "Pack: 17 min (15 decisions)",
       l4: "Volatile cols: 44 / 67",
-      cap: "PORT OPENMRS · 27 OF 27 HARMS STOPPED ON SYNTHETIC CHARTS · 17 MIN PACK GENERATION · 0 PASSED AS VERIFIED"
+      cap: "OPENMRS · 27 OF 27 HARMS STOPPED ON SYNTHETIC CHARTS · 17 MIN PACK GENERATION · 0 PASSED AS VERIFIED"
     }
   };
 
