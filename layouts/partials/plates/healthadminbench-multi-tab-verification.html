@@ -1,10 +1,6 @@
-{{- /* Bespoke Interactive Wide-Cinema Plate for healthadminbench-multi-tab-verification:
-       Grand sunlit clinical dispatch rotunda in fine isometric perspective (1200x480).
-       Twin synchronized glass verification portals flank a central chart ledger conduit
-       while pneumatic brass tubes carry verified dossiers and elevate a single near-twin
-       collision card (1958-03-22 != 1958-03-27) onto an illuminated supervisor lectern. */ -}}
+{{- /* Interactive article plate (1200x480): the agent works in Tab 1 while a read-only Tab 2 reopens each saved record; a birth-date mismatch (1958-03-22 != 1958-03-27) is held for a supervisor. */ -}}
 <div class="oa-article-plate__bar">
-  <span class="oa-mono-tag">PLATE VIII · CLINICAL DISPATCH ROTUNDA &amp; SECOND-TAB COMMIT LEDGER</span>
+  <span class="oa-mono-tag">Checking a clinical save in a second browser tab</span>
   <div class="oa-plate-switches" role="tablist" aria-label="Compare same-tab check against second-tab verification">
     <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-hab-mode="same">Same-Tab Check · 20.8% False Alarms</button>
     <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-hab-mode="multi">Second-Tab Check · 4.2% False Alarms</button>
@@ -12,8 +8,8 @@
 </div>
 
 <svg class="oa-article-plate__svg" id="oa-hab-plate-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="hab-plate-title hab-plate-desc" xmlns="http://www.w3.org/2000/svg">
-  <title id="hab-plate-title">Clinical dispatch rotunda with twin synchronized browser portals, central commit ledger, and supervisor sign-off lectern</title>
-  <desc id="hab-plate-desc">In a sunlit architectural rotunda, Tab 1 runs clinical prior-auth and denial forms while Tab 2 verifies committed state through a central ledger conduit, routing verified claims cleanly and elevating Rosa Delgado's 1958-03-22 versus 1958-03-27 birth-date collision to a supervisor lectern.</desc>
+  <title id="hab-plate-title">An agent saves in one browser tab while a second tab reopens the record to check the save</title>
+  <desc id="hab-plate-desc">Tab 1 is where the agent fills prior-auth and denial forms. Tab 2 is a separate read-only tab that reopens each saved record to check it. Verified claims go through; Rosa Delgado's birth-date mismatch (1958-03-22 versus 1958-03-27) is held for a supervisor.</desc>
 
   <defs>
     <!-- Sunlit Rotunda Oculus Cone -->
@@ -224,7 +220,7 @@
   <!-- Verified Dossier Capsules Gliding in Lower Tube -->
   <rect x="892" y="357" width="32" height="14" rx="5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.3" />
   <rect x="942" y="357" width="32" height="14" rx="5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.3" />
-  <text x="1144" y="385" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="7.5" font-weight="700">VERIFIED DOSSIERS -&gt; AUTO-COMMITTED</text>
+  <text x="1144" y="385" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="7.5" font-weight="700">VERIFIED CLAIMS -&gt; AUTO-COMMITTED</text>
 
   <!-- Pneumatic Tube 2 (Upper Elevation Tube Lifting Collision Card onto Lectern) -->
   <path d="M 796 206 C 832 206, 832 142, 868 142" fill="none" stroke="url(#hab-brass-pipe)" stroke-width="11" stroke-linecap="round" />
@@ -239,7 +235,7 @@
     <path d="M 144 26 L 144 8 Q 144 -2 124 2" fill="none" stroke="var(--art-brass)" stroke-width="1.8" />
     <polygon points="112,2 136,2 142,11 106,11" fill="var(--art-brass)" />
     <circle cx="124" cy="14" r="4" fill="var(--art-brass)" filter="url(#hab-glow)" />
-    <text x="156" y="11" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="7.5" font-weight="700" letter-spacing="0.07em">SUPERVISOR SIGN-OFF LECTERN</text>
+    <text x="156" y="11" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="7.5" font-weight="700" letter-spacing="0.07em">SUPERVISOR SIGN-OFF</text>
 
     <!-- Same-Tab Ghost False-Alarm Stack (Hidden in Multi-Tab, Revealed in Same-Tab!) -->
     <g id="hab-noise-stack" style="opacity: 0; transition: opacity 220ms ease;">
@@ -350,7 +346,7 @@
       falseBig: ["20.8% (5 of 24 runs)", "var(--art-coral)"],
       falseWidth: "56",
       noiseOpacity: "1",
-      caption: "Same-Tab Check (20.8% False Alarms): Reloading inside the agent's active tab cuts silent errors from 70.8% to 45.8%, yet wipes portal navigation and triggers 5 of 24 (20.8%) false escalations across 51 critic calls, flooding the supervisor's lectern."
+      caption: "Same-Tab Check (20.8% False Alarms): Reloading inside the agent's active tab cuts silent errors from 70.8% to 45.8%, yet wipes portal navigation and triggers 5 of 24 (20.8%) false escalations across 51 critic calls, flooding the supervisor's review queue."
     },
     multi: {
       t1Stroke: "var(--art-cobalt)",

@@ -38,13 +38,12 @@
     });
   }
 
-  /* 3. Monumental Masthead Observatory: Chamber Switcher & Pointer Parallax */
+  /* 3. Masthead diagram: part switcher and pointer parallax */
   var observatory = document.getElementById("oa-observatory");
   if (observatory) {
     var obsBtns = observatory.querySelectorAll("[data-obs-target]");
     var obsChambers = observatory.querySelectorAll(".oa-obs-chamber[data-chamber]");
     var obsCaption = document.getElementById("oa-obs-caption");
-    var obsCoords = document.getElementById("oa-obs-coords");
     var obsStage = document.getElementById("oa-obs-stage");
     var parallaxLayers = observatory.querySelectorAll(".oa-obs-layer[data-parallax]");
 
@@ -102,12 +101,6 @@
         if (!rect.width || !rect.height) return;
         targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
         targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
-        if (obsCoords) {
-          var az = (60 + targetX * 14.5).toFixed(1);
-          var el = (targetY * -6.4).toFixed(1);
-          var sign = parseFloat(el) >= 0 ? "+" : "";
-          obsCoords.textContent = "AZIMUTH 0" + az + "° · ELEV " + sign + el + "° · THREE-CHAMBER VERIFICATION BENCH";
-        }
         if (!rafId) {
           rafId = requestAnimationFrame(stepParallax);
         }
@@ -116,9 +109,6 @@
       obsStage.addEventListener("pointerleave", function () {
         targetX = 0;
         targetY = 0;
-        if (obsCoords) {
-          obsCoords.textContent = "AZIMUTH 060.0° · SCALE 1:1 · THREE-CHAMBER VERIFICATION BENCH";
-        }
         if (!rafId) {
           rafId = requestAnimationFrame(stepParallax);
         }

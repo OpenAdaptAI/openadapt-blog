@@ -1,22 +1,20 @@
-{{- /* Monumental Plate VIII: Sweeping Three-Pier Architectural Saga Suspension Bridge
-       (layouts/partials/plates/record-each-surface-then-compose.html, 1200x480 viewBox).
-       Links Browser Portal, Native Desktop App, and Remote Citrix Frame across process
-       isolation chasms via verified checkpoint keystones and interactive stage controls. */ -}}
+{{- /* Article plate (layouts/partials/plates/record-each-surface-then-compose.html, 1200x480 viewBox).
+       Browser portal, native desktop app, and remote Citrix steps joined only by checked handoffs, with interactive step controls. */ -}}
 <div class="oa-plate-compose" id="oa-plate-compose">
   <div class="oa-article-plate__bar">
-    <span class="oa-mono-tag">PLATE VIII · THREE-PIER SAGA SUSPENSION BRIDGE &amp; KEYSTONE HANDOFF</span>
+    <span class="oa-mono-tag">Browser, desktop, and Citrix steps joined by a checked handoff</span>
     <div class="oa-plate-switches" role="tablist" aria-label="Select cross-application composition stage">
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-cmp-stage="all" data-cmp-readout="FULL SAGA SPAN · 0 SCREEN GUESSES PASSED FORWARD" data-cmp-caption="On WindowsWorld, agent success drops from 46.15% within one app to 14.29% across two apps of equal length. OpenAdapt records each surface separately and connects them only through facts confirmed in the system of record.">Full Span</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p1" data-cmp-readout="PIER I · BROWSER PORTAL INTAKE &amp; RECORD CHECK" data-cmp-caption="Pier I (Browser Portal): Stays inside one browser tab, enters the referral, and reads the saved record back by a separate route. Unverified window titles and clipboard guesses are deflected before the bridge.">Pier I · Browser</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="k1" data-cmp-readout="KEYSTONE I · VERIFIED HANDOFF (intake.patient_id)" data-cmp-caption="Keystone Handoff: Authoring refuses any handoff field not bound by the predecessor's confirmed record check. If Pier I stops or times out, the keystone gate stays locked and Pier II never starts.">Keystone Handoff</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p2" data-cmp-readout="PIER II · NATIVE DESKTOP BILLING LEDGER" data-cmp-caption="Pier II (Native Desktop App): Bound to a single OS application identity. Starts with the confirmed patient_id already populated, posts the charge, and runs its own independent record read-back.">Pier II · Desktop</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p3" data-cmp-readout="PIER III · PROCESS CONTRACT V1 &amp; REMOTE CITRIX FRAME" data-cmp-caption="Pier III (Remote Citrix Frame &amp; Process Contract v1): Checks Ed25519 qualification envelopes (<=30 days) before dispatch, passes artifacts by sha256 digest, and emits one signed ProcessEvidenceReceiptV1.">Pier III · Citrix Frame</button>
+      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-cmp-stage="all" data-cmp-readout="FULL WORKFLOW · 0 SCREEN GUESSES PASSED FORWARD" data-cmp-caption="On WindowsWorld, agent success drops from 46.15% within one app to 14.29% across two apps of equal length. OpenAdapt records each surface separately and connects them only through facts confirmed in the system of record.">Full Span</button>
+      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p1" data-cmp-readout="STEP 1 · BROWSER PORTAL INTAKE &amp; RECORD CHECK" data-cmp-caption="Step 1 (Browser Portal): Stays inside one browser tab, enters the referral, and reads the saved record back by a separate route. Unverified window titles and clipboard guesses are rejected before the handoff.">Step 1 · Browser</button>
+      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="k1" data-cmp-readout="HANDOFF 1 · VERIFIED (intake.patient_id)" data-cmp-caption="Handoff: Authoring refuses any handoff field not bound by the predecessor's confirmed record check. If step 1 stops or times out, the handoff stays closed and step 2 never starts.">Checked Handoff</button>
+      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p2" data-cmp-readout="STEP 2 · NATIVE DESKTOP BILLING" data-cmp-caption="Step 2 (Native Desktop App): Bound to a single OS application identity. Starts with the confirmed patient_id already populated, posts the charge, and runs its own independent record read-back.">Step 2 · Desktop</button>
+      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p3" data-cmp-readout="STEP 3 · PROCESS CONTRACT V1 &amp; REMOTE CITRIX FRAME" data-cmp-caption="Step 3 (Remote Citrix Frame &amp; Process Contract v1): Checks Ed25519 qualification envelopes (<=30 days) before dispatch, passes artifacts by sha256 digest, and emits one signed ProcessEvidenceReceiptV1.">Step 3 · Citrix Frame</button>
     </div>
   </div>
 
   <svg class="oa-article-plate__svg" id="oa-cmp-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="cmp-plate-title cmp-plate-desc" xmlns="http://www.w3.org/2000/svg">
-    <title id="cmp-plate-title">Three-pier architectural Saga suspension bridge linking Browser, Native Desktop, and Citrix frames</title>
-    <desc id="cmp-plate-desc">A three-tower stone and brass suspension bridge spanning isolation chasms: Pier I holds an isometric Browser Portal with subterranean read-back, Keystone I passes only the confirmed patient_id to Pier II's Native Desktop App, and Keystone II seals the handoff to Pier III's Remote Citrix Frame.</desc>
+    <title id="cmp-plate-title">Browser, native desktop, and Citrix steps joined by a checked handoff</title>
+    <desc id="cmp-plate-desc">Three steps in separate apps: a browser portal step that reads its saved record back, a native desktop step, and a remote Citrix step. Only confirmed facts pass between steps: step 1 hands the confirmed patient_id to step 2, and step 2 hands a checked handoff to step 3.</desc>
 
     <defs>
       <radialGradient id="cmp-aura" cx="50%" cy="42%" r="48%">
@@ -57,8 +55,8 @@
       {{- $maj := eq (mod $i 6) 0 }}
       <line x1="{{ $tx }}" y1="26" x2="{{ $tx }}" y2="{{ if $maj }}34{{ else }}30{{ end }}" stroke="var(--art-ink-faint)" stroke-width="{{ if $maj }}1{{ else }}0.6{{ end }}" opacity="{{ if $maj }}0.68{{ else }}0.36{{ end }}" />
     {{- end }}
-    <text x="48" y="20" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="7.6" letter-spacing="0.08em">COMPOSITION ELEVATION · SCHEMA openadapt.composition/v1 &amp; process-contract/v1</text>
-    <text x="1152" y="20" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="7.6" font-weight="600" letter-spacing="0.08em" id="cmp-svg-readout">FULL SAGA SPAN · 0 SCREEN GUESSES PASSED FORWARD</text>
+    <text x="48" y="20" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="7.6" letter-spacing="0.08em">COMPOSED WORKFLOW · SCHEMA openadapt.composition/v1 &amp; process-contract/v1</text>
+    <text x="1152" y="20" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="7.6" font-weight="600" letter-spacing="0.08em" id="cmp-svg-readout">FULL WORKFLOW · 0 SCREEN GUESSES PASSED FORWARD</text>
 
     <!-- Subterranean Chasm & Bedrock Foundation Strata (y=356..444) -->
     <rect x="36" y="356" width="1128" height="86" fill="url(#cmp-chasm)" />
@@ -122,7 +120,7 @@
       <line x1="186" y1="268" x2="186" y2="428" stroke="var(--art-emerald)" stroke-width="2" stroke-dasharray="5 4" class="oa-svg-beam-up" />
       <ellipse cx="186" cy="428" rx="34" ry="8" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.4" />
       <circle cx="186" cy="428" r="3.2" fill="var(--art-emerald)" />
-      <text x="186" y="50" text-anchor="middle" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="8" font-weight="700">PIER I · BROWSER INTAKE</text>
+      <text x="186" y="50" text-anchor="middle" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="8" font-weight="700">STEP 1 · BROWSER INTAKE</text>
     </g>
 
     <!-- ======================================================================= -->
@@ -144,7 +142,7 @@
         </g>
         <polygon points="0,-20 18,0 0,20 -18,0" fill="var(--art-emerald-glow)" stroke="var(--art-emerald)" stroke-width="1.5" />
         <circle cx="0" cy="0" r="4" fill="var(--art-emerald)" filter="url(#cmp-glow)" />
-        <text x="0" y="48" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="7.8" font-weight="700">KEYSTONE · patient_id</text>
+        <text x="0" y="48" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="7.8" font-weight="700">HANDOFF · patient_id</text>
       </g>
     </g>
 
@@ -174,7 +172,7 @@
       <line x1="600" y1="268" x2="600" y2="428" stroke="var(--art-emerald)" stroke-width="2" stroke-dasharray="5 4" class="oa-svg-beam-up" />
       <ellipse cx="600" cy="428" rx="36" ry="8.5" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.4" />
       <circle cx="600" cy="428" r="3.2" fill="var(--art-emerald)" />
-      <text x="600" y="46" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8" font-weight="700">PIER II · NATIVE DESKTOP</text>
+      <text x="600" y="46" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8" font-weight="700">STEP 2 · NATIVE DESKTOP</text>
     </g>
 
     <!-- ======================================================================= -->
@@ -209,7 +207,7 @@
       <line x1="1014" y1="268" x2="1014" y2="428" stroke="var(--art-emerald)" stroke-width="2" stroke-dasharray="5 4" class="oa-svg-beam-up" />
       <ellipse cx="1014" cy="428" rx="34" ry="8" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.4" />
       <circle cx="1014" cy="428" r="3.2" fill="var(--art-emerald)" />
-      <text x="1014" y="50" text-anchor="middle" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="8" font-weight="700">PIER III · CITRIX FRAME</text>
+      <text x="1014" y="50" text-anchor="middle" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="8" font-weight="700">STEP 3 · CITRIX FRAME</text>
     </g>
 
     <!-- Discreet Museum Frieze Engravings Along Base Margin -->

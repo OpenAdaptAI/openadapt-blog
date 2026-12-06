@@ -1,13 +1,9 @@
-{{- /* Monumental Article Plate: What Happens to Agent Cost and Rate Limits at 500 Runs.
-       1200x480 sweeping isometric two-level architectural viaduct & horological rail yard:
-       Upper Stone Viaduct: repeated-inference engines pile up behind a crimson
-                            429 QUOTA (250 RPD) floodgate after 219 LLM calls at episode 36.
-       Lower Maglev Track: a meshing brass master cam stamps sleek zero-token carriages
-                           gliding past mileposts 1, 36, 100, and 500.
-       Right Instrument Bay: clean 10px metric tracks with labels strictly ABOVE every bar
-                             and interactive scale buttons (1, 36, 100, 500 runs). */ -}}
+{{- /* Article plate (1200x480): model calls, wall time, and spend at 1, 36, 100, and 500 runs.
+       Top row: unwrapped agent stops at a 429 quota (250 RPD) after 219 LLM calls at episode 36.
+       Bottom row: compiled replay with zero-token warm runs.
+       Right: metric bars with labels above each bar and scale buttons (1, 36, 100, 500 runs). */ -}}
 <div class="oa-article-plate__bar">
-  <span class="oa-mono-tag">PLATE IV · TWO-LEVEL VIADUCT · 250 RPD QUOTA FLOODGATE VS. ZERO-TOKEN MAGLEV</span>
+  <span class="oa-mono-tag">Agent quota at 250 requests per day vs. zero-token replay</span>
   <div class="oa-plate-switches" role="tablist" aria-label="Inspect run volume across 1 to 500 runs">
     <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-viaduct-scale="1">1 run</button>
     <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-viaduct-scale="36">36 runs · Quota Wall</button>
@@ -17,8 +13,8 @@
 </div>
 
 <svg class="oa-article-plate__svg" id="oa-viaduct-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="v500-title v500-desc" xmlns="http://www.w3.org/2000/svg">
-  <title id="v500-title">Two-level viaduct comparing unwrapped Gemini hitting Google's 250 RPD quota wall at run 36 versus OpenAdapt zero-token warm maglev replay to 500 runs</title>
-  <desc id="v500-desc">Left: a two-level architectural viaduct where unwrapped inference engines back up behind a crimson 429 Quota (250 RPD) floodgate after 219 calls on the upper deck, while a meshing brass master cam feeds sleek zero-token carriages past milepost 500 on the lower maglev rail. Right: precision 10px instrument bars comparing API calls, wall time, and cumulative spend.</desc>
+  <title id="v500-title">An unwrapped agent stops at a 250-requests-per-day quota while compiled replay continues to 500 runs</title>
+  <desc id="v500-desc">Left, top row: the unwrapped agent stops at a 429 quota error (250 requests per day) after 219 model calls. Left, bottom row: compiled replay makes 10 model calls on the first cold run and none on warm replays, and reaches run 500. Right: bars comparing API calls, wall time, and cumulative spend.</desc>
 
   <defs>
     <linearGradient id="v500-stone" x1="0" y1="0" x2="0" y2="1">
@@ -61,7 +57,7 @@
   <!-- ======================================================================= -->
   <g id="v500-viaduct-bay">
     <!-- UPPER LEVEL: Stone Viaduct & Crimson 429 QUOTA (250 RPD) Floodgate -->
-    <text x="40" y="50" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="8.6" font-weight="700" letter-spacing="0.08em">UPPER VIADUCT · UNWRAPPED AGENT (6.1 CALLS/RUN · 34.1s MEDIAN)</text>
+    <text x="40" y="50" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="8.6" font-weight="700" letter-spacing="0.08em">UNWRAPPED AGENT (6.1 CALLS/RUN · 34.1s MEDIAN)</text>
 
     <!-- Flare Behind Crimson 429 Floodgate -->
     <ellipse cx="458" cy="134" rx="92" ry="66" fill="url(#v500-gate-flare)" />
@@ -132,7 +128,7 @@
     <!-- =================================================================== -->
     <!-- LOWER LEVEL: Horological Brass Master Cam & Zero-Token Maglev Track -->
     <!-- =================================================================== -->
-    <text x="40" y="258" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.6" font-weight="700" letter-spacing="0.08em">LOWER MAGLEV · OPENADAPT KERNEL (10 COLD CALLS · 0-TOKEN WARM REPLAY)</text>
+    <text x="40" y="258" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.6" font-weight="700" letter-spacing="0.08em">OPENADAPT KERNEL (10 COLD CALLS · 0-TOKEN WARM REPLAY)</text>
 
     <!-- Horological Brass Master Cam (cx=98, cy=334) + Meshing Sapphire Pinion (cx=156, cy=294) -->
     <g transform="translate(98, 334)">
@@ -205,7 +201,7 @@
     <g transform="translate(584, 366)">
       <line x1="0" y1="0" x2="0" y2="12" stroke="var(--art-emerald)" stroke-width="1.8" />
       <rect x="-52" y="12" width="104" height="32" rx="4" fill="var(--art-emerald-glow)" stroke="var(--art-emerald)" stroke-width="1.5" />
-      <text x="0" y="25" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8" font-weight="700">MILEPOST 500</text>
+      <text x="0" y="25" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8" font-weight="700">RUN 500</text>
       <text x="0" y="37" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="7.2" font-weight="600">$0 warm · 2.4s</text>
     </g>
   </g>

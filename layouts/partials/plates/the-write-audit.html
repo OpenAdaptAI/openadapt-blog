@@ -1,21 +1,19 @@
-{{- /* Monumental Plate V: Precision Apothecary Balance & Four-Chamber Optical X-Ray Sorting Apparatus
-       (layouts/partials/plates/the-write-audit.html, 1200x480 viewBox).
-       Separates solid-gold/emerald verified writes, crimson phantom bad saves,
-       amber lost-reply holds, and sapphire caught faults across Tiers 0, 2, and 3. */ -}}
+{{- /* Article plate (layouts/partials/plates/the-write-audit.html, 1200x480 viewBox).
+       Sorts runs into verified writes, phantom bad saves, lost-reply holds, and caught faults across Tiers 0, 2, and 3. */ -}}
 <div class="oa-plate-audit" id="oa-plate-audit" data-audit-state="all">
   <div class="oa-article-plate__bar">
-    <span class="oa-mono-tag">PLATE V · APOTHECARY BALANCE &amp; FOUR-CHAMBER X-RAY SORTER</span>
+    <span class="oa-mono-tag">Bad saves that pass at each check level</span>
     <div class="oa-plate-switches" role="tablist" aria-label="Select write-audit verification tier">
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-wa-tier="all" data-wa-tilt="-5.5" data-wa-readout="ALL TIERS · MEDPLUM 5.2.8: 28/111 &amp; 33/111 MISREPORTS" data-wa-caption="A naive success rate weighs finished runs equally, mixing solid verified saves with hollow phantom writes. The optical sorter separates runs into four chambers across Tiers 0, 2, and 3.">All Tiers</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-wa-tier="t0" data-wa-tilt="-7.5" data-wa-readout="TIER 0 · SCREEN BANNER · 54/72 BAD SAVES PASSED (75.0%)" data-wa-caption="Tier 0 (Screen Banner): Trusts the UI toast or spinner. In our 90-run fault study, 54 of 72 bad saves slipped into the Silent Bad Save chamber, tipping the balance toward false confidence.">Tier 0 · Banner (54/72)</button>
+      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-wa-tier="all" data-wa-tilt="-5.5" data-wa-readout="ALL TIERS · MEDPLUM 5.2.8: 28/111 &amp; 33/111 MISREPORTS" data-wa-caption="A naive success rate weighs finished runs equally, mixing verified saves with phantom writes. Checking at Tiers 0, 2, and 3 sorts runs into four outcomes.">All Tiers</button>
+      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-wa-tier="t0" data-wa-tilt="-7.5" data-wa-readout="TIER 0 · SCREEN BANNER · 54/72 BAD SAVES PASSED (75.0%)" data-wa-caption="Tier 0 (Screen Banner): Trusts the UI toast or spinner. In our 90-run fault study, 54 of 72 bad saves were counted as successes (Silent Bad Save).">Tier 0 · Banner (54/72)</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-wa-tier="t2" data-wa-tilt="-1.8" data-wa-readout="TIER 2 · SINGLE RECORD READ · 9/72 BAD SAVES PASSED (12.5%)" data-wa-caption="Tier 2 (API / Record Read): Queries the target record by ID over a separate route, catching 63 of 72 bad saves. Only 9 side-effect writes to an unread billing table escaped.">Tier 2 · Record Read (9/72)</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-wa-tier="t3" data-wa-tilt="0" data-wa-readout="TIER 3 · FULL TABLE AUDIT · 0/72 BAD SAVES PASSED (0.0%)" data-wa-caption="Tier 3 (System-of-Record Audit): Compares every database table before and after the write, passing 0 of 72 bad saves while holding 9 lost-reply timeouts safely for human review.">Tier 3 · All Tables (0/72)</button>
     </div>
   </div>
 
   <svg class="oa-article-plate__svg" id="oa-wa-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="wa-plate-title wa-plate-desc" xmlns="http://www.w3.org/2000/svg">
-    <title id="wa-plate-title">Precision apothecary balance and four-chamber optical X-ray write sorter</title>
-    <desc id="wa-plate-desc">Left: a sculpted apothecary beam balance weighing solid verified ingots and amber lost-reply holds against hollow crimson phantom saves. Right: an overhead optical X-ray prism projecting through Tier 0, Tier 2, and Tier 3 strata into four isometric sorting chambers.</desc>
+    <title id="wa-plate-title">Bad saves that pass at each check level, sorted into four outcomes</title>
+    <desc id="wa-plate-desc">Left: a balance comparing verified saves and lost-reply holds with phantom saves. Right: checks at Tier 0 (screen), Tier 2 (API read), and Tier 3 (all tables) sort each run into one of four outcomes.</desc>
 
     <defs>
       <radialGradient id="wa-aura" cx="56%" cy="46%" r="44%">
@@ -62,7 +60,7 @@
       {{- $maj := eq (mod $i 6) 0 }}
       <line x1="{{ $tx }}" y1="26" x2="{{ $tx }}" y2="{{ if $maj }}34{{ else }}30{{ end }}" stroke="var(--art-ink-faint)" stroke-width="{{ if $maj }}1{{ else }}0.6{{ end }}" opacity="{{ if $maj }}0.68{{ else }}0.36{{ end }}" />
     {{- end }}
-    <text x="48" y="20" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="7.6" letter-spacing="0.08em">STATION I · APOTHECARY EQUILIBRIUM</text>
+    <text x="48" y="20" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="7.6" letter-spacing="0.08em">I · VERIFIED VS. PHANTOM SAVES</text>
     <text x="1152" y="20" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="7.6" font-weight="600" letter-spacing="0.08em" id="wa-svg-readout">ALL TIERS · MEDPLUM 5.2.8: 28/111 &amp; 33/111 MISREPORTS</text>
 
     <!-- 1-Point Perspective Floor Plinth (Horizon y=362 to Foreground y=444) -->
@@ -288,7 +286,7 @@
 
   <div class="oa-observatory__placard">
     <p class="oa-observatory__caption" id="oa-wa-caption">
-      A naive success rate weighs finished runs equally, mixing solid verified saves with hollow phantom writes. The optical sorter separates runs into four chambers across Tiers 0, 2, and 3.
+      A naive success rate weighs finished runs equally, mixing verified saves with phantom writes. Checking at Tiers 0, 2, and 3 sorts runs into four outcomes.
     </p>
   </div>
 </div>

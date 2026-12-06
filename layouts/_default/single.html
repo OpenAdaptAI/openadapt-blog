@@ -1,19 +1,18 @@
 {{- define "main" }}
 {{- /* Repo override of PaperMod's single.html.
-       Upgraded editorial reading shell with GPU-composited reading progress bar,
-       wide-cinema SVG article plate, desktop sticky ScrollSpy Table of Contents,
-       and the single verified post CTA partial. */ -}}
+       Adds a reading progress bar, the per-post SVG figure, a sticky table of
+       contents on desktop, and the shared post CTA. */ -}}
 
 {{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) }}
-{{- $eyebrow := "ENGINEERING ESSAY" }}
+{{- $eyebrow := "Essay" }}
 {{- if hasPrefix $slug "openadapt-vs-" }}
-  {{- $eyebrow = "ARCHITECTURAL COMPARISON" }}
+  {{- $eyebrow = "Comparison" }}
 {{- else if in .Params.tags "benchmark" }}
-  {{- $eyebrow = "EMPIRICAL BENCHMARK" }}
+  {{- $eyebrow = "Benchmark" }}
 {{- else if in .Params.tags "quickstart" }}
-  {{- $eyebrow = "HANDS-ON FAULT LAB" }}
+  {{- $eyebrow = "Lab" }}
 {{- else if or (in .Params.tags "validation") (in .Params.tags "safety") }}
-  {{- $eyebrow = "VERIFICATION & AUDIT" }}
+  {{- $eyebrow = "Verification" }}
 {{- end }}
 
 {{- if eq .Section "posts" }}
@@ -60,7 +59,7 @@
     {{- end }}
   </header>
 
-  {{- /* Monumental Wide-Cinema SVG Plate for Every Post */ -}}
+  {{- /* Per-post SVG figure */ -}}
   {{- partial "post_artwork.html" . }}
 
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}

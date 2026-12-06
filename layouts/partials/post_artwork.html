@@ -36,8 +36,7 @@
     {{- if eq $peer "POWER-AUTOMATE" }}{{ $peer = "POWER AUTOMATE" }}{{ end }}
     {{- if eq $peer "AUTOHOTKEY" }}{{ $peer = "AUTOHOTKEY MACRO" }}{{ end }}
     <div class="oa-article-plate__bar">
-      <span class="oa-mono-tag">ARCHITECTURAL BOUNDARY PLATE · {{ $peer }} &amp; OPENADAPT</span>
-      <span class="oa-mono-tag oa-hide-sm">OPENADAPT ENGINEERING JOURNAL</span>
+      <span class="oa-mono-tag">{{ $peer }} and OpenAdapt</span>
     </div>
     <svg class="oa-article-plate__svg" viewBox="0 0 1200 380" role="img" aria-label="{{ .Title }}" xmlns="http://www.w3.org/2000/svg">
       <rect width="1200" height="380" fill="url(#plate-sky)" />
