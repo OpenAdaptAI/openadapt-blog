@@ -4,7 +4,7 @@
        conduit and 45-degree read-back mirror catching the injected server rejection. */ -}}
 <div class="oa-plate-breakit" id="oa-plate-breakit" data-brk-mode="broken">
   <div class="oa-article-plate__bar">
-    <span class="oa-mono-tag">PLATE IX · FAULT-INJECTION OPTICAL BENCH (quickstart --break-it)</span>
+    <span class="oa-mono-tag">Clean run vs. quickstart --break-it</span>
     <div class="oa-plate-switches" role="tablist" aria-label="Toggle clean run versus --break-it fault injection">
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-brk-toggle="clean" data-brk-readout="PASS 1 · CLEAN RUN · EFFECT 2/2 · VERIFIED" data-brk-caption="Clean Run (VERIFIED): MockMed accepts the triage note and persists 1 encounter row. The 45-degree read-back mirror confirms 1/1 matching record via an independent read-only endpoint and issues a shareable verified report.">Clean Run (VERIFIED)</button>
       <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-brk-toggle="broken" data-brk-readout="PASS 2 · --break-it · SCREEN 9/9 GREEN · EFFECT 0/2 · STOPPED" data-brk-caption="--break-it (STOPPED): The server rejects the save after the UI already displays 'Encounter saved' (9/9 screen checks pass). The read-back mirror finds 0 matching records, halts at Save Encounter (RECONCILIATION_REQUIRED), and refuses to retry.">--break-it (STOPPED)</button>
@@ -12,7 +12,7 @@
   </div>
 
   <svg class="oa-article-plate__svg" id="oa-brk-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="brk-plate-title brk-plate-desc" xmlns="http://www.w3.org/2000/svg">
-    <title id="brk-plate-title">Laboratory optical bench contrasting a clean verified save against --break-it server rejection</title>
+    <title id="brk-plate-title">A clean verified save compared with a --break-it run where the server rejects the save</title>
     <desc id="brk-plate-desc">A graduated precision optical rail with four mounted stations: Collimated Replay Emitter on the left, Dichroic Beam-Splitter separating the upper green UI mirage from the lower server persistence beam, a SQLite crystal vault with a fault-injection guillotine shutter, and a 45-degree silvered read-back mirror routing mismatches to a human review lantern.</desc>
 
     <defs>

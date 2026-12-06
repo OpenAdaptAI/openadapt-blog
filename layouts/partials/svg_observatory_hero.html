@@ -6,14 +6,12 @@
 <div class="oa-observatory" id="oa-observatory" data-active-chamber="all">
   <div class="oa-observatory__frame">
     <div class="oa-observatory__topline">
-      <span class="oa-mono-tag">PLATE I · THE OBSERVATORY OF THE SYSTEM OF RECORD</span>
-      <span class="oa-observatory__coords tnum" id="oa-obs-coords">AZIMUTH 060.0° · SCALE 1:1 · OPTICAL &amp; SUBTERRANEAN CUTAWAY</span>
-      <span class="oa-mono-tag oa-hide-sm">INTERACTIVE · SELECT A WING</span>
+      <span class="oa-mono-tag">Where OpenAdapt checks an agent's write</span>
     </div>
 
     <div class="oa-observatory__canvas-wrap" id="oa-obs-stage">
       <svg class="oa-observatory__svg" viewBox="0 0 1280 580" role="img" aria-labelledby="oa-obs-title oa-obs-desc" xmlns="http://www.w3.org/2000/svg">
-        <title id="oa-obs-title">The Grand Observatory of the System of Record</title>
+        <title id="oa-obs-title">Where OpenAdapt checks an agent's write</title>
         <desc id="oa-obs-desc">An architectural rotunda cutaway: isometric glass application portals and a 12-blade commit iris on the left, a suspended 3D armillary crystal plumbing a subterranean database vault in the center with a human sign-off lectern, and four Ed25519 sealed monolith stelae on the right.</desc>
 
         <defs>
@@ -454,9 +452,9 @@
 
         <!-- DISCREET MUSEUM FRIEZE ENGRAVINGS ALONG BASE MARGIN (y=548..566) -->
         <g font-family="var(--font-mono)" font-size="8.5" letter-spacing="0.09em">
-          <text x="64" y="556" fill="var(--art-ink-soft)" font-weight="600">I · COMMIT APERTURE (0/60 SILENT ERRORS)</text>
-          <text x="640" y="556" text-anchor="middle" fill="var(--art-emerald)" font-weight="600">II · SUBTERRANEAN SQL READ-BACK (3.3s · 12/12 FIELDS)</text>
-          <text x="1216" y="556" text-anchor="end" fill="var(--art-ink-soft)" font-weight="600">III · ED25519 RECEIPT ARCHIVE (60/60 SIGNED)</text>
+          <text x="64" y="556" fill="var(--art-ink-soft)" font-weight="600">BEFORE THE CLICK · 0/60 SILENT ERRORS</text>
+          <text x="640" y="556" text-anchor="middle" fill="var(--art-emerald)" font-weight="600">RECORD CHECK · 3.3s · 12/12 FIELDS</text>
+          <text x="1216" y="556" text-anchor="end" fill="var(--art-ink-soft)" font-weight="600">RECEIPTS · 60/60 SIGNED</text>
         </g>
 
         <!-- Corner Registration Crosshairs -->
@@ -471,18 +469,18 @@
 
     <!-- Interactive Museum Placard & Wing Focus Controls -->
     <div class="oa-observatory__placard">
-      <div class="oa-observatory__controls" role="tablist" aria-label="Inspect observatory wings">
+      <div class="oa-observatory__controls" role="tablist" aria-label="Show one part of the diagram">
         <button type="button" class="oa-obs-btn is-active" role="tab" aria-selected="true" data-obs-target="all" data-obs-caption="OpenAdapt sits between any agent or compiled replay and the system of record: checking target identity before the click, verifying that the change took hold afterward, and signing an Ed25519 receipt.">
-          <span class="oa-obs-btn__num">00</span> Full Observatory
+          Overview
         </button>
-        <button type="button" class="oa-obs-btn" role="tab" aria-selected="false" data-obs-target="screens" data-obs-caption="Wing I (Commit Aperture): Across 60 real upstream web app upgrades (Gitea, Vikunja, Memos, Mealie), verification reduced silent errors from 15.0% in the unwrapped agent to 0/60 (p = 0.000977).">
-          <span class="oa-obs-btn__num">01</span> Commit Aperture
+        <button type="button" class="oa-obs-btn" role="tab" aria-selected="false" data-obs-target="screens" data-obs-caption="Before the click: across 60 real upstream web app upgrades (Gitea, Vikunja, Memos, Mealie), verification reduced silent errors from 15.0% in the unwrapped agent to 0/60 (p = 0.000977).">
+          Before the click
         </button>
-        <button type="button" class="oa-obs-btn" role="tab" aria-selected="false" data-obs-target="core" data-obs-caption="Wing II (Subterranean Read-Back): Real OpenEMR clinical referrals compile to a 3.3 s checked step ($0 model fees vs. 36.5 s agent) verified across 12 SQL fields, while multi-tab checks cut false stops from 20.8% to 4.2% on Stanford HealthAdminBench.">
-          <span class="oa-obs-btn__num">02</span> Subterranean Read-Back
+        <button type="button" class="oa-obs-btn" role="tab" aria-selected="false" data-obs-target="core" data-obs-caption="Record check: real OpenEMR clinical referrals compile to a 3.3 s checked step ($0 model fees vs. 36.5 s agent) verified across 12 SQL fields, while multi-tab checks cut false stops from 20.8% to 4.2% on Stanford HealthAdminBench.">
+          Record check
         </button>
-        <button type="button" class="oa-obs-btn" role="tab" aria-selected="false" data-obs-target="vault" data-obs-caption="Wing III (Sealed Archive): Every verified run emits a cryptographic Ed25519 receipt (60/60 across upstream upgrades, with 19/19 escalation precision on ICLR ST-WebAgentBench).">
-          <span class="oa-obs-btn__num">03</span> Sealed Archive
+        <button type="button" class="oa-obs-btn" role="tab" aria-selected="false" data-obs-target="vault" data-obs-caption="Receipts: every verified run emits a cryptographic Ed25519 receipt (60/60 across upstream upgrades, with 19/19 escalation precision on ICLR ST-WebAgentBench).">
+          Receipts
         </button>
       </div>
       <p class="oa-observatory__caption" id="oa-obs-caption">

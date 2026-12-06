@@ -23,11 +23,6 @@
 <div class="oa-journal-home">
   <!-- PUBLICATION MASTHEAD -->
   <section class="oa-masthead" aria-labelledby="oa-journal-title">
-    <div class="oa-masthead__dateline">
-      <span class="oa-mono-tag">OPENADAPT ENGINEERING JOURNAL · SYSTEMS &amp; VERIFICATION</span>
-      <span class="oa-masthead__dateline-right tnum">{{ len $essays }} PUBLISHED ESSAYS &amp; BENCHMARKS · CHECKSUM-VERIFIED IN CI</span>
-    </div>
-
     <div class="oa-masthead__grid">
       <div class="oa-masthead__lead">
         <h1 class="oa-masthead__title" id="oa-journal-title">
@@ -38,7 +33,7 @@
         </p>
         <div class="oa-masthead__bar">
           <div class="oa-masthead__links">
-            <a class="oa-btn-primary" href="#oa-featured">Read flagship essays</a>
+            <a class="oa-btn-primary" href="#oa-featured">Start here</a>
             <a class="oa-btn-ghost" href="/posts/openadapt-quickstart-break-it/">Run the --break-it lab</a>
           </div>
           <div class="oa-masthead__social">
@@ -49,10 +44,7 @@
 
       <div class="oa-masthead__ledger" aria-label="Selected measured results">
         <div class="oa-ledger-card">
-          <div class="oa-ledger-card__head">
-            <span class="oa-mono-tag">COMMITTED BENCHMARK LEDGER</span>
-            <span class="oa-status-dot" aria-hidden="true"></span>
-          </div>
+          <h2 class="oa-ledger-card__head">Selected results</h2>
           <ul class="oa-ledger-list">
             <li>
               <a href="/posts/sixty-web-app-upgrades/" class="oa-ledger-row">
@@ -77,17 +69,14 @@
       </div>
     </div>
 
-    <!-- MONUMENTAL HERO ARTWORK: PLATE I -->
+    <!-- Hero artwork -->
     {{ partial "svg_observatory_hero.html" . }}
   </section>
 
   <!-- FEATURED FLAGSHIP ESSAYS -->
   <section class="oa-featured-section oa-reveal" id="oa-featured" aria-labelledby="oa-featured-heading">
     <div class="oa-section-head">
-      <div>
-        <p class="oa-eyebrow">FLAGSHIP RESEARCH &amp; ENGINEERING ESSAYS</p>
-        <h2 class="oa-section-title" id="oa-featured-heading">Start here</h2>
-      </div>
+      <h2 class="oa-section-title" id="oa-featured-heading">Start here</h2>
       <p class="oa-section-deck">Four studies on real app upgrades, write-verification architecture, clinical benchmarks, and compiled replay.</p>
     </div>
 
@@ -100,7 +89,7 @@
         {{- if eq $s $leadSlug }}
         <article class="oa-lead-feature oa-spotlight-card">
           <div class="oa-lead-feature__meta">
-            <span class="oa-pill oa-pill--emerald">COVER ESSAY · BENCHMARK</span>
+            <span class="oa-pill oa-pill--emerald">Benchmark</span>
             <span class="tnum">{{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read</span>
           </div>
           <h3 class="oa-lead-feature__title">
@@ -125,7 +114,7 @@
                   <stop offset="100%" stop-color="var(--art-coral)" stop-opacity="0.04" />
                 </linearGradient>
               </defs>
-              <rect width="540" height="206" rx="8" fill="var(--art-canvas-top)" stroke="var(--art-rule)" stroke-width="1" />
+              <rect width="540" height="206" rx="8" fill="var(--art-canvas-top)" />
               <rect width="540" height="206" rx="8" fill="url(#obs-grid)" />
 
               <!-- Perspective Isometric Floor Grid -->
@@ -172,9 +161,9 @@
             <article class="oa-sub-feature oa-spotlight-card">
               <div class="oa-sub-feature__meta">
                 {{- if eq $s "openadapt-kernel" }}
-                <span class="oa-pill oa-pill--coral">ARCHITECTURE</span>
+                <span class="oa-pill oa-pill--coral">Architecture</span>
                 {{- else }}
-                <span class="oa-pill oa-pill--cobalt">BENCHMARK</span>
+                <span class="oa-pill oa-pill--cobalt">Benchmark</span>
                 {{- end }}
                 <span class="tnum">{{ .Date.Format "Jan 2, 2006" }} · {{ .ReadingTime }} min read</span>
               </div>
@@ -191,16 +180,13 @@
     </div>
   </section>
 
-  <!-- MONUMENTAL ARTWORK II: THREE-PILLAR TRIPTYCH -->
+  <!-- Three topic cards that filter the index -->
   {{ partial "svg_pillar_triptych.html" . }}
 
   <!-- INTERACTIVE PUBLICATION INDEX & ARCHIVE FILTER -->
   <section class="oa-index-section oa-reveal" id="oa-index" aria-labelledby="oa-index-heading">
     <div class="oa-index-header">
-      <div>
-        <p class="oa-eyebrow">COMPLETE PUBLICATION INDEX</p>
-        <h2 class="oa-section-title" id="oa-index-heading">Essays, benchmarks, and reference boundaries</h2>
-      </div>
+      <h2 class="oa-section-title" id="oa-index-heading">All posts</h2>
 
       <div class="oa-index-controls">
         <div class="oa-filter-bar" role="toolbar" aria-label="Filter articles by pillar">
@@ -211,7 +197,7 @@
             Benchmarks <span class="oa-filter-count tnum">{{ $benchmarksCount }}</span>
           </button>
           <button type="button" class="oa-filter-btn" data-filter="verification" aria-pressed="false">
-            Verification &amp; Systems <span class="oa-filter-count tnum">{{ $verificationCount }}</span>
+            Verification <span class="oa-filter-count tnum">{{ $verificationCount }}</span>
           </button>
           <button type="button" class="oa-filter-btn" data-filter="comparisons" aria-pressed="false">
             Tool Comparisons <span class="oa-filter-count tnum">{{ len $comparisons }}</span>
@@ -231,24 +217,23 @@
       {{- $orderedPosts = $orderedPosts | append . }}
     {{- end }}
     <div class="oa-index-list" id="oa-index-list">
-      {{- range $idx, $post := $orderedPosts }}
+      {{- range $post := $orderedPosts }}
         {{- $slug := path.Base (strings.TrimSuffix "/" $post.RelPermalink) }}
         {{- $isComp := or (hasPrefix $slug "openadapt-vs-") (eq (printf "%v" $post.Params.hiddenInHomeList) "true") }}
         {{- $cat := "verification" }}
-        {{- $catLabel := "Verification & Systems" }}
+        {{- $catLabel := "Verification" }}
         {{- if $isComp }}
           {{- $cat = "comparisons" }}
-          {{- $catLabel = "Boundary Comparison" }}
+          {{- $catLabel = "Comparison" }}
         {{- else if in $post.Params.tags "benchmark" }}
           {{- $cat = "benchmarks" }}
-          {{- $catLabel = "Benchmark Study" }}
+          {{- $catLabel = "Benchmark" }}
         {{- else if in $post.Params.tags "quickstart" }}
           {{- $cat = "verification" }}
-          {{- $catLabel = "Hands-on Fault Lab" }}
+          {{- $catLabel = "Lab" }}
         {{- end }}
         <article class="oa-index-row oa-spotlight-card" data-category="{{ $cat }}" data-search="{{ lower $post.Title }} {{ lower $post.Description }} {{ delimit $post.Params.tags " " | lower }}"{{ if $isComp }} hidden{{ end }}>
           <div class="oa-index-row__left">
-            <span class="oa-index-row__num tnum">{{ printf "%02d" (add $idx 1) }}</span>
             <div class="oa-index-row__meta">
               <span class="oa-index-row__cat oa-index-row__cat--{{ $cat }}">{{ $catLabel }}</span>
               <time class="oa-index-row__date tnum" datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "Jan 2, 2006" }}</time>

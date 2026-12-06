@@ -4,7 +4,7 @@
        across 63 OpenEMR referrals, with an interactive 12-column SQL cylinder read-back sweep. */ -}}
 <div class="oa-plate-emr" id="oa-plate-emr">
   <div class="oa-article-plate__bar">
-    <span class="oa-mono-tag">PLATE VII · CLINICAL CHRONOGRAPH &amp; 12-COLUMN SQL COMPARATOR</span>
+    <span class="oa-mono-tag">Replay vs. agent on OpenEMR, checked across 12 SQL columns</span>
     <div class="oa-plate-switches" role="tablist" aria-label="Inspect OpenEMR benchmark instruments">
       <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-emr-mode="all" data-emr-caption="Local OpenEMR 8.0.0.3 referral benchmark (63 new-patient runs per arm): DOM-compiled replay saved 62/63 at a 29.7 s warm median with $0 in model fees, against 36.5 s and ~$0.08/run for Claude Sonnet 5.5. Every correct chart matched 12/12 SQL fields.">Full Comparator</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-emr-mode="chrono" data-emr-caption="Chronograph Dials: Compiled replay executes 41 deterministic browser actions in 29.7 s median (0 screens sent to a model), 19% faster than the agent's 36.5 s median (49 actions, 10 screens sent). On the July public demo, replay ran in 39.2 s vs. 70.4 s (1.8x faster).">Chronograph (29.7 s vs. 36.5 s)</button>
@@ -14,7 +14,7 @@
   </div>
 
   <svg class="oa-article-plate__svg" id="oa-emr-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="emr-plate-title emr-plate-desc" xmlns="http://www.w3.org/2000/svg">
-    <title id="emr-plate-title">Isometric clinical chart chronograph and 12-column SQL cylinder comparator</title>
+    <title id="emr-plate-title">Replay and agent runs on OpenEMR, each checked across 12 SQL columns</title>
     <desc id="emr-plate-desc">Left: concentric horological chronograph dials comparing OpenAdapt's 29.7 second DOM-compiled replay at $0 model cost against Claude Sonnet's 36.5 second run. Right: twelve 3D isometric SQL database cylinders scanned by an optical read-back bridge confirming 12 of 12 referral fields.</desc>
 
     <defs>
