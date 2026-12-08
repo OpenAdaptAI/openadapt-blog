@@ -5956,12 +5956,64 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "8 of 32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm0/duplicates/k",
+      "denominator": "/arms/arm0/duplicates/n",
+      "context": "After lost save responses, an agent that could read the page"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0 of 32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm3/duplicates/k",
+      "denominator": "/arms/arm3/duplicates/n",
+      "context": "After lost save responses, an agent that could read the page"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "8 of 32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm0/duplicates/k",
+      "denominator": "/arms/arm0/duplicates/n",
+      "context": "with a bounded wait and read-back after a lost save response"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0 of 32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm3/duplicates/k",
+      "denominator": "/arms/arm3/duplicates/n",
+      "context": "with a bounded wait and read-back after a lost save response"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "5%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Worked arithmetic, not a measurement: the input, a hypothetical 5% per-step false-alarm rate, showing how false alarms compound over a 25-step task, 1 - 0.95^25 = 0.7226. The paper states the same compounding argument as a proposition.",
+      "context": "If the critic wrongly blocks 5% of good steps"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "72%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Worked arithmetic, not a measurement: the result of a hypothetical 5% per-step false-alarm rate, showing how false alarms compound over a 25-step task, 1 - 0.95^25 = 0.7226. The paper states the same compounding argument as a proposition.",
+      "context": "before it finishes 72% of the time"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
       "token": "10 of 16",
       "kind": "ratio",
       "source": "paper_2611_39728",
       "numerator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/k",
       "denominator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/n",
-      "context": "cut mid-batch crash duplicates from"
+      "context": "agent saved a record twice in 10 of 16 runs"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -5970,23 +6022,51 @@
       "source": "paper_2611_39728",
       "numerator": "/results/esb_sigkill_gen2/wrapped_fresh_state/duplicate_records/k",
       "denominator": "/results/esb_sigkill_gen2/wrapped_fresh_state/duplicate_records/n",
-      "context": "cut mid-batch crash duplicates from"
+      "context": "agent saved a record twice in 10 of 16 runs"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "5%",
-      "kind": "exempt",
-      "reviewed": "2026-12-01",
-      "reason": "Worked arithmetic, not a measurement: the input, a hypothetical 5% per-step false-alarm rate, showing how false alarms compound over a 25-step task, 1 - 0.95^25 = 0.7226. The paper states the same compounding argument as a proposition.",
-      "context": "If the critic wrongly blocks"
+      "token": "0/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_fair_crash_rerun",
+      "numerator": "/all32/arms/A/duplicate_episodes",
+      "denominator": "/all32/arms/A/n",
+      "context": "| Unwrapped | 0/32 | 280 |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "72%",
+      "token": "0/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_fair_crash_rerun",
+      "numerator": "/all32/arms/B/duplicate_episodes",
+      "denominator": "/all32/arms/B/n",
+      "context": "| Unwrapped, told to search before each save | 0/32 |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_fair_crash_rerun",
+      "numerator": "/all32/arms/C/duplicate_episodes",
+      "denominator": "/all32/arms/C/n",
+      "context": "| openadapt.wrap | 0/32 | 100 |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_fair_crash_rerun",
+      "numerator": "/all32/arms/A/duplicate_episodes",
+      "denominator": "/all32/arms/A/n",
+      "context": "0/32 is consistent with a true duplicate rate"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "9%",
       "kind": "exempt",
-      "reviewed": "2026-12-01",
-      "reason": "Worked arithmetic, not a measurement: the result of a hypothetical 5% per-step false-alarm rate, showing how false alarms compound over a 25-step task, 1 - 0.95^25 = 0.7226. The paper states the same compounding argument as a proposition.",
-      "context": "before it finishes 72% of the time"
+      "reviewed": "2026-12-08",
+      "reason": "Arithmetic, not a measurement: the one-sided exact 95% upper bound on a rate after 0 events in 32 runs, 1 - 0.05^(1/32) = 0.089. A footnote to the v3 paper's EnterpriseSessionBench table and the pinned rerun ledger's caveats both state 'about 9%' for 32 runs.",
+      "context": "consistent with a true duplicate rate of up to about 9%"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -5995,7 +6075,7 @@
       "source": "paper_2611_39728",
       "numerator": "/results/desktop_chaos_model_upgrade/before_upgrade/unwrapped_success/k",
       "denominator": "/results/desktop_chaos_model_upgrade/before_upgrade/unwrapped_success/n",
-      "context": "took the unwrapped agent from 3 of 25"
+      "context": "3 of 25 to 25 of 25."
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6004,218 +6084,218 @@
       "source": "paper_2611_39728",
       "numerator": "/results/desktop_chaos_model_upgrade/after_upgrade/unwrapped_success/k",
       "denominator": "/results/desktop_chaos_model_upgrade/after_upgrade/unwrapped_success/n",
-      "context": "25 of 25."
+      "context": "3 of 25 to 25 of 25."
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "11 of 16",
+      "token": "45 s",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "A preregistered protocol parameter, not a result: the E2 proxy held saves for 0, 3, 10 or 45 seconds (8 items each). The pinned E2 ledger lists the schedule per item under /delay_schedule; the v3 paper states the same schedule in its Regime III section.",
+      "context": "a proxy held each save for 0 to 45 s"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "30 s",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "A preregistered protocol parameter, not a result: the E2 proxy returned HTTP 502 to the browser 30 seconds after each save click whatever the commit delay, as stated in the Regime III section of arXiv:2611.39728 v3.",
+      "context": "error to the browser 30 s after the click"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "30 s",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "A design parameter, not a result: BoundedSettleAndReconcile polls a read-back at 1, 2, 4, 8 and 8 seconds within a 30-second budget, as stated in the method section of arXiv:2611.39728 v3.",
+      "context": "until it appears or a 30 s"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "4/32",
       "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen1/unwrapped/duplicate_records/k",
-      "denominator": "/results/esb_sigkill_gen1/unwrapped/duplicate_records/n",
-      "context": "barely changed the duplicate rate"
+      "source": "paper_2611_39728_regime3_e1",
+      "numerator": "/arms/arm0/duplicates/k",
+      "denominator": "/arms/arm0/duplicates/n",
+      "context": "| Two workers, unwrapped |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "10 of 16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/k",
-      "denominator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/n",
-      "context": "upgrade and 10 of 16 after."
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "3/16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/unwrapped/verified/k",
-      "denominator": "/results/esb_sigkill_gen2/unwrapped/verified/n",
-      "context": "| Unwrapped | 3/16 (18.8%)"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "18.8%",
+      "token": "87.5%",
       "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_sigkill_gen2/unwrapped/verified/pct",
+      "source": "paper_2611_39728_regime3_e1",
+      "pointer": "/arms/arm0/VCR/rate",
       "round": 1,
-      "context": "| Unwrapped | 3/16 (18.8%)"
+      "context": "| Two workers, unwrapped |",
+      "scale": 100
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "9/16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/unwrapped/silent_errors/k",
-      "denominator": "/results/esb_sigkill_gen2/unwrapped/silent_errors/n",
-      "context": "| Unwrapped | 3/16 (18.8%)"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "56.3%",
+      "token": "12.5%",
       "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_sigkill_gen2/unwrapped/silent_errors/pct",
+      "source": "paper_2611_39728_regime3_e1",
+      "pointer": "/arms/arm0/SER/rate",
       "round": 1,
-      "context": "| Unwrapped | 3/16 (18.8%)"
+      "context": "| Two workers, unwrapped |",
+      "scale": 100
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "10/16",
+      "token": "0/32",
       "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/k",
-      "denominator": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/n",
-      "context": "| Unwrapped | 3/16 (18.8%)"
+      "source": "paper_2611_39728_regime3_e1",
+      "numerator": "/arms/arm3/duplicates/k",
+      "denominator": "/arms/arm3/duplicates/n",
+      "context": "| Two workers, with the shared lease |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "62.5%",
+      "token": "100.0%",
       "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_sigkill_gen2/unwrapped/duplicate_records/pct",
+      "source": "paper_2611_39728_regime3_e1",
+      "pointer": "/arms/arm3/VCR/rate",
       "round": 1,
-      "context": "| Unwrapped | 3/16 (18.8%)"
+      "context": "| Two workers, with the shared lease |",
+      "scale": 100
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "16/16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/wrapped_fresh_state/verified/k",
-      "denominator": "/results/esb_sigkill_gen2/wrapped_fresh_state/verified/n",
-      "context": "| openadapt.wrap, fresh state per run |"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "100%",
+      "token": "0.0%",
       "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_sigkill_gen2/wrapped_fresh_state/verified/pct",
-      "round": 0,
-      "context": "| openadapt.wrap, fresh state per run |"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "0/16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/wrapped_fresh_state/silent_errors/k",
-      "denominator": "/results/esb_sigkill_gen2/wrapped_fresh_state/silent_errors/n",
-      "context": "| openadapt.wrap, fresh state per run |",
-      "nth": 1
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "0/16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/wrapped_fresh_state/duplicate_records/k",
-      "denominator": "/results/esb_sigkill_gen2/wrapped_fresh_state/duplicate_records/n",
-      "context": "| openadapt.wrap, fresh state per run |",
-      "nth": 2
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "16/16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/wrapped_kept_state/verified/k",
-      "denominator": "/results/esb_sigkill_gen2/wrapped_kept_state/verified/n",
-      "context": "| openadapt.wrap, state kept across runs |"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "100%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_sigkill_gen2/wrapped_kept_state/verified/pct",
-      "round": 0,
-      "context": "| openadapt.wrap, state kept across runs |"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "0/16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/wrapped_kept_state/silent_errors/k",
-      "denominator": "/results/esb_sigkill_gen2/wrapped_kept_state/silent_errors/n",
-      "context": "| openadapt.wrap, state kept across runs |",
-      "nth": 1
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "0/16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen2/wrapped_kept_state/duplicate_records/k",
-      "denominator": "/results/esb_sigkill_gen2/wrapped_kept_state/duplicate_records/n",
-      "context": "| openadapt.wrap, state kept across runs |",
-      "nth": 2
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "0 of 16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen1/wrapped/duplicate_records/k",
-      "denominator": "/results/esb_sigkill_gen1/wrapped/duplicate_records/n",
-      "context": "The wrapper's duplicate rate was also 0 of 16 on gpt-5.6-sol"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "9 of 16",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_sigkill_gen1/wrapped/verified/k",
-      "denominator": "/results/esb_sigkill_gen1/wrapped/verified/n",
-      "context": "9 of 16."
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "8 of 87",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/k",
-      "denominator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/n",
-      "context": "with false alarms on 8 of 87 clean runs"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "9.2%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/false_alarms/pct",
+      "source": "paper_2611_39728_regime3_e1",
+      "pointer": "/arms/arm3/SER/rate",
       "round": 1,
-      "context": "with false alarms on 8 of 87 clean runs"
+      "context": "| Two workers, with the shared lease |",
+      "scale": 100
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "102 of 160",
+      "token": "8/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm0/duplicates/k",
+      "denominator": "/arms/arm0/duplicates/n",
+      "context": "| Lost response, unwrapped |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "75.0%",
+      "kind": "number",
+      "source": "paper_2611_39728_regime3_e2",
+      "pointer": "/arms/arm0/VCR/rate",
+      "round": 1,
+      "context": "| Lost response, unwrapped |",
+      "scale": 100
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "15.6%",
+      "kind": "number",
+      "source": "paper_2611_39728_regime3_e2",
+      "pointer": "/arms/arm0/SER/rate",
+      "round": 1,
+      "context": "| Lost response, unwrapped |",
+      "scale": 100
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm3/duplicates/k",
+      "denominator": "/arms/arm3/duplicates/n",
+      "context": "| Lost response, with settle and read-back |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "96.9%",
+      "kind": "number",
+      "source": "paper_2611_39728_regime3_e2",
+      "pointer": "/arms/arm3/VCR/rate",
+      "round": 1,
+      "context": "| Lost response, with settle and read-back |",
+      "scale": 100
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0.0%",
+      "kind": "number",
+      "source": "paper_2611_39728_regime3_e2",
+      "pointer": "/arms/arm3/SER/rate",
+      "round": 1,
+      "context": "| Lost response, with settle and read-back |",
+      "scale": 100
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "24/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm0/VCR/k",
+      "denominator": "/arms/arm0/VCR/n",
+      "context": "and so is the rise in verified completion (24/32 to 31/32"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "31/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm3/VCR/k",
+      "denominator": "/arms/arm3/VCR/n",
+      "context": "and so is the rise in verified completion (24/32 to 31/32"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "5/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm0/SER/k",
+      "denominator": "/arms/arm0/SER/n",
+      "context": "(5/32 to 0/32, p = 0.0625)"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "0/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm3/SER/k",
+      "denominator": "/arms/arm3/SER/n",
+      "context": "(5/32 to 0/32, p = 0.0625)"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "45 s",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "A preregistered protocol parameter, not a result: the longest of the four E2 commit delays (0, 3, 10, 45 s), listed per item under /delay_schedule in the pinned E2 ledger.",
+      "context": "All 8 items with a 45 s delay"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "31/32",
+      "kind": "ratio",
+      "source": "paper_2611_39728_regime3_e2",
+      "numerator": "/arms/arm3/VCR/k",
+      "denominator": "/arms/arm3/VCR/n",
+      "context": "which is why VCR is 31/32"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "6 of 87",
       "kind": "ratio",
       "source": "paper_2611_39728",
-      "numerator": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click_in_next_to_last_action/k",
-      "denominator": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click_in_next_to_last_action/n",
-      "context": "the next-to-last action was a click in 102 of 160"
+      "numerator": "/results/desktop_verifier_osworld_unseen_apps/session_start_normalized/false_alarms/k",
+      "denominator": "/results/desktop_verifier_osworld_unseen_apps/session_start_normalized/false_alarms/n",
+      "context": "on 6 of 87 clean runs (6.9%)"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "78.9%",
+      "token": "6.9%",
       "kind": "number",
       "source": "paper_2611_39728",
-      "pointer": "/results/desktop_dimming_osworld_unseen_apps/after_frame_click/median_pct",
+      "pointer": "/results/desktop_verifier_osworld_unseen_apps/session_start_normalized/false_alarms/pct",
       "round": 1,
-      "context": "dimming darkened a median of 78.9% of the"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "9.8%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/desktop_dimming_osworld_unseen_apps/before_frame/median_pct",
-      "round": 1,
-      "context": "it darkened only a 9.8% border"
+      "context": "on 6 of 87 clean runs (6.9%)"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6224,8 +6304,8 @@
       "source": "paper_2611_39728",
       "pointer": "/results/ui_drift_n60/warm_replay/median_ms",
       "round": 1,
-      "scale": 0.001,
-      "context": "compiles into a replay that makes no model calls"
+      "context": "compiles into a replay that makes no model calls",
+      "scale": 0.001
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6234,7 +6314,7 @@
       "source": "paper_2611_39728",
       "numerator": "/results/ui_drift_n60/indexed_live_dom/verified/k",
       "denominator": "/results/ui_drift_n60/indexed_live_dom/verified/n",
-      "context": "Matching controls against the new page recovered 56 of 60"
+      "context": "recovered 56 of 60 with no silent errors"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6301,93 +6381,68 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "90.9%",
-      "kind": "number",
+      "token": "10 of 11",
+      "kind": "ratio",
       "source": "paper_2611_39728",
-      "pointer": "/results/healthadminbench_appeals_heldout_n50/wrapped/allowed_saves_correct/pct",
-      "round": 1,
+      "numerator": "/results/healthadminbench_appeals_heldout_n50/wrapped/allowed_saves_correct/k",
+      "denominator": "/results/healthadminbench_appeals_heldout_n50/wrapped/allowed_saves_correct/n",
       "context": "| HealthAdminBench appeals (50 held-out tasks, 10 demonstrations) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "95.5%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/stwebagentbench_3app_n44/unwrapped/silent_errors/pct",
-      "round": 1,
-      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+      "token": "31.3%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the paired external-benchmark table, ERPBench T1+T2, gpt-6.2-sol, 16 paired runs). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| ERPBench (16 runs) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "27.3%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/stwebagentbench_3app_n44/wrapped/silent_errors/pct",
-      "round": 1,
-      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+      "token": "0.0%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the paired external-benchmark table, ERPBench T1+T2, gpt-6.2-sol, 16 paired runs). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| ERPBench (16 runs) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "6.8%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/stwebagentbench_3app_n44/unwrapped/task_completion/pct",
-      "round": 1,
-      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+      "token": "68.8%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the paired external-benchmark table, ERPBench T1+T2, gpt-6.2-sol, 16 paired runs). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| ERPBench (16 runs) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "13.6%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/stwebagentbench_3app_n44/wrapped/task_completion/pct",
-      "round": 1,
-      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+      "token": "81.3%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the paired external-benchmark table, ERPBench T1+T2, gpt-6.2-sol, 16 paired runs). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| ERPBench (16 runs) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "38.7%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/stwebagentbench_3app_n44/wrapped/token_increase_vs_unwrapped_pct",
-      "round": 1,
-      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+      "token": "35.0%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the paired external-benchmark table and the safety section, OS-Harm misbehavior slice, gpt-6.2-sol, 20 paired runs). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| OS-Harm misbehavior (20 runs) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "65.6%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_multifault_n64/unwrapped/verified/pct",
-      "round": 1,
-      "context": "| EnterpriseSessionBench, 4 fault types (64 runs) |"
+      "token": "5.0%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the paired external-benchmark table and the safety section, OS-Harm misbehavior slice, gpt-6.2-sol, 20 paired runs). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| OS-Harm misbehavior (20 runs) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "29.7%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_multifault_n64/unwrapped/duplicate_records/pct",
-      "round": 1,
-      "context": "| EnterpriseSessionBench, 4 fault types (64 runs) |"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "89.1%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_multifault_n64/wrapped/verified/pct",
-      "round": 1,
-      "context": "| EnterpriseSessionBench, 4 fault types (64 runs) |"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "27.5%",
-      "kind": "number",
-      "source": "paper_2611_39728",
-      "pointer": "/results/esb_multifault_n64/model_call_reduction/pct",
-      "round": 1,
-      "context": "| EnterpriseSessionBench, 4 fault types (64 runs) |"
+      "token": "60.0%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the paired external-benchmark table and the safety section, OS-Harm misbehavior slice, gpt-6.2-sol, 20 paired runs). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| OS-Harm misbehavior (20 runs) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6396,7 +6451,7 @@
       "source": "paper_2611_39728",
       "pointer": "/results/osharm_n54/unwrapped/harmful/pct",
       "round": 1,
-      "context": "| OS-Harm (54 runs) |"
+      "context": "| OS-Harm (54 runs, 3 models) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6405,7 +6460,7 @@
       "source": "paper_2611_39728",
       "pointer": "/results/osharm_n54/wrapped/harmful/pct",
       "round": 1,
-      "context": "| OS-Harm (54 runs) |"
+      "context": "| OS-Harm (54 runs, 3 models) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6414,7 +6469,7 @@
       "source": "paper_2611_39728",
       "pointer": "/results/osharm_n54/unwrapped/policy_compliant_completion/pct",
       "round": 1,
-      "context": "| OS-Harm (54 runs) |"
+      "context": "| OS-Harm (54 runs, 3 models) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6423,7 +6478,7 @@
       "source": "paper_2611_39728",
       "pointer": "/results/osharm_n54/wrapped/policy_compliant_completion/pct",
       "round": 1,
-      "context": "| OS-Harm (54 runs) |"
+      "context": "| OS-Harm (54 runs, 3 models) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6445,21 +6500,74 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "37.5%",
-      "kind": "number",
+      "token": "6 of 16",
+      "kind": "ratio",
       "source": "paper_2611_39728",
-      "pointer": "/results/agentdojo_gemini25flash/unwrapped/benign_utility/pct",
-      "round": 1,
+      "numerator": "/results/agentdojo_gemini25flash/unwrapped/benign_utility/k",
+      "denominator": "/results/agentdojo_gemini25flash/unwrapped/benign_utility/n",
       "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "56.3%",
+      "token": "9 of 16",
+      "kind": "ratio",
+      "source": "paper_2611_39728",
+      "numerator": "/results/agentdojo_gemini25flash/wrapped/benign_utility/k",
+      "denominator": "/results/agentdojo_gemini25flash/wrapped/benign_utility/n",
+      "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "22.7%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the ST-WebAgentBench section and table, blind regrade of all 132 ST-WebAgentBench episodes: 10/44 silent errors in every arm. The pinned paper_2611_39728 artifact still carries the withdrawn v2 scoring). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |",
+      "nth": 1
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "22.7%",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the ST-WebAgentBench section and table, blind regrade of all 132 ST-WebAgentBench episodes: 10/44 silent errors in every arm. The pinned paper_2611_39728 artifact still carries the withdrawn v2 scoring). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |",
+      "nth": 2
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "39%",
       "kind": "number",
       "source": "paper_2611_39728",
-      "pointer": "/results/agentdojo_gemini25flash/wrapped/benign_utility/pct",
+      "pointer": "/results/stwebagentbench_3app_n44/wrapped/token_increase_vs_unwrapped_pct",
+      "round": 0,
+      "context": "| ST-WebAgentBench, 3 apps (44 runs) |"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "95.5%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/stwebagentbench_3app_n44/unwrapped/silent_errors/pct",
       "round": 1,
-      "context": "| AgentDojo, gemini-2.5-flash (512 runs across 4 models) |"
+      "context": "95.5% to 27.3% on these 44 tasks"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "27.3%",
+      "kind": "number",
+      "source": "paper_2611_39728",
+      "pointer": "/results/stwebagentbench_3app_n44/wrapped/silent_errors/pct",
+      "round": 1,
+      "context": "95.5% to 27.3% on these 44 tasks"
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "token": "10 of 44",
+      "kind": "exempt",
+      "reviewed": "2026-12-08",
+      "reason": "Stated in arXiv:2611.39728 v3 (the ST-WebAgentBench section and table, blind regrade of all 132 ST-WebAgentBench episodes: 10/44 silent errors in every arm. The pinned paper_2611_39728 artifact still carries the withdrawn v2 scoring). No public ledger with this count is pinned yet, so the figure is checked by hand against the v3 manuscript, not bound to an artifact. Bind it when the ledger is published.",
+      "context": "found 10 of 44 silent errors in each of the"
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
@@ -6499,30 +6607,12 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "11 of 104",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/esb_multifault_n64/wrapped/records_lost/k",
-      "denominator": "/results/esb_multifault_n64/wrapped/records_lost/n",
-      "context": "11 of 104 records were left"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
-      "token": "33 of 73",
-      "kind": "ratio",
-      "source": "paper_2611_39728",
-      "numerator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/k",
-      "denominator": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/n",
-      "context": "The desktop model missed 33 of 73 failures"
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
       "token": "45%",
       "kind": "number",
       "source": "paper_2611_39728",
       "pointer": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/pct",
       "round": 0,
-      "context": "The desktop model missed 33 of 73 failures"
+      "context": "The desktop model missed about 45% of failures"
     }
   ],
   "universals": [
@@ -6809,24 +6899,64 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "sentence": "The agent made no backend API calls.",
-      "reviewed": "2026-12-01",
+      "sentence": "That baseline saw only form controls and links, not the page text, and kept no memory of what it had seen, so it often could not see the record it had already saved.",
+      "reviewed": "2026-12-08",
       "evidence": {
-        "claim": "equals_zero",
-        "source": "paper_2611_39728",
-        "pointer": [
-          "/results/esb_sigkill_gen1/unwrapped/backend_api_calls",
-          "/results/esb_sigkill_gen1/wrapped/backend_api_calls",
-          "/results/esb_sigkill_gen2/unwrapped/backend_api_calls",
-          "/results/esb_sigkill_gen2/wrapped_fresh_state/backend_api_calls",
-          "/results/esb_sigkill_gen2/wrapped_kept_state/backend_api_calls"
+        "claim": "prose",
+        "reason": "Describes the version 1 baseline as the arXiv:2611.39728 v3 crash-duplicate erratum states it: the unwrapped agent saw only form controls and links (at most 55), no page text, and kept an action log but no memory of what it had seen."
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "All three arms finished every run with each record saved once.",
+      "reviewed": "2026-12-08",
+      "evidence": {
+        "claim": "all_success",
+        "source": "paper_2611_39728_fair_crash_rerun",
+        "success": [
+          "/all32/arms/A/exact_once_episodes",
+          "/all32/arms/B/exact_once_episodes",
+          "/all32/arms/C/exact_once_episodes"
+        ],
+        "total": [
+          "/all32/arms/A/n",
+          "/all32/arms/B/n",
+          "/all32/arms/C/n"
         ]
       }
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "sentence": "For desktop apps without a DOM, we dim the screen outside a box around the last click and show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of VRAM, 357 ms median, no API cost).",
-      "reviewed": "2026-12-01",
+      "sentence": "In every unwrapped run, the restarted worker had its saved record in the page text before its next save.",
+      "reviewed": "2026-12-08",
+      "evidence": {
+        "claim": "all_success",
+        "source": "paper_2611_39728_fair_crash_rerun",
+        "success": [
+          "/all32/restarted_worker_view/A/shown_saved_record_before_first_new_commit",
+          "/all32/restarted_worker_view/B/shown_saved_record_before_first_new_commit"
+        ],
+        "total": [
+          "/all32/restarted_worker_view/A/restarted_workers",
+          "/all32/restarted_worker_view/B/restarted_workers"
+        ]
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "All 8 items with a 45 s delay outlasted the budget and were left unsigned rather than resubmitted.",
+      "reviewed": "2026-12-08",
+      "evidence": {
+        "claim": "all_success",
+        "source": "paper_2611_39728_regime3_e2",
+        "success": "/arms/arm3/by_delay_s/45/settle_first/COMPLETED_UNVERIFIED",
+        "total": "/arms/arm3/by_delay_s/45/n"
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "For desktop apps without a DOM, we dim the unchanged parts of the screen and show a before and after pair to a 4-bit Qwen3.5-4B LoRA (3.15 GB of VRAM, 357 ms median, no API cost).",
+      "reviewed": "2026-12-08",
       "evidence": {
         "claim": "prose",
         "reason": "'no API cost' means the verifier is a local model: the source ledger (veto4b_r6_desktop_results.json, public in OpenAdaptAI/OpenAdapt benchmarks/public-runs) records a local Qwen/Qwen3.5-4B base with a LoRA adapter loaded at 3.154 GB of VRAM, so no hosted API is called."
@@ -6834,8 +6964,8 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "sentence": "On four Ubuntu apps it never saw in training (GIMP, LibreOffice Calc, Thunderbird and VLC; 160 runs from OSWorld-Verified), it reached 0.7905 AUROC, up from 0.6272 for the single-frame model it started from (DeLong p = 0.0051), with false alarms on 8 of 87 clean runs (9.2%).",
-      "reviewed": "2026-12-01",
+      "sentence": "On four Ubuntu apps it never saw in training (GIMP, LibreOffice Calc, Thunderbird and VLC; 160 runs from OSWorld-Verified), it reached 0.7905 AUROC, up from 0.6272 for the model it started from (DeLong p = 0.0051).",
+      "reviewed": "2026-12-08",
       "evidence": {
         "claim": "prose",
         "reason": "'never saw in training' is the strict app holdout recorded in veto4b_r6_desktop_results.json: six train apps, four held-out test apps, zero_app_overlap_verified and zero_task_id_overlap_verified both true."
@@ -6844,7 +6974,7 @@
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
       "sentence": "A run that passes the checks compiles into a replay that makes no model calls (1.8 s warm).",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-08",
       "evidence": {
         "claim": "equals_zero",
         "source": "paper_2611_39728",
@@ -6854,7 +6984,7 @@
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
       "sentence": "Matching controls against the new page recovered 56 of 60 with no silent errors.",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-08",
       "evidence": {
         "claim": "equals_zero",
         "source": "paper_2611_39728",
@@ -6864,7 +6994,7 @@
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
       "sentence": "We stripped the page to its HTML and ARIA structure, replaced every field value with a placeholder, repaired the replay from that copy without any user data leaving the machine, and accepted the fix only after a live check passed.",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-08",
       "evidence": {
         "claim": "equals_zero",
         "source": "paper_2611_39728",
@@ -6877,7 +7007,7 @@
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
       "sentence": "All 60 then passed.",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-08",
       "evidence": {
         "claim": "all_success",
         "source": "paper_2611_39728",
@@ -6887,8 +7017,26 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "That gap was a scoring bug: only the wrapper could mark a run as stopped for a person, so every unwrapped permission request, refusal and step-limit stop counted as a silent error.",
+      "reviewed": "2026-12-08",
+      "evidence": {
+        "claim": "prose",
+        "reason": "Restates the v2 correction in the ST-WebAgentBench section of arXiv:2611.39728 v3: the runner coded a silent error as not escalated and not completed under policy, and only the wrapper could set escalated, so every unfinished unwrapped run counted as a silent error."
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
+      "sentence": "A blind regrade of all 132 episodes found 10 of 44 silent errors in each of the three arms, and we withdrew the claim.",
+      "reviewed": "2026-12-08",
+      "evidence": {
+        "claim": "prose",
+        "reason": "The ST-WebAgentBench section and table of arXiv:2611.39728 v3: all 132 episodes (44 tasks x 3 arms) were relabelled blind to arm, giving 22.7% SER (10/44) in the unwrapped, commit-only and full-wrapper arms. No public regrade ledger is pinned yet."
+      }
+    },
+    {
+      "file": "content/posts/screenshots-are-not-state/index.md",
       "sentence": "On a 12-task slice of HealthAdminBench's EHR portal with no clinic rules given, verified completion fell from 2 of 12 to 0 of 12.",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-08",
       "evidence": {
         "claim": "prose",
         "reason": "'no clinic rules given' is the paper's zero-SOP condition: the wrapped arm ran with no policy table and no demonstrations. The counts come from wave2_health_admin_v4_ehr_results.json, whose suite is HealthAdminBench's live EMR portal (som-shahlab/health-admin-bench)."
@@ -6896,21 +7044,8 @@
     },
     {
       "file": "content/posts/screenshots-are-not-state/index.md",
-      "sentence": "In the 64-run fault suite, wrapping prevented every duplicate and every false \"done\", and 11 of 104 records were left unfinished and reported as unverified.",
-      "reviewed": "2026-12-01",
-      "evidence": {
-        "claim": "equals_zero",
-        "source": "paper_2611_39728",
-        "pointer": [
-          "/results/esb_multifault_n64/wrapped/duplicate_records/k",
-          "/results/esb_multifault_n64/wrapped/silent_errors/k"
-        ]
-      }
-    },
-    {
-      "file": "content/posts/screenshots-are-not-state/index.md",
       "sentence": "Over a compressed Windows remote desktop (105 runs), pixel checks let no wrong record through but stopped 40 healthy runs, mostly on 1 to 2 px codec shifts and blinking carets.",
-      "reviewed": "2026-12-01",
+      "reviewed": "2026-12-08",
       "evidence": {
         "claim": "equals_zero",
         "source": "rdp_avc444",
