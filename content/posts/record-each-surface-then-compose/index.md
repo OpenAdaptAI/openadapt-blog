@@ -61,7 +61,7 @@ We haven't run OpenAdapt on WindowsWorld. These numbers describe agents that cli
 
 Each OpenAdapt recording is tied to the app you showed it. A browser recording stays in one tab and refuses pop-ups and new tabs. On macOS and Linux a recording binds one exact app and window, and on Windows a run binds the app's identity. One recording can move through many screens inside its app, but it can't jump to a different app.
 
-So a task that crosses a browser and a desktop app takes two recordings. That's a real cost, because someone has to show intake once, show posting once, and then name the handoff. In return, posting can't start from a window title, and neither recording ever runs against an app it wasn't shown. Compose copies the two finished automations into one parent folder without changing which app each one runs on, and `run` executes them in order.
+So a task that crosses a browser and a desktop app takes two recordings. That's a real cost, because someone has to show OpenAdapt intake, show it posting, and then name the handoff. In return, posting can't start from a window title, and neither recording ever runs against an app it wasn't shown. Compose copies the two finished automations into one parent folder without changing which app each one runs on, and `run` executes them in order.
 
 By default, the steps run in the order you list them. The `--after` option lets you declare which steps wait on which, and OpenAdapt refuses a loop when you build the automation.
 

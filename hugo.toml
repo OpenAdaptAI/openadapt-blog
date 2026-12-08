@@ -54,7 +54,7 @@ googleAnalytics = "G-CJ01Y19XJN"
 
 [params]
   # SEO
-  description = "Docs, test results, and engineering notes from OpenAdapt, open-source software that records a task once, replays it in desktop and web apps, and checks the saved record."
+  description = "Docs, test results, and engineering notes from OpenAdapt, open-source software that learns a task from one or more demonstrations, replays it in desktop and web apps, and checks the saved record."
   env = "production"
   # Google Analytics loads only on these hostnames (an allowlist), never under
   # automation, and not with Do-Not-Track. See
@@ -91,7 +91,7 @@ googleAnalytics = "G-CJ01Y19XJN"
 
   [params.homeInfoParams]
     Title = "OpenAdapt Blog"
-    Content = "Docs, test results, and engineering notes from OpenAdapt, open-source software that records a task once, replays it in desktop and web apps, and checks the saved record."
+    Content = "Docs, test results, and engineering notes from OpenAdapt, open-source software that learns a task from one or more demonstrations, replays it in desktop and web apps, and checks the saved record."
 
   [[params.socialIcons]]
     name = "github"

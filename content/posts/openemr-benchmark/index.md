@@ -54,7 +54,7 @@ The agent had the higher success rate, 10/10 against 19/20. At these sample size
 
 At 500 runs a month, those medians work out to about $276 in agent model fees and 9.8 hours of agent run time, against $0 and 5.4 hours for compiled replay. That's an estimate from the per-run figures, and we didn't measure a month of runs.
 
-The agent's advantage is that it doesn't need a recording. The compiled program needs a person to do the task once, which took about a minute here. That favors the agent for a task you'll run once and the compiled program for a task you'll repeat.
+The agent's advantage is that it doesn't need a recording. The compiled program needs a person to demonstrate the task, which took about a minute here. That favors the agent for a task you'll run once and the compiled program for a task you'll repeat.
 
 The public demo changes daily, so we also keep a reproducible version of this test on MockMed, the demo clinic app in openadapt-flow. There, on the same date and engine, compiled replay finished 100/100 runs and the agent finished 20/20, with medians of 4.9 s and 37.5 s and model fees of $0 and $0.27 a run ([benchmark/BENCHMARK.md](https://github.com/OpenAdaptAI/openadapt-flow/blob/main/benchmark/BENCHMARK.md)).
 
