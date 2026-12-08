@@ -59,6 +59,6 @@ That database read-back runs on the same pipeline cadence whether the mutation a
 
 ## Try compiled workflows on your own web apps
 
-You don't have to pick between fragile hand-rolled API integrations and slow browser loops that click through the same twenty-nine fields every three minutes. Record the task once in your browser, verify the outcome by reading the system of record back afterward, and you'll let the compiler collapse verified form-fill spans into checked HTTP requests where all six preconditions hold.
+You don't have to pick between fragile hand-rolled API integrations and slow browser loops that click through the same twenty-nine fields every three minutes. Record the task in your browser, verify the outcome by reading the system of record back afterward, and you'll let the compiler collapse verified form-fill spans into checked HTTP requests where all six preconditions hold.
 
 Install the [OpenAdapt Desktop & Chrome Co-Pilot](https://openadapt.ai/download) to record web workflows with DOM and network capture on your own machine, or inspect the open-source timing benchmark and run artifacts in [OpenAdaptAI/OpenAdapt](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/flow/benchmark/openemr_referral_timing).
