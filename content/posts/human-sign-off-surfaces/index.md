@@ -10,63 +10,65 @@ audience: "practitioner"
 post_type: "essay"
 ---
 
-When an automated workflow stops before clicking Save, someone on your team still has to finish the job. If clearing that hold means opening an SSH session, hunting through raw JSON logs, or retyping twelve fields from scratch, staff won't tolerate the guard for a week. They'll turn the check off or rubber-stamp every prompt that pops up.
+When an automated workflow stops before clicking Save, someone on your team still has to finish the job. If clearing that hold means opening SSH or digging through JSON logs to retype twelve fields, staff won't keep the check on for a week. They'll disable it or rubber-stamp every prompt.
 
-Stopping on uncertainty solves half of the operational problem. The other half is putting the staged write in front of the right person in a few seconds, with enough visual proof to decide and without copying sensitive records outside the machine that owns them. That's why the review step can't live in a developer log.
+Stopping before a bad write only works if the right person can inspect the staged form in seconds with enough proof to decide, while sensitive records stay on the machine that owns them.
 
-Over the past few months we've built four sign-off surfaces around the same verification engine: a browser extension inside the operator's active Chrome tab, a desktop app paired with a phone card, a multi-office web queue, and a local command-line and MCP server for engineering teams. Each surface draws a different privacy boundary, and each fits how a specific team already works.
+We've built four sign-off surfaces on the same verification engine: a Chrome extension in the operator's active tab, a desktop app paired with a phone card, a multi-office web queue, plus a CLI and MCP server for engineering teams.
 
-## Why escalation precision decides whether people read the screen
+## Why false alarms break human review
 
-Before picking where a stop appears, you've got to earn the operator's attention. Alert fatigue ruins human review faster than bad UI design. If an agent pauses on every second form just to be cautious, a busy intake coordinator won't read the warning twice and starts clicking Approve by muscle memory.
+Alert fatigue breaks human review faster than bad UI. If an agent pauses on every second form just to be cautious, a busy intake coordinator won't read the warning twice and starts clicking Approve by muscle memory.
 
-How the engine checks a record changes how often it bothers a person. In our zero-leak Stanford `HealthAdminBench` runs across 24 paired tasks, reloading the active browser tab mid-workflow wiped out unsaved form state and drove false escalations to 20.8% (5 of 24). Opening a separate background tab to read the saved state back cut false escalations 5x to 4.2% (1 of 24) and lifted verified completion from 41.7% (10 of 24) unwrapped to 45.8% (11 of 24). Fewer false alarms mean that when a review card arrives, something genuinely needs a human decision.
+How the engine checks a record changes how often it bothers a person. In our zero-leak Stanford `HealthAdminBench` runs across 24 paired tasks, reloading the active browser tab mid-workflow wiped out unsaved form state and drove false escalations to 20.8% (5 of 24). Opening a separate background tab to read the saved state back cut false escalations 5x to 4.2% (1 of 24) and lifted verified completion from 41.7% (10 of 24) unwrapped to 45.8% (11 of 24). When false alarms drop, a review card usually points to something that needs a human call.
 
-## Two kinds of stops, and why the difference changes what you click
+## Two kinds of stops
 
-Not every hold asks the same question. OpenAdapt separates stops into two distinct states so the reviewer knows right away whether the database has been touched, and doesn't have to guess whether retrying is safe.
+OpenAdapt separates holds into two states so the reviewer knows right away whether the database was touched and doesn't have to guess if retrying is safe.
 
 | Stop state | Plain label | What happened in the target app | What the reviewer does next |
 |---|---|---|---|
-| Before clicking submit | Stopped before saving | Identity, policy, or field anchors didn't match expectation before the write step ran. Zero writes occurred. | Inspect the staged form, fix the mismatch or reject the run, and continue safely. |
+| Before clicking submit | Stopped before saving | Identity, policy, or field anchors didn't match before the save ran. Zero writes occurred. | Inspect the staged form; fix the mismatch or reject the run before continuing. |
 | After submit started | Check the record | A save started, and the app showed an unexpected warning or lost the reply. The engine never retries on its own. | Check the target system first so you don't create a duplicate record, then mark the outcome. |
 
-We saw both states in our October 2026 referral tests on synthetic patients in OpenEMR. On referral 4 of our 29-step compiled referral program, OpenEMR surfaced an existing patient who might be the same person. In another synthetic run on October 11, 2026, a referral arrived for Rosa Delgado born `1958-03-22` while OpenEMR's duplicate check listed a Rosa Delgado born `1958-03-27`.
+Both states showed up in our October 2026 synthetic referral tests in OpenEMR. On referral 4 of our 29-step compiled workflow, OpenEMR flagged an existing patient who might be the same person. In another synthetic run on October 11, 2026, a referral arrived for Rosa Delgado born `1958-03-22` while OpenEMR listed a Rosa Delgado born `1958-03-27`.
 
-An unattended script that clicks past that warning creates a duplicate chart. An unattended script that retries after a timeout can submit the same claim twice. Stopping before confirmation left the decision to a person, a separate database read confirmed zero duplicate charts were created, and the engine wrote a signed Ed25519 receipt recording the exact stop check.
+Clicking past that warning creates a duplicate chart, and retrying after a timeout can submit the same claim twice. Stopping before confirmation left the decision to a person; a separate database read confirmed zero duplicate charts were created, and the engine wrote a signed Ed25519 receipt for the stop.
 
-## Matching the sign-off surface to your workflow and privacy rules
+## Four sign-off surfaces and their privacy boundaries
 
-Different teams work in different windows. A front-desk clinic coordinator lives in Chrome all day, an IT admin runs legacy Windows apps over remote desktop, a regional operations lead oversees five clinics at once, and a software engineer runs headless Python agents from a terminal. Here's how the four shipped surfaces divide that work.
+A front-desk clinic coordinator works in Chrome while an IT admin runs Windows apps over remote desktop; an operations lead oversees several clinics, and an engineer runs headless Python agents from a terminal. Here's how the four surfaces split that work:
 
 | Surface | Best fit | How the operator reviews | Where sensitive data stays |
 |---|---|---|---|
 | Chrome Co-Pilot | Single-operator browser portals | Fields stage inside the active Chrome tab; the user clicks Submit | Inside the local browser session with zero PHI egress |
 | OpenAdapt Desktop and phone | Local Windows, macOS, Linux, RDP, or Citrix | Desktop hold view or paired phone card with swipe and 5-second undo | Full run record stays on the controlled workstation |
 | OpenAdapt Cloud `/prepare` | Multi-office operations and shared queues | Stacked browser cards showing staged screenshots across sites | Non-PHI hosted browsers, or local host via BYOC connector |
-| CLI and MCP (`openadapt wrap`, `openadapt agent serve`) | Headless agents, Claude Code, Codex, Cursor | Terminal prompts, signed approval grants, and structured stop states | Local machine or customer VPC; receipts carry zero record values |
+| CLI and MCP (`openadapt wrap`, `openadapt agent serve`) | Headless agents (Claude Code, Codex, Cursor) | Terminal prompts with signed approval grants and structured stop states | Local machine or customer VPC; receipts carry zero record values |
 
 ### 1. Chrome Co-Pilot for active browser tabs
 
-If a staff member already has the EHR or payer portal open in Chrome, spinning up a separate virtual machine gets in the way. You can install OpenAdapt Co-Pilot from [the download page](https://openadapt.ai/download) in about 60 seconds with no command-line setup.
+If staff already have the EHR or payer portal open in Chrome, spinning up a separate virtual machine gets in the way. You can install OpenAdapt Co-Pilot from [the download page](https://openadapt.ai/download) in about 60 seconds with no command-line setup.
 
-Co-Pilot runs in Stage-Only mode inside your existing Chrome session. It fills the form fields right in front of you and stops at the submit button. Because everything runs inside the authenticated tab on that workstation, zero patient health information leaves the machine, and IT doesn't have to provision a new service account. You glance at the highlighted fields, adjust a value if a fax OCR misread a digit, and click Save yourself.
+Co-Pilot runs in Stage-Only mode inside your existing Chrome session. It fills the form in front of you and stops at Submit. Because everything stays in the authenticated tab on that workstation, zero patient health information leaves the machine and IT doesn't have to provision a new service account. You check the highlighted fields, fix any fax OCR typo, then click Save.
 
 ### 2. OpenAdapt Desktop with paired phone swipe sign-off
 
-Many healthcare and insurance workflows still run inside native Windows apps, macOS tools, or pixel-only Citrix and Windows RDP sessions. [OpenAdapt Desktop](https://openadapt.ai/download) records and runs those workflows on a machine you control.
+Many healthcare and insurance workflows run inside native Windows apps, macOS tools, or pixel-only Citrix and Windows RDP sessions. [OpenAdapt Desktop](https://openadapt.ai/download) records and runs those workflows on a machine you control.
 
-By default, every write waits for a person. Each pending save arrives on the desktop screen or on a paired phone as a single card with a screenshot of the exact filled form. You swipe right to save or swipe left to stop with zero writes. After a right swipe, a 5-second undo window gives you a chance to catch a slip before the click fires. If a step can't be undone once submitted, the phone card requires matching a record detail and holding the button down instead of a quick swipe. Once a workflow passes readiness testing with a separate read-only record check, you can switch it to ask only when a check fails, and repeated stops flip it back to asking every time.
+By default, every write waits for a person. Each pending save appears on the desktop or a paired phone as a card showing a screenshot of the filled form. Swipe right to save, or swipe left to stop with zero writes.
+
+After a right swipe, a 5-second undo window gives you time to cancel before the click fires. If a step can't be undone once submitted, the phone card requires matching a record detail and holding the button down instead of swiping. Once a workflow passes readiness testing with a separate read-only record check, you can switch it to ask only when a check fails; repeated stops flip it back to asking every time.
 
 ### 3. OpenAdapt Cloud `/prepare` for multi-office queues
 
 When one operations lead covers intake or vendor billing across several offices, walking over to each workstation doesn't scale. OpenAdapt Cloud provides a stacked sign-off queue at `/prepare`, which you can try with synthetic records in [the interactive `/prepare` demo](https://app.openadapt.ai/prepare?demo=1).
 
-Pending holds from across your team stack in one list with the reason the run paused, such as two vendor names matching almost equally in an ERP dropdown (`0.52` against `0.49`). Reviewers work through the stack one card at a time. For non-PHI web portals, runs can execute on hosted Linux browsers. For workflows that touch patient or member records, you run `openadapt connect --token <token>` on your own Windows, Linux, or VPC host so credentials and PHI stay inside your network while signed Ed25519 receipts sync to the workspace.
+Pending holds across your team stack in one list with the stop reason, such as two near-identical vendor names in an ERP dropdown (`0.52` vs `0.49`). Reviewers work through the stack one card at a time. Non-PHI web portals can run on hosted Linux browsers. For patient or member records, run `openadapt connect --token <token>` on your own Windows, Linux, or VPC host so credentials and PHI stay inside your network while signed Ed25519 receipts sync to the workspace.
 
 ### 4. CLI and MCP for developer-run agents
 
-Engineering teams wiring up Claude Code, Codex, Cursor, or custom Python agents don't want a human clicking every test run, and they still can't let an agent retry failed writes blindly. Two commands cover that boundary:
+Engineering teams running Claude Code, Codex, Cursor, or custom Python agents can't click through every test run. They also can't let an agent retry failed writes blindly. Two commands cover both cases:
 
 ```bash
 # Expose approved compiled workflows as MCP tools for Claude Code
@@ -76,8 +78,8 @@ claude mcp add openadapt -- uvx --python 3.12 openadapt agent serve
 openadapt wrap --task task.yaml --cdp-url <url> -- python agent.py
 ```
 
-With `openadapt agent serve`, your AI assistant picks the input values and calls an approved compiled program by name. The program enters the fields with zero model calls, checks identity before typing, verifies that the expected change took hold, and returns an explicit status. If a step stops, the tool call won't report success, and it doesn't retry behind your back. Operators can also sign a cryptographic grant allowing a named agent to answer specific low-risk saves while keeping high-impact writes gated on human review.
+With `openadapt agent serve`, your assistant picks the input values and calls an approved compiled program by name. The program enters the fields with zero model calls, checks identity before typing, then verifies the saved state and returns a structured status. On a stop, the tool call won't report success and doesn't retry on its own. Operators can also sign a cryptographic grant letting a named agent approve specific low-risk saves while keeping high-impact writes behind human review.
 
-## Pick the surface where your reviewer already works
+## Pick the surface where staff already work
 
-A stop check only protects your system of record when clearing a hold feels lighter than fixing a bad save next month. Start by looking at where your staff already spend their day. Put Co-Pilot in Chrome for front-desk portals, Desktop and phone cards next to workstation tasks, `/prepare` in front of multi-site leads, and `openadapt wrap` around your Python agents. Every run, whether approved or stopped, leaves behind a signed receipt you can verify offline without exposing a single patient field.
+Match the review surface to where the reviewer already sits: Co-Pilot in Chrome, Desktop and phone cards on local workstations, `/prepare` for multi-site queues, or `openadapt wrap` for Python agents. Every approved or stopped run writes a signed receipt you can verify offline without exposing patient fields.
