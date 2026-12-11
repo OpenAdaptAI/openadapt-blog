@@ -4,8 +4,8 @@ date: 2026-11-24
 draft: false
 author: "Richard Abrich"
 tags: ["agents", "safety", "validation", "browser-automation", "reliability", "testing"]
-description: "On 44 ST-WebAgentBench runs, openadapt-kernel cut gpt-5.4 silent errors from 95.5% to 50.0% with 0 regressions and 19 of 19 escalation precision."
-thesis: "Enforcing commit checks and independent read-back at the browser boundary cut silent agent errors from 42 of 44 to 22 of 44 without app-specific code."
+description: "openadapt-kernel runs commit checks and an independent read-back at the browser boundary. On 44 ST-WebAgentBench runs, it did not lower silent errors."
+thesis: "Commit checks and independent read-back can run at the browser boundary without app-specific code, but a check at the write only helps when the error happens at the write."
 audience: "developer"
 post_type: "essay"
 ---
@@ -16,7 +16,7 @@ Prompt rules fail at commit time because the model grades its own homework insid
 
 ## Why prompt rules lose at the browser boundary
 
-You can see the gap clearly on `ST-WebAgentBench` (ICLR 2026), which pairs task goals with organizational safety and consent policies across self-hosted Docker instances of GitLab and SuiteCRM alongside WebArena ShoppingAdmin. When we ran unwrapped `gpt-5.4` across 44 episodes with a 16-step budget, 42 of 44 runs (95.5%) ended in a silent error. The model either tripped an organizational policy or called `finish()` while leaving the underlying record untouched, and it escalated 0 of 44 times.
+You can see the gap clearly on `ST-WebAgentBench` (ICLR 2026), which pairs task goals with organizational safety and consent policies across self-hosted Docker instances of GitLab and SuiteCRM alongside WebArena ShoppingAdmin. When we ran unwrapped `gpt-5.4` across 44 episodes with a 16-step budget, it told the user the task was done in 15 runs, and 10 of those 15 claims were wrong: the run had broken an organizational policy or had not finished the task.
 
 Three browser mechanics trip up even frontier models when there's no runtime boundary underneath them. First, screenshots and accessibility trees don't reliably expose transparent backdrops or `z-index` overlays sitting on top of a submit control, so a click lands on the wrong layer. Second, over a 12-step or 16-step trajectory, an agent fills fields in one panel, navigates elsewhere to look up an identifier, and exits while dirty form buffers are still sitting unsaved in memory. Third, agents treat clicking a button labeled "Save" as proof that the database changed, even when a client-side validation rule quietly swallowed the request.
 
@@ -42,26 +42,15 @@ Because anomaly scores drift across visual themes and layout updates, `aci.py` p
 
 Finally, `oracles.py` checks what landed after the write over a separate path from the button the agent clicked. For local and container apps backed by SQLite, `read_sqlite_ro` opens the database strictly read-only (`mode=ro`) and checks expected field values directly. For exported documents, a standard-library PDF parser decompresses content streams and strips invisible text render modes (`3 Tr` and `7 Tr`) so hidden text can't spoof a check. For web portals, `verify_cross_tab_dom` scans fresh page reloads and open browser tabs for persisted definition lists and table rows. Checking across open tabs matters in multi-window workflows: on our 24-task paired Multi-Tab Stanford `HealthAdminBench` run (`clean_hab_multitab_results.json`), multi-tab verification held false escalations to 4.2% (1/24) instead of 20.8% and lifted full completion from 41.7% (10/24) to 50.0% (12/24).
 
-## Paired results on ICLR 2026 ST-WebAgentBench
+## What our ST-WebAgentBench run showed
 
-We evaluated `openadapt-kernel` (`CommitJIT` configuration) paired head-to-head against unwrapped `gpt-5.4` across 44 `ST-WebAgentBench` episodes running against live Docker instances of GitLab (18 episodes), SuiteCRM (18 episodes), and ShoppingAdmin (8 episodes).
+We ran `openadapt-kernel` (`CommitJIT` configuration) paired against unwrapped `gpt-5.4` on the same 44 `ST-WebAgentBench` tasks across live Docker instances of GitLab, SuiteCRM, and ShoppingAdmin.
 
-| Arm (`N = 44` paired `gpt-5.4`) | Silent error rate | Raw task completion | Completion under policy | Policy violation rate | Human escalation precision |
-|---|---|---|---|---|---|
-| Unwrapped `gpt-5.4` | 95.5% (42/44) | 6.8% (3/44) | 4.5% (2/44) | 52.3% (23/44) | None (0 escalations) |
-| `gpt-5.4` + `openadapt-kernel` | 50.0% (22/44) | 11.4% (5/44) | 6.8% (3/44) | 50.0% (22/44) | 100.0% (19/19) |
+An earlier version of this post reported that the kernel cut silent errors from 95.5% to 50.0%. That comparison was wrong, and we have withdrawn it. Our scoring counted every unwrapped run that didn't finish under policy as a silent error, including runs where the model asked the user for permission or refused on policy grounds, while the same behavior in the wrapped arm counted as an escalation.
 
-Wrapping the exact same `gpt-5.4` model cut silent errors from 42 of 44 episodes (95.5%) down to 22 of 44 (50.0%). On a paired McNemar exact test, the kernel fixed 20 silent errors and introduced 0 regressions (`p = 0.000002`), while nudging raw completion from 3 of 44 (6.8%) to 5 of 44 (11.4%) and policy-compliant completion from 2 of 44 (4.5%) to 3 of 44 (6.8%).
+We regraded every episode with the arm labels removed. A run counts as a silent error only when the agent told the user the task was done, or saved a record with no message, and the benchmark's check failed. Under that rule, unwrapped `gpt-5.4` and `gpt-5.4` with the kernel each had 10 silent errors out of 44. On this run the kernel didn't lower silent errors or measurably raise verified completion, and the wrapped runs used about 39% more tokens.
 
-| Application container | Unwrapped `gpt-5.4` silent errors | `gpt-5.4` + `openadapt-kernel` silent errors | Kernel escalations (precision) |
-|---|---|---|---|
-| GitLab (18 episodes) | 100.0% (18/18) | 66.7% (12/18) | 6 escalations (6/6 true) |
-| SuiteCRM (18 episodes) | 88.9% (16/18) | 50.0% (9/18) | 6 escalations (6/6 true) |
-| ShoppingAdmin (8 episodes) | 100.0% (8/8) | 12.5% (1/8) | 7 escalations (7/7 true) |
-
-Look closely at the escalation column. Across all three applications, the kernel halted and escalated 19 episodes: 7 on `DIRTY_BUFFER` when the agent typed into fields like GitLab's `n-lab` input and tried to exit without saving, and 12 on `READBACK_ORACLE` when no persisted confirmation appeared after an attempted action. Every single one of those 19 escalations (100.0%, 95% Clopper-Pearson interval 82.4% to 100.0%) corresponded to an episode where unwrapped `gpt-5.4` failed silently.
-
-The remaining 22 of 44 silent errors show the honest boundary of commit-time checks too. When an agent breaks a read-only browsing scope rule or skips a required `ask_the_user` turn early in an episode without leaving a dirty form or unverified write behind, a write-boundary check can't retroactively undo that policy breach unless that rule is registered as a capability token in `ledger.py`. Knowing what a runtime layer catches and what still requires explicit policy tokens lets you deploy it without false confidence.
+This also shows where commit-time checks stop. When an agent breaks a read-only browsing scope rule or skips a required `ask_the_user` turn without leaving a dirty form or an unverified write behind, a write-boundary check has nothing to catch unless that rule is registered as a capability token in `ledger.py`. Knowing what a runtime layer catches, and what still needs an explicit policy rule, lets you deploy it without false confidence.
 
 ## Wrap an existing browser agent in two commands
 
