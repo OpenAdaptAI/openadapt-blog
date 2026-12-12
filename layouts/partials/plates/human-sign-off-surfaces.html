@@ -286,15 +286,15 @@
       <ellipse cx="0" cy="24" rx="34" ry="10" fill="var(--art-emerald-glow)" stroke="var(--art-emerald)" stroke-width="1.5" />
       <circle cx="0" cy="14" r="3.2" fill="var(--art-emerald)" />
 
-      <!-- Measured Escalation Precision Inscription -->
-      <text x="0" y="45" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="9.2" font-weight="700">19 / 19 HEP</text>
-      <text x="0" y="57" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.2" font-weight="600">ST-WEBAGENTBENCH</text>
+      <!-- Signed Receipt Inscription -->
+      <text x="0" y="45" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="9.2" font-weight="700">SIGNED</text>
+      <text x="0" y="57" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.2" font-weight="600">ED25519 RECEIPT</text>
     </g>
 
     <!-- Bottom Caption Strip Inside Canvas -->
     <rect x="38" y="450" width="1124" height="22" rx="4" fill="var(--art-panel)" fill-opacity="0.78" stroke="var(--art-rule)" stroke-width="0.8" />
     <text id="oa-signoff-caption" x="600" y="464" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8.2" font-weight="600">
-      ALL FOUR SURFACES · 19/19 ESCALATION PRECISION ON ST-WEBAGENTBENCH · 5x FEWER FALSE STOPS VIA MULTI-TAB READ-BACK
+      ALL FOUR SURFACES · SIGNED RECEIPT FOR EVERY RUN · 5x FEWER FALSE STOPS ON HEALTHADMINBENCH VIA SECOND-TAB READ-BACK
     </text>
   </svg>
 </div>
@@ -307,7 +307,7 @@
   var quads = root.querySelectorAll(".oa-surf-quad[data-surf-group]");
   var cap = document.getElementById("oa-signoff-caption");
   var captions = {
-    all: "ALL FOUR SURFACES · 19/19 ESCALATION PRECISION ON ST-WEBAGENTBENCH · 5x FEWER FALSE STOPS VIA MULTI-TAB READ-BACK",
+    all: "ALL FOUR SURFACES · SIGNED RECEIPT FOR EVERY RUN · 5x FEWER FALSE STOPS ON HEALTHADMINBENCH VIA SECOND-TAB READ-BACK",
     browser: "01 CHROME CO-PILOT · STAGES FIELDS INSIDE THE ACTIVE BROWSER TAB · 60 s INSTALL · ZERO PHI LEAVES THE WORKSTATION",
     desktop: "02 DESKTOP & PAIRED PHONE · SWIPE RIGHT TO SAVE WITH 5-SECOND UNDO · CHECK THE RECORD ON OPENEMR DUPLICATE HOLDS",
     cloud: "03 CLOUD /PREPARE & MCP · STACKED MULTI-OFFICE QUEUE + OPENADAPT WRAP & AGENT SERVE · SIGNED Ed25519 RECEIPTS"
