@@ -1,9 +1,22 @@
 {{- /* Wide-Cinema Article Artwork Stage (layouts/partials/post_artwork.html).
        Renders a bespoke 1200x480 interactive SVG plate (layouts/partials/plates/<slug>.html)
-       below the article header on all 13 flagship essays and guides, and a tailored
-       1200x380 architectural boundary plate on the 6 reference tool comparisons. */ -}}
+       below the article header when one exists, and a 1200x380 boundary plate on tool
+       comparisons (openadapt-vs-<peer> slugs, or any post with a `peer` front-matter
+       param). Other posts get no plate, so a long or date-prefixed slug never reaches
+       the SVG. */ -}}
 {{- if eq .Section "posts" }}
 {{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) }}
+{{- $customPlate := printf "plates/%s.html" $slug }}
+{{- $hasPlate := or (templates.Exists (printf "partials/%s" $customPlate)) (templates.Exists (printf "_partials/%s" $customPlate)) }}
+{{- $peer := .Params.peer | default "" }}
+{{- if and (not $peer) (hasPrefix $slug "openadapt-vs-") }}
+  {{- $key := strings.TrimPrefix "openadapt-vs-" $slug }}
+  {{- $labels := dict "api" "REST / FHIR API" "uipath" "UiPath RPA" "power-automate" "Power Automate" "autohotkey" "AutoHotkey macro" }}
+  {{- $peer = index $labels $key | default (replace $key "-" " ") }}
+{{- end }}
+{{- /* The KEEP <peer> WHEN heading fits about 44 monospace characters in its 272px box. */ -}}
+{{- $peer = $peer | upper | truncate 22 "…" }}
+{{- if or $hasPlate $peer }}
 
 <figure class="oa-article-plate" data-post-slug="{{ $slug }}">
   <div class="oa-article-plate__frame">
@@ -25,16 +38,10 @@
       </defs>
     </svg>
 
-    {{- $customPlate := printf "plates/%s.html" $slug }}
-    {{- if or (templates.Exists (printf "partials/%s" $customPlate)) (templates.Exists (printf "_partials/%s" $customPlate)) }}
+    {{- if $hasPlate }}
     {{- partial $customPlate . }}
     {{- else }}
     {{- /* Tailored Parametric Wide-Cinema Architectural Plate for Tool Comparisons */ -}}
-    {{- $peer := replace $slug "openadapt-vs-" "" | upper }}
-    {{- if eq $peer "API" }}{{ $peer = "REST / FHIR API" }}{{ end }}
-    {{- if eq $peer "UIPATH" }}{{ $peer = "UIPATH RPA" }}{{ end }}
-    {{- if eq $peer "POWER-AUTOMATE" }}{{ $peer = "POWER AUTOMATE" }}{{ end }}
-    {{- if eq $peer "AUTOHOTKEY" }}{{ $peer = "AUTOHOTKEY MACRO" }}{{ end }}
     <div class="oa-article-plate__bar">
       <span class="oa-mono-tag">{{ $peer }} and OpenAdapt</span>
     </div>
@@ -85,4 +92,5 @@
     {{- end }}
   </div>
 </figure>
+{{- end }}
 {{- end }}

@@ -117,7 +117,7 @@
       <line x1="{{ $tx }}" y1="30" x2="{{ $tx }}" y2="{{ if $maj }}37{{ else }}33{{ end }}" stroke="var(--art-ink-faint)" stroke-width="{{ if $maj }}1{{ else }}0.6{{ end }}" opacity="{{ if $maj }}0.65{{ else }}0.35{{ end }}" />
     {{- end }}
     <text x="44" y="22" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8.2" font-weight="600" letter-spacing="0.08em">SHARED CHECK PIPELINE · ZERO APP-SPECIFIC CODE · DEFAULT-DENY EPISODE LOG</text>
-    <text x="1156" y="22" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.2" font-weight="700" letter-spacing="0.08em">ST-WEBAGENTBENCH (N = 44) · 95.5% &rarr; 50.0% SILENT ERRORS · 19 / 19 PRECISION</text>
+    <text x="1156" y="22" text-anchor="end" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="8.2" font-weight="700" letter-spacing="0.08em">ST-WEBAGENTBENCH (N = 44) · 10 / 44 SILENT ERRORS WITH AND WITHOUT THE KERNEL</text>
 
     <!-- Stepped Optical Bench Baseplate & Exploded Assembly Dividers -->
     <line x1="36" y1="436" x2="1164" y2="436" stroke="var(--art-ink)" stroke-width="1.4" opacity="0.75" />
@@ -332,19 +332,19 @@
     </g>
 
     <!-- Bottom Chronometer Frieze -->
-    <text x="44" y="466" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8" font-weight="600" letter-spacing="0.08em">GITLAB (18/18 &rarr; 12/18) · SUITECRM (16/18 &rarr; 9/18) · SHOPPINGADMIN (8/8 &rarr; 1/8)</text>
+    <text x="44" y="466" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8" font-weight="600" letter-spacing="0.08em">GITLAB · SUITECRM · SHOPPINGADMIN · LOCAL DOCKER INSTANCES</text>
     <text x="1156" y="466" text-anchor="end" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="8" letter-spacing="0.06em">SELECT A STAGE TO SHOW ITS CHECKS</text>
   </svg>
 
   <div class="oa-article-plate__foot">
     <div class="oa-plate-metrics" aria-live="polite">
-      <span class="oa-plate-stat oa-plate-stat--emerald"><span id="kern-lbl-1">Silent errors:</span> <strong id="kern-stat-ser">95.5% &rarr; 50.0% (20 fixed)</strong></span>
-      <span class="oa-plate-stat oa-plate-stat--emerald"><span id="kern-lbl-2">Regressions:</span> <strong id="kern-stat-reg">0 / 44 (p = 0.000002)</strong></span>
-      <span class="oa-plate-stat oa-plate-stat--cobalt"><span id="kern-lbl-3">Escalation precision:</span> <strong id="kern-stat-hep">19 / 19 (100.0%)</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--brass"><span id="kern-lbl-1">Silent errors:</span> <strong id="kern-stat-ser">10 / 44 in both arms</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--brass"><span id="kern-lbl-2">Token cost:</span> <strong id="kern-stat-reg">about 39% more with kernel</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--cobalt"><span id="kern-lbl-3">Grading:</span> <strong id="kern-stat-hep">arm labels removed</strong></span>
       <span class="oa-plate-stat oa-plate-stat--brass"><span id="kern-lbl-4">App-specific code:</span> <strong id="kern-stat-loc">Zero</strong></span>
     </div>
     <p class="oa-plate-caption" id="kern-caption">
-      Across 44 paired ICLR 2026 ST-WebAgentBench runs on GitLab, SuiteCRM, and ShoppingAdmin, openadapt-kernel cut unwrapped gpt-5.4 silent errors from 42/44 to 22/44 with 19/19 escalation precision.
+      On 44 ICLR 2026 ST-WebAgentBench runs across GitLab, SuiteCRM, and ShoppingAdmin, unwrapped gpt-5.4 and gpt-5.4 with openadapt-kernel each had 10 silent errors after a regrade with arm labels removed. The kernel did not lower silent errors on this run.
     </p>
   </div>
 </div>
@@ -357,18 +357,18 @@
 
   var stageData = {
     all: {
-      l1: "Silent errors:", ser: "95.5% → 50.0% (20 fixed)",
-      l2: "Regressions:", reg: "0 / 44 (p = 0.000002)",
-      l3: "Escalation precision:", hep: "19 / 19 (100.0%)",
+      l1: "Silent errors:", ser: "10 / 44 in both arms",
+      l2: "Token cost:", reg: "about 39% more with kernel",
+      l3: "Grading:", hep: "arm labels removed",
       l4: "App-specific code:", loc: "Zero",
-      caption: "Across 44 paired ICLR 2026 ST-WebAgentBench runs on GitLab, SuiteCRM, and ShoppingAdmin, openadapt-kernel cut unwrapped gpt-5.4 silent errors from 42/44 to 22/44 with 19/19 escalation precision."
+      caption: "On 44 ICLR 2026 ST-WebAgentBench runs across GitLab, SuiteCRM, and ShoppingAdmin, unwrapped gpt-5.4 and gpt-5.4 with openadapt-kernel each had 10 silent errors after a regrade with arm labels removed. The kernel did not lower silent errors on this run."
     },
     interceptor: {
       l1: "Wire methods:", ser: "POST · PUT · PATCH · DELETE",
-      l2: "Dirty form stops:", reg: "7 DIRTY_BUFFER escalations",
-      l3: "Precision:", hep: "7 / 7 true escalations",
+      l2: "Unsaved fields:", reg: "Tracked per form input",
+      l3: "Skipped inputs:", hep: "Search and filter boxes",
       l4: "Modules:", loc: "interceptor.py + ledger.py",
-      caption: "Stage 01 watches mutating HTTP methods on the wire (ignoring analytics beacons) and tracks dirty form inputs (excluding search/filter boxes). Seven ST-WebAgentBench runs were caught trying to exit with unsaved form values."
+      caption: "Stage 01 watches mutating HTTP methods on the wire (ignoring analytics beacons) and tracks dirty form inputs (excluding search/filter boxes)."
     },
     prism: {
       l1: "Hit-test:", ser: "elementsFromPoint(cx, cy)",
@@ -379,8 +379,8 @@
     },
     oracle: {
       l1: "Read-back rails:", ser: "SQLite RO · PDF · Multi-Tab",
-      l2: "Unverified stops:", reg: "12 READBACK escalations",
-      l3: "Precision:", hep: "12 / 12 true escalations",
+      l2: "PDF text:", reg: "Drops hidden 3 Tr / 7 Tr text",
+      l3: "Receipt:", hep: "Ed25519 signature",
       l4: "Modules:", loc: "oracles.py + Ed25519",
       caption: "Stage 03 verifies writes independently via read-only SQLite (mode=ro), PDF stream parsing (filtering invisible 3 Tr/7 Tr text), or multi-tab DOM checks, then signs an Ed25519 receipt."
     }
