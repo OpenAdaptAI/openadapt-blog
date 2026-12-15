@@ -32,40 +32,59 @@
   "figures": [
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "token": "42/60",
+      "kind": "ratio",
+      "source": "ui_drift_n60",
+      "numerator": "/summary/arm4_commitjit_n60/verified_count",
+      "denominator": "/summary/arm4_commitjit_n60/n",
+      "context": "Correction (Dec 2026): 42/60 upgrades verified"
+    },
+    {
+      "file": "content/posts/sixty-web-app-upgrades/index.md",
       "token": "42 of 60",
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_n60/verified_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Across 60 real upgrades of Gitea, Vikunja, Memos, and Mealie"
+      "context": "Across four upgraded web apps, checking target identity"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0 of 60",
+      "token": "42 of 60",
       "kind": "ratio",
       "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
+      "numerator": "/summary/arm4_commitjit_n60/verified_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Across 60 real upgrades of Gitea, Vikunja, Memos, and Mealie"
+      "context": "Correction (December 2026):"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "1.88 s",
+      "token": "70.0%",
       "kind": "number",
       "source": "ui_drift_n60",
-      "pointer": "/summary/arm4_commitjit_n60/p50_latency_ms",
-      "scale": 0.001,
-      "round": 2,
-      "context": "Across 60 real upgrades of Gitea, Vikunja, Memos, and Mealie"
+      "pointer": "/summary/arm4_commitjit_n60/survival_rate_v2",
+      "scale": 100,
+      "round": 1,
+      "context": "Correction (December 2026):"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0 of 60",
+      "token": "3 of 20",
       "kind": "ratio",
       "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Checking target identity before a click and reading back database state afterward"
+      "numerator": "/summary/arm0b_gpt54_frontier_n20/silent_error_count",
+      "denominator": "/summary/arm0b_gpt54_frontier_n20/n",
+      "context": "Correction (December 2026):"
+    },
+    {
+      "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "token": "15.0%",
+      "kind": "number",
+      "source": "ui_drift_n60",
+      "pointer": "/summary/arm0b_gpt54_frontier_n20/silent_error_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "Correction (December 2026):"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -117,25 +136,6 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/summary/arm4_commitjit_n60/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| OpenAdapt ( , ) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/60",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "| OpenAdapt ( , ) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
       "token": "1.88 s",
       "kind": "number",
       "source": "ui_drift_n60",
@@ -169,25 +169,6 @@
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_paired_n20/verified_count",
-      "denominator": "/summary/arm4_commitjit_paired_n20/n",
-      "context": "| OpenAdapt ( , paired ) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/summary/arm4_commitjit_paired_n20/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| OpenAdapt ( , paired ) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/20",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_paired_n20/silent_error_count",
       "denominator": "/summary/arm4_commitjit_paired_n20/n",
       "context": "| OpenAdapt ( , paired ) |"
     },
@@ -787,25 +768,6 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/per_app_summary/gitea/arm4_commitjit/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Gitea (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/15",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/per_app_summary/gitea/arm4_commitjit/silent_error_count",
-      "denominator": "/per_app_summary/gitea/arm4_commitjit/n",
-      "context": "| Gitea (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
       "token": "13.3%",
       "kind": "number",
       "source": "ui_drift_n60",
@@ -886,25 +848,6 @@
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
       "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/per_app_summary/vikunja/arm4_commitjit/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Vikunja (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/15",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/per_app_summary/vikunja/arm4_commitjit/silent_error_count",
-      "denominator": "/per_app_summary/vikunja/arm4_commitjit/n",
-      "context": "| Vikunja (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
       "nth": 1,
       "kind": "number",
       "source": "ui_drift_n60",
@@ -974,27 +917,6 @@
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/per_app_summary/memos/arm4_commitjit/verified_count",
-      "denominator": "/per_app_summary/memos/arm4_commitjit/n",
-      "context": "| Memos (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "nth": 2,
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/per_app_summary/memos/arm4_commitjit/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Memos (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/15",
-      "nth": 2,
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/per_app_summary/memos/arm4_commitjit/silent_error_count",
       "denominator": "/per_app_summary/memos/arm4_commitjit/n",
       "context": "| Memos (15 tasks) |"
     },
@@ -1079,27 +1001,6 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "nth": 4,
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/per_app_summary/mealie/arm4_commitjit/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Mealie (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/15",
-      "nth": 4,
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/per_app_summary/mealie/arm4_commitjit/silent_error_count",
-      "denominator": "/per_app_summary/mealie/arm4_commitjit/n",
-      "context": "| Mealie (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
       "token": "38 of 56",
       "kind": "ratio",
       "source": "ui_drift_n60",
@@ -1135,25 +1036,6 @@
       "pointer": "/summary/arm4_commitjit_n60/p50_latency_ms",
       "scale": 0.001,
       "round": 2,
-      "context": "Across the 56 tasks that drifted"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0 of 60",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Across the 56 tasks that drifted"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/summary/arm4_commitjit_n60/silent_error_rate",
-      "scale": 100,
-      "round": 1,
       "context": "Across the 56 tasks that drifted"
     },
     {
@@ -2575,7 +2457,7 @@
       "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/halted_rate",
       "scale": 100,
       "round": 1,
-      "context": "| Clean halts (zero silent bad writes) |"
+      "context": "| Halted runs |"
     },
     {
       "file": "content/posts/the-500th-run/index.md",
@@ -2584,7 +2466,7 @@
       "source": "gemini31pro_n60",
       "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/halted",
       "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
-      "context": "| Clean halts (zero silent bad writes) |"
+      "context": "| Halted runs |"
     },
     {
       "file": "content/posts/the-500th-run/index.md",
@@ -2594,7 +2476,7 @@
       "pointer": "/summary/kernel_gemini_3_1_pro_preview/halted_rate",
       "scale": 100,
       "round": 1,
-      "context": "| Clean halts (zero silent bad writes) |"
+      "context": "| Halted runs |"
     },
     {
       "file": "content/posts/the-500th-run/index.md",
@@ -2603,7 +2485,26 @@
       "source": "gemini31pro_n60",
       "numerator": "/summary/kernel_gemini_3_1_pro_preview/halted",
       "denominator": "/summary/kernel_gemini_3_1_pro_preview/n",
-      "context": "| Clean halts (zero silent bad writes) |"
+      "context": "| Halted runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "0.0%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/silent_error_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "| Silent errors |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "0 of 36",
+      "kind": "ratio",
+      "source": "gemini31pro_n60",
+      "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/silent_errors",
+      "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
+      "context": "| Silent errors |"
     },
     {
       "file": "content/posts/the-500th-run/index.md",
@@ -5387,15 +5288,6 @@
     },
     {
       "file": "static/llms.txt",
-      "token": "0 of 60",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Testing browser automation across 60 web app upgrades"
-    },
-    {
-      "file": "static/llms.txt",
       "token": "20.8%",
       "kind": "exempt",
       "reason": "Paired Stanford HealthAdminBench single-tab reload study (N=24 across gpt-5.4 and claude-sonnet-5-5, reported in OpenAdapt benchmarks/public-runs/README.md and openadapt.ai/proof#healthadmin): single-tab reload cut silent errors by 25.0 percentage points (70.8% to 45.8%, p=0.03125), achieved 41.7% (10/24) full completion and 20.8% (5/24) verified completion without false stops, and produced 20.8% (5/24) false escalations across 51 critic calls.",
@@ -6028,26 +5920,6 @@
     }
   ],
   "universals": [
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "sentence": "Across all 60 tasks, silent write errors stayed at 0 of 60 (0.0%), cutting ASI's 11 of 60 silent errors with McNemar exact .",
-      "reviewed": "2026-11-27",
-      "evidence": {
-        "claim": "equals_zero",
-        "source": "ui_drift_n60",
-        "pointer": "/summary/arm4_commitjit_n60/silent_error_count"
-      }
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "sentence": "On the other 14 Mealie tasks, candidate repairs didn't pass the post-write API read-back, so OpenAdapt wouldn't cache them and stopped every run for a person to inspect.",
-      "reviewed": "2026-11-27",
-      "evidence": {
-        "claim": "equals_zero",
-        "source": "ui_drift_n60",
-        "pointer": "/per_app_summary/mealie/arm4_commitjit/silent_error_count"
-      }
-    },
     {
       "file": "content/posts/silent-wrong-action/index.md",
       "sentence": "Real clinical apps show how often agents misreport broken writes, while controlled fault injection shows which fault classes each check tier can see.",

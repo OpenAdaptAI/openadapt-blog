@@ -123,7 +123,7 @@
       <line x1="{{ $tx }}" y1="30" x2="{{ $tx }}" y2="{{ if $maj }}37{{ else }}33{{ end }}" stroke="var(--art-ink-faint)" stroke-width="{{ if $maj }}1{{ else }}0.6{{ end }}" opacity="{{ if $maj }}0.65{{ else }}0.35{{ end }}" />
     {{- end }}
     <text x="48" y="22" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8.2" font-weight="600" letter-spacing="0.08em">REAL V1 &rarr; V2 DOCKER UPGRADES (56 DRIFTED · 4 CONTROLS)</text>
-    <text x="1152" y="22" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.2" font-weight="700" letter-spacing="0.08em">0 / 60 SILENT WRITE ERRORS · 60 / 60 SIGNED ED25519 RECEIPTS</text>
+    <text x="1152" y="22" text-anchor="end" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.2" font-weight="700" letter-spacing="0.08em">42 / 60 VERIFIED · 18 STOPPED · 60 / 60 SIGNED ED25519 RECEIPTS</text>
 
     <!-- Subtle Overhead Coffered Arch Spanning All Four Pavilions -->
     <path d="M 48 286 Q 600 44 1152 286" fill="none" stroke="var(--art-rule)" stroke-width="0.85" stroke-dasharray="4 5" opacity="0.65" />
@@ -142,7 +142,7 @@
     {{- end }}
 
     <!-- ================================================================== -->
-    <!-- PAVILION I: GITEA (1.21.11 -> 1.23.6) · 15/15 VERIFIED · 0 SILENT  -->
+    <!-- PAVILION I: GITEA (1.21.11 -> 1.23.6) · 15/15 VERIFIED -->
     <!-- ================================================================== -->
     <g class="oa-upgrade-bay" data-app="gitea" transform="translate(62, 0)">
       <!-- Pavilion Header Plaque -->
@@ -215,7 +215,7 @@
         <circle cx="0" cy="0" r="3.6" fill="var(--art-emerald)" />
       </g>
       <text x="118" y="410" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.4" font-weight="700">15/15 VERIFIED · 1.40 s</text>
-      <text x="118" y="423" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.6">Static: 2/15 · Silent: 0/15</text>
+      <text x="118" y="423" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.6">Static: 2/15 · 0 stopped</text>
     </g>
 
     <!-- ================================================================== -->
@@ -357,7 +357,7 @@
         <circle cx="0" cy="0" r="3.6" fill="var(--art-emerald)" />
       </g>
       <text x="118" y="410" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.4" font-weight="700">13/15 VERIFIED · 1.87 s</text>
-      <text x="118" y="423" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.6">Static: 0/15 · Silent: 0/15</text>
+      <text x="118" y="423" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.6">Static: 0/15 · 2 stopped</text>
     </g>
 
     <!-- ================================================================== -->
@@ -433,19 +433,19 @@
     </g>
 
     <!-- Bottom Vault Frieze Engraving -->
-    <text x="48" y="466" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8" font-weight="600" letter-spacing="0.08em">INDEPENDENT REST API READ-BACK BEFORE SELECTOR PROMOTION</text>
+    <text x="48" y="466" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="8" font-weight="600" letter-spacing="0.08em">REST API READ-BACK BEFORE SELECTOR PROMOTION (SHARED WITH SCORER)</text>
     <text x="1152" y="466" text-anchor="end" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="8" letter-spacing="0.06em">CLICK ANY APP OR TAB TO INSPECT</text>
   </svg>
 
   <div class="oa-article-plate__foot">
     <div class="oa-plate-metrics" aria-live="polite">
       <span class="oa-plate-stat oa-plate-stat--emerald">Verified: <strong id="u60-stat-verified">42 / 60 (70.0%)</strong></span>
-      <span class="oa-plate-stat oa-plate-stat--emerald">OA silent errors: <strong id="u60-stat-silent">0 / 60 (0.0%)</strong></span>
+      <span class="oa-plate-stat">OA silent errors: <strong id="u60-stat-silent">Not independently measured</strong></span>
       <span class="oa-plate-stat oa-plate-stat--coral">Peer silent errors: <strong id="u60-stat-peer">ASI 11/60 · gpt-5.4 3/20</strong></span>
       <span class="oa-plate-stat oa-plate-stat--brass">Warm p50: <strong id="u60-stat-lat">1.88 s ($0.000015)</strong></span>
     </div>
     <p class="oa-plate-caption" id="u60-caption">
-      Across all 60 upgrade tasks, static Playwright survived on 4/60 (6.7%). OpenAdapt healed 38 of 56 drifted workflows and held silent write errors to 0/60 with signed Ed25519 receipts.
+      Across all 60 upgrade tasks, static Playwright survived on 4/60 (6.7%). OpenAdapt verified 42/60 tasks (38 of 56 drifted) and stopped on 18; because its REST read-back shared the scoring check, OpenAdapt silent errors were not independently measured.
     </p>
   </div>
 </div>
@@ -459,35 +459,35 @@
   var data = {
     all: {
       verified: "42 / 60 (70.0%)",
-      silent: "0 / 60 (0.0%)",
+      silent: "Not independently measured",
       peer: "ASI 11/60 · gpt-5.4 3/20",
       lat: "1.88 s ($0.000015)",
-      caption: "Across all 60 upgrade tasks, static Playwright survived on 4/60 (6.7%). OpenAdapt healed 38 of 56 drifted workflows and held silent write errors to 0/60 with signed Ed25519 receipts."
+      caption: "Across all 60 upgrade tasks, static Playwright survived on 4/60 (6.7%). OpenAdapt verified 42/60 tasks (38 of 56 drifted) and stopped on 18; because its REST read-back shared the scoring check, OpenAdapt silent errors were not independently measured."
     },
     gitea: {
       verified: "15 / 15 (100.0%)",
-      silent: "0 / 15 (0.0%)",
+      silent: "Not measured (shared check)",
       peer: "Static Playwright 2/15",
       lat: "1.40 s warm p50",
       caption: "Gitea 1.21.11 to 1.23.6 removed .js-quick-submit and replaced #deadline with a Combo Markdown Editor. OpenAdapt re-bound and verified all 13 drifted tasks plus 2 unchanged repo controls."
     },
     vikunja: {
       verified: "13 / 15 (86.7%)",
-      silent: "0 / 15 (0.0%)",
+      silent: "Not measured (shared check)",
       peer: "ASI 2/15 · Stagehand 2/15 silent",
       lat: "1.91 s warm p50",
       caption: "Vikunja 0.23.0 to 0.24.6 changed its quick-add placeholder and team creation CTA. Unverified self-heal and ASI silently dropped 2 task writes; OpenAdapt stopped cleanly on both."
     },
     memos: {
       verified: "13 / 15 (86.7%)",
-      silent: "0 / 15 (0.0%)",
+      silent: "Not measured (shared check)",
       peer: "Static 0/15 · gpt-4o-mini 0/15",
       lat: "1.87 s warm p50",
-      caption: "Memos 0.18.2 to 0.24.0 migrated its UI off MUI Joy onto Tailwind components, breaking all 15 static scripts. OpenAdapt verified 13 of 15 tasks and stopped on 2 tagged-memo tasks with 0 silent errors."
+      caption: "Memos 0.18.2 to 0.24.0 migrated its UI off MUI Joy onto Tailwind components, breaking all 15 static scripts. OpenAdapt verified 13 of 15 tasks and stopped on 2 tagged-memo tasks."
     },
     mealie: {
       verified: "1 / 15 (14 safe stops)",
-      silent: "0 / 15 (0.0%)",
+      silent: "Not measured (shared check)",
       peer: "ASI 9/15 · gpt-5.4 3/5 silent",
       lat: "Refused unverified cache",
       caption: "Mealie v1.12.0 to v2.8.0 shifted Vuetify sequential #input-N dialog IDs. ASI cached 9 silent no-op scripts and unwrapped gpt-5.4 silently failed 3/5 runs; OpenAdapt refused every unverified repair."

@@ -19,16 +19,17 @@ Running a computer-use agent once in a demo hides the two walls production teams
 
 You don't even have to reach run 500 to hit the ceiling. In our November 2026 paired benchmark on `gemini-3.1-pro-preview`, the unwrapped computer-use loop couldn't make it through a 60-episode queue. It burned 219 model calls across its first 36 episodes and slammed into Google's Tier-1 daily limit of 250 requests per day (`GenerateRequestsPerDayPerProjectPerModel`), returning `429` errors with a retry delay over ten hours.
 
-Pairing the exact same `gemini-3.1-pro-preview` model with `openadapt-kernel` on those same 36 episodes used 10 model calls total. Once OpenAdapt captured and compiled a task category on its first cold encounter, warm replays executed locally with zero model calls, zero quota burn, and independent backend read-back verification.
+Pairing the exact same `gemini-3.1-pro-preview` model with `openadapt-kernel` on those same 36 episodes used 10 model calls total. Once OpenAdapt captured and compiled a task category on its first cold encounter, warm replays executed locally with zero model calls, zero quota burn, and backend REST read-back verification.
 
 ## Where the 250-request daily quota went
 
-We scheduled 60 paired episodes across four self-hosted open-source web applications: Gitea (issue tracking), Vikunja (task management), Memos (engineering notes), and Mealie (structured recipes). Both arms started from identical application state and were graded by an independent backend read-back check instead of trusting what the screen showed at the end.
+We scheduled 60 paired episodes across four self-hosted open-source web applications: Gitea (issue tracking), Vikunja (task management), Memos (engineering notes), and Mealie (structured recipes). Both arms started from identical application state and were graded by a REST API read-back against the app's backend instead of trusting what the screen showed at the end.
 
 | Metric across 36 completed paired episodes | Unwrapped `gemini-3.1-pro-preview` | `gemini-3.1-pro-preview` + `openadapt-kernel` |
 |---|---|---|
 | Verified completions | 47.2% (17 of 36) | 94.4% (34 of 36) |
-| Clean halts (zero silent bad writes) | 52.8% (19 of 36) | 5.6% (2 of 36) |
+| Halted runs | 52.8% (19 of 36) | 5.6% (2 of 36) |
+| Silent errors | 0.0% (0 of 36) | not measured |
 | Total model API calls consumed | 219 calls | 10 calls |
 | Warm replays requiring 0 model calls | 0 runs | 27 runs |
 | Median wall time per episode | 34.1 s | 2.7 s |
@@ -38,7 +39,7 @@ Every raw episode log sits in the [pinned Gemini 3.1 Pro artifact](https://githu
 
 Look at why the two curves diverge so sharply after the first handful of episodes. Unwrapped Gemini had to re-read the DOM and screenshots from scratch on every task variant, averaging 6.08 model calls per episode and taking 34.1 s at the median. On 19 of those 36 episodes, it exhausted its step budget or stalled mid-flow and halted, leaving verified completion at 47.2% (17 of 36). By episode 36, those 219 calls plus setup probes exhausted the project's 250-request daily quota and stopped the benchmark cold.
 
-In the `openadapt-kernel` arm, the model only reasoned on cold encounters. Across nine distinct workflow categories, OpenAdapt used 10 model calls total (at an 8.6 s cold median) to ground the steps and compile reusable local routines. On the next 27 warm episodes, the compiled routines replayed in 2.4 s at the median with 0 model calls and $0 in token fees, bringing overall median latency to 2.7 s and verified completion to 94.4% (34 of 36, exact McNemar `p = 0.000015`). Neither arm produced a silent bad write; on the 2 episodes where the kernel arm didn't finish, its independent read-back refuted the commit and halted cleanly.
+In the `openadapt-kernel` arm, the model only reasoned on cold encounters. Across nine distinct workflow categories, OpenAdapt used 10 model calls total (at an 8.6 s cold median) to ground the steps and compile reusable local routines. On the next 27 warm episodes, the compiled routines replayed in 2.4 s at the median with 0 model calls and $0 in token fees, bringing overall median latency to 2.7 s and verified completion to 94.4% (34 of 36, exact McNemar `p = 0.000015`). On the 2 episodes where the kernel arm didn't finish, its read-back refuted the commit and halted. *(Correction, December 2026: An earlier version of this post stated that neither arm produced a silent bad write and called the read-back independent. Because the kernel arm's REST read-back used the same backend check that scored the run, its silent-error count wasn't independently measured and now reads "not measured", matching [`OpenAdapt/README.md`](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/README.md#verified-results) and [arXiv:2611.39728v3](https://arxiv.org/abs/2611.39728v3).)*
 
 ## What real EMR referrals and earlier baselines show
 
@@ -62,7 +63,7 @@ Now scale those measured numbers to a back-office queue that runs 500 times a da
 
 An unwrapped agent averaging six to ten model calls per run fires 3,000 to 5,000 requests before the shift ends. On a developer or Tier-1 API key capped at 250 requests per day, that's enough traffic to trip `429` errors twelve times over before finishing a tenth of the batch. Even on a paid tier where rate limits aren't the immediate blocker, 500 runs at the measured per-run medians consume roughly 4.7 to 5.2 hours of serial browser time and $27 to $136 in recurring model fees for a single workflow (`$0.0545` amortized on Gemini 3.1 Pro, `$0.08` on Claude Sonnet 5.5, and `$0.27` on the July Claude Sonnet 5 baseline). Multiply that by ten daily queues across a clinical or operations team and you're paying thousands of dollars a month for a model to rediscover the same Save button every morning.
 
-With a compiled workflow, run 1 and run 500 don't pay the same tax. You'll spend model tokens (or a one-minute human demonstration) to capture the path, plus occasional model calls only when an upstream app upgrade moves a control and triggers self-repair. The other 490+ warm runs execute locally in two to thirty seconds apiece, won't touch your daily request quota, and verify every database write through the same independent read-back check.
+With a compiled workflow, run 1 and run 500 don't pay the same tax. You'll spend model tokens (or a one-minute human demonstration) to capture the path, plus occasional model calls only when an upstream app upgrade moves a control and triggers self-repair. The other 490+ warm runs execute locally in two to thirty seconds apiece, won't touch your daily request quota, and check each database write through a backend read-back check.
 
 ## Serve compiled workflows as zero-token MCP tools
 
