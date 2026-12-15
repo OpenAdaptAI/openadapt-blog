@@ -44,7 +44,9 @@ For test suites, Selenium is the better fit. A failed test stops with a stack tr
 
 A timeout after a click that saves something has 2 possible meanings. The server may never have received the click. Or it saved the change and the reply got lost on the way back. A retry fixes the first case and creates a duplicate in the second, and the browser error looks the same either way.
 
-So before you retry, read the record. If your job runs unattended, nobody's there to look, so the read has to be in the code, along with a check that the right record was open before the click and a person who picks up the runs that stop. None of it is exotic, but WebDriver leaves all of it to you.
+In [our write audit](/posts/the-write-audit/), we tested 9 faults and 1 clean control, repeating each case 9 times. Of the 90 runs, 72 left the wrong result. The other 18 saved correctly, including 9 where the reply never arrived. We tested the save checks on a synthetic service. Those counts don't measure Selenium's reliability.
+
+Read the record in the app before you retry. For an unattended job, put that check in your code and decide who'll review the runs it can't confirm.
 
 An OpenAdapt workflow handles the case the same way on every run. When a timeout follows a save, it stops and asks a person to check the record, and it doesn't retry on its own. The [Flow README](https://github.com/OpenAdaptAI/openadapt-flow#readme) shows the report a stopped run leaves behind.
 

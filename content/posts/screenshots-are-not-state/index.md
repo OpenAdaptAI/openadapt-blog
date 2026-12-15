@@ -11,8 +11,8 @@ post_type: "essay"
 ---
 
 Computer-use models are much better than a year ago at clicking the right button on one screen.
-On multi-step work they still report success when the form was never submitted, when a required
-tab was skipped, or when a crashed worker restarted and saved the same record twice.
+On longer tasks, they still report success when they haven't submitted a form or opened a
+required tab. After a crash, they can save the same record twice.
 
 Our paper, [Screenshots Are Not State: Transactional Verification and Compilation for GUI
 Agents](https://arxiv.org/abs/2611.39728), measures these failures on six external benchmarks and
@@ -24,17 +24,16 @@ licensed.
 
 ## A critic on every step blocks clean runs
 
-A common guard is to ask a vision model before every click whether the action looks right. Two
-things go wrong.
+You can ask a vision model to check every click. What's the cost of a false alarm?
 
 False alarms add up. If the critic wrongly blocks 5% of good steps, a 25-step task is blocked
 before it finishes 72% of the time (1 - 0.95^25). On 63 clean runs from OSWorld-Verified, a
 per-step critic blocked all 63, adding a median of 2,945 ms of critic time per run (about 490 ms
 per check).
 
-One screenshot also can't show what happened elsewhere. From the active window alone, a person
-can't tell whether another tab was updated, whether an email went to Sent or stayed in Drafts, or
-whether the worker saved item 1 before it crashed.
+A screenshot can't show what's in another tab. If you're looking at an email draft, you
+can't tell from that window whether the message reached Sent. And after a crash, the screen
+won't tell you whether the worker saved item 1.
 
 ## What a newer model changed
 
@@ -71,7 +70,7 @@ change data or cross a policy rule.
 Before a save, it checks where each value came from, the policy rules and the accessibility
 structure in under 5 ms. A small local model screens untrusted text for prompt injection. The
 wrapper then writes a PENDING entry to a log on disk. If the process crashes or has to log in
-again, it reads the app's screens on restart, skips records that are already saved and resumes
+again, it reads the app's screens on restart, skips records it's already saved and resumes
 at the first unfinished one.
 
 After a save, it checks the screen the way a careful person would: the form has closed, no error
@@ -118,7 +117,7 @@ the machine, and accepted the fix only after a live check passed. All 60 then pa
 2. Stopping when unsure prevents wrong saves but leaves work undone. In the 64-run fault suite,
    wrapping prevented every duplicate and every false "done", and 11 of 104 records were left
    unfinished and reported as unverified.
-3. Pixels alone miss state that is off screen. The desktop model missed 33 of 73 failures (45%)
+3. A screenshot can't show what's off screen. The desktop model missed 33 of 73 failures (45%)
    in OSWorld-Verified, mostly settings files and mail folders. Over a compressed Windows remote
    desktop (105 runs), pixel checks let no wrong record through but stopped 40 healthy runs, mostly
    on 1 to 2 px codec shifts and blinking carets.

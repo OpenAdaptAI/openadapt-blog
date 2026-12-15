@@ -22,39 +22,42 @@ googleAnalytics = "G-CJ01Y19XJN"
 
 [menu]
   [[menu.main]]
-    identifier = "home"
-    name = "Home"
-    url = "/"
-    weight = 10
-  [[menu.main]]
-    identifier = "archive"
     name = "Archive"
     url = "/archive/"
-    weight = 20
+    weight = 10
   [[menu.main]]
-    identifier = "tags"
     name = "Tags"
     url = "/tags/"
+    weight = 20
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
     weight = 30
   [[menu.main]]
-    identifier = "docs"
-    name = "Docs"
-    url = "https://docs.openadapt.ai"
-    weight = 38
-  [[menu.main]]
-    identifier = "openadapt"
-    name = "openadapt.ai"
+    name = "OpenAdapt.ai"
     url = "https://openadapt.ai"
     weight = 40
   [[menu.main]]
-    identifier = "rss"
-    name = "RSS"
-    url = "/index.xml"
+    name = "Docs"
+    url = "https://docs.openadapt.ai"
     weight = 50
+  [[menu.main]]
+    name = "Cloud"
+    url = "https://app.openadapt.ai"
+    weight = 60
+  [[menu.main]]
+    name = "GitHub"
+    url = "https://github.com/OpenAdaptAI/OpenAdapt"
+    weight = 70
+  [[menu.main]]
+    identifier = "download"
+    name = "Download"
+    url = "https://openadapt.ai/download"
+    weight = 80
 
 [params]
   # SEO
-  description = "Docs, test results, and engineering notes from OpenAdapt, open-source software that learns a task from one or more demonstrations, replays it in desktop and web apps, and checks the saved record."
+  description = "The computer-use agent harness for regulated work. OpenAdapt masks private fields, enforces approval rules and checks the saved record in the app."
   env = "production"
   # Google Analytics loads only on these hostnames (an allowlist), never under
   # automation, and not with Do-Not-Track. See
@@ -65,8 +68,7 @@ googleAnalytics = "G-CJ01Y19XJN"
   # by scripts/validate_head_assets.py.
   images = ["og-default.png"]
 
-  # Warm archival paper light mode by default, with full dark mode support and header toggle.
-  defaultTheme = "light"
+  defaultTheme = "dark"
   disableThemeToggle = false
 
   mainSections = ["posts"]
@@ -81,8 +83,8 @@ googleAnalytics = "G-CJ01Y19XJN"
   # Favicons. PaperMod links each of these and falls back to a default file
   # name when one is unset, so set every one to a file in static/.
   [params.assets]
-    theme_color = "#FFFFFF"
-    msapplication_TileColor = "#0B1220"
+    theme_color = "#05080d"
+    msapplication_TileColor = "#05080d"
     favicon = "/favicon.ico"
     favicon16x16 = "/favicon-16x16.png"
     favicon32x32 = "/favicon-32x32.png"
@@ -90,8 +92,8 @@ googleAnalytics = "G-CJ01Y19XJN"
     safari_pinned_tab = "/safari-pinned-tab.svg"
 
   [params.homeInfoParams]
-    Title = "OpenAdapt Blog"
-    Content = "Docs, test results, and engineering notes from OpenAdapt, open-source software that learns a task from one or more demonstrations, replays it in desktop and web apps, and checks the saved record."
+    Title = "The computer-use agent harness for regulated work."
+    Content = "OpenAdapt masks private fields, enforces approval rules and checks the saved record in the app."
 
   [[params.socialIcons]]
     name = "github"

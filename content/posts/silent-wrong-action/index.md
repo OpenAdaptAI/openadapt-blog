@@ -1,11 +1,11 @@
 ---
-title: "When the agent says saved and the database disagrees"
+title: "How agents checked clinical records in OpenEMR and Medplum"
 date: 2026-11-22
 draft: false
 author: "Richard Abrich"
 tags: ["openadapt-flow", "openemr", "safety", "automation", "benchmark", "rpa", "validation"]
-description: "On OpenEMR and Medplum, frontier agents reported broken clinical writes as done. Reading the database or FHIR record back catches them."
-thesis: "Agents judge saves from the screen they just typed into, so checking clinical writes requires reading the saved record back over a separate channel."
+description: "We introduced faults in two test systems and compared what agents reported with the saved referrals and notes."
+thesis: "In our fault tests, checking the saved record caught errors the agents missed."
 audience: "practitioner"
 post_type: "essay"
 aliases:

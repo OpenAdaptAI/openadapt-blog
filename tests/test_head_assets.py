@@ -42,10 +42,24 @@ class AnchorParser(HTMLParser):
     def __init__(self) -> None:
         super().__init__()
         self.anchors: list[dict[str, str]] = []
+        self.nav_links: dict[str, set[str]] = {}
+        self.nav = ""
+        self.theme = None
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        if tag == "a":
-            self.anchors.append({key: value or "" for key, value in attrs})
+        attributes = {key: value or "" for key, value in attrs}
+        if tag == "html":
+            self.theme = attributes.get("data-theme")
+        elif tag == "nav":
+            self.nav = attributes.get("aria-label", "")
+        elif tag == "a":
+            self.anchors.append(attributes)
+            if self.nav:
+                self.nav_links.setdefault(self.nav, set()).add(attributes.get("href", ""))
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "nav":
+            self.nav = ""
 
 
 def page(*tags: str) -> str:
@@ -273,7 +287,24 @@ class HeadAssetRenderTests(unittest.TestCase):
         self.assertGreater(checked, 0)
         self.assertEqual([], problems)
 
-    def test_header_links_x_with_the_x_icon(self) -> None:
+    def test_blog_navigation_and_default_theme(self) -> None:
+        destinations = {
+            "https://openadapt.ai",
+            "https://docs.openadapt.ai",
+            "https://app.openadapt.ai",
+            "https://openadapt.ai/download",
+            "https://github.com/OpenAdaptAI/OpenAdapt",
+        }
+        for path in ("index.html", "about/index.html", "posts/sixty-web-app-upgrades/index.html"):
+            with self.subTest(path=path):
+                parser = AnchorParser()
+                parser.feed((self.public / path).read_text(encoding="utf-8"))
+                self.assertEqual("dark", parser.theme)
+                self.assertLessEqual(destinations, parser.nav_links["Main"])
+                self.assertLessEqual(destinations, parser.nav_links["Footer"])
+                self.assertLessEqual({"/", "/archive/", "/tags/", "/about/"}, parser.nav_links["Main"])
+
+    def test_blog_links_x_with_the_x_icon(self) -> None:
         # PaperMod titles a social icon after its name and draws the icon the
         # name selects. The blog's header showed the retired Twitter bird,
         # titled "Twitter", for the x.com account.

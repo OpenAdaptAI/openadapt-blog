@@ -1,10 +1,10 @@
 ---
-title: "Checking agent writes before they hit the database"
+title: "What can an agent check before it clicks Save?"
 date: 2026-11-24
 draft: false
 author: "Richard Abrich"
 tags: ["agents", "safety", "validation", "browser-automation", "reliability", "testing"]
-description: "openadapt-kernel runs commit checks and an independent read-back at the browser boundary. On 44 ST-WebAgentBench runs, it did not lower silent errors."
+description: "We tested browser checks on 44 ST-WebAgentBench tasks. The agent made 10 silent errors with the checks and 10 without them."
 thesis: "Commit checks and independent read-back can run at the browser boundary without app-specific code, but a check at the write only helps when the error happens at the write."
 audience: "developer"
 post_type: "essay"

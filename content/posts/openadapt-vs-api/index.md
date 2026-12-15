@@ -14,7 +14,7 @@ faq:
   - q: "Does a 200 OK mean the record was saved correctly?"
     a: "No. RFC 9110 defines 2xx as the server receiving and accepting the request. The server can accept a write to the wrong record, and a later step can still reject it, so read the record back when the write matters."
   - q: "Can a read-only API help with screen automation?"
-    a: "Yes. OpenAdapt can make the change on screen and confirm the stored value through a read-only REST or FHIR API, which is the strongest check. When an app has no API or database view (or file export), OpenAdapt checks observable UI evidence on the settled screen, or re-reads a reopened view or separate read-only tab when the app supports one, and records which check ran in the receipt."
+    a: "Yes. OpenAdapt checks the saved fields in the app. If you provide a read-only REST or FHIR API, it can also compare the values returned by that API."
   - q: "What happens if a save times out?"
     a: "OpenAdapt stops and asks a person to check the record instead of clicking Save again, because the first save may have gone through. Nothing is retried until a person checks."
 thesis: "Use a supported API first, keep a script its owner watches, and record a workflow only for a screen-only step that others depend on and whose save needs checking."
@@ -34,7 +34,7 @@ Use the API for everything it can reach, and automate the screen only for that l
 | [Playwright](https://openadapt.ai/compare/playwright) | A developer | The script's assertions | Before the click, it fails with nothing clicked. After the click, your code has to check the record. | Other people depend on it, or the task leaves the browser |
 | [Selenium](https://openadapt.ai/compare/selenium) | A developer or test team | The test's assertions, plus any record check you add | The browser error can't say whether the save landed | Other people depend on it and nothing reads the record, or the task leaves the browser |
 | [AutoHotkey](https://openadapt.ai/compare/autohotkey) | The person who wrote the macro | That person, watching it run | That person sees it and fixes it by hand | Coworkers copy it, it runs unattended, or a bad save is costly |
-| OpenAdapt workflow | A named owner, who reviews each change | Checks what landed via API or database when available, or on the UI (settled screen, reopened view, or second tab) | It stops and asks a person to check the record. It doesn't retry on its own. | A supported API starts covering the step |
+| OpenAdapt workflow | A named owner, who reviews each change | Checks the saved values in the app. You can add an API check. | It stops and asks a person to check the record. It doesn't retry on its own. | A supported API starts covering the step |
 
 Tool behavior in this post comes from each project's documentation, checked on 2026-10-09.
 
@@ -52,9 +52,9 @@ Keep API calls for search, data preparation, routing, and every supported write.
 
 ## Let a read-only API check what the screen wrote
 
-OpenAdapt separates performing the action from checking that it took hold. When a read-only REST or FHIR API or database view (or an exported file) is available, OpenAdapt queries it first as the strongest check. Many portals and desktop apps offer no backend access, and some update cells in place or run non-idempotent wizards where reloading would break the session or resubmit a form. On any UI, OpenAdapt checks the settled target region on screen for the expected state with no validation error, and upgrades to reopening the view or checking a separate read-only tab whenever the app supports it. Every receipt labels how the check ran (`same_screen`, `reopened`, `separate_session`, or `system_of_record`), and OpenAdapt's [limits page](https://github.com/OpenAdaptAI/openadapt-flow/blob/main/docs/LIMITS.md) describes what each check covers.
+Name the record and the values you expect to see. OpenAdapt checks for errors and compares the saved fields on screen. It can reopen the record or check a second tab when that's how staff would confirm the change. For an in-place edit, it can check the updated cell directly.
 
-OpenAdapt doesn't guess what to verify. A person names the target fields or expected state for each workflow. Only runs confirmed against an independent read path earn a `system_of_record` or `separate_session` receipt, while in-place UI checks are labeled `same_screen` so reviewers can see when a confirmation banner could still hide a server-side rejection.
+If you provide a read-only API, you can add a second check. OpenAdapt can look up the same record and compare the returned values. The receipt identifies the check that ran. The [limits page](https://github.com/OpenAdaptAI/openadapt-flow/blob/main/docs/LIMITS.md) describes what each check covers.
 
 A timeout after Save is the hardest case. If the app accepted the click and the reply never arrived, a second click could save the entry twice. So OpenAdapt doesn't click again. It stops and asks a person to check the record, and nothing is retried until they do. It stops even when the save went through, because nothing confirmed it. A read-only API gives that person a quick way to see what the record holds.
 
@@ -77,9 +77,9 @@ Record the step in OpenAdapt when all of these are true:
 1. No supported API can make the change.
 2. Other people depend on the step, or it runs without the person who wrote the script.
 3. A wrong save costs more than the time the automation saves.
-4. You can name the observable state that proves the change took hold: a read-only API or database view (or exported file) when available, a reopened view or separate read-only tab when the app allows it, or the settled target fields on screen for in-place edits and non-idempotent flows.
+4. You can identify the fields or reference number you'd check after saving.
 
-A person or an agent shows the task while OpenAdapt records it, and OpenAdapt builds the automation from one or more recordings. A normal run makes no model calls. When a screen changes, OpenAdapt finds the same field again from what it recorded and logs the change for review, or it stops. If the vendor later ships an API that covers the step, move the step to the API.
+OpenAdapt can run recorded steps without a model call. If the screen changes and OpenAdapt can't identify a field, it stops. If the vendor later adds an API for that step, you can move it to the API.
 
 ## Try the record check on your computer
 
@@ -89,7 +89,7 @@ Run the quickstart in one command with [uv](https://docs.astral.sh/uv/):
 uvx --python 3.12 openadapt@latest quickstart
 ```
 
-`uvx` downloads Python 3.12 if you don't already have it, then replays a recorded task in MockMed, a synthetic clinic app that ships with OpenAdapt. It saves a record through the app's screens and confirms the saved value through a read-only API that the app itself never calls. When your own application exposes a read-only API or database view (or file export), OpenAdapt uses that first; when it only has a UI, OpenAdapt checks the settled screen state directly and uses a reopened view or separate read-only tab when the app supports one.
+`uvx` downloads Python 3.12 if you don't already have it. The quickstart runs a local workflow on sample data. You can see which fields OpenAdapt masks, how it checks the saved record and what it includes in the signed receipt.
 
 To see the check catch a bad save, run `uvx --python 3.12 openadapt@latest quickstart --break-it` ([what it shows](/posts/openadapt-quickstart-break-it/)). To record a task in your own web app, follow the [first-workflow guide](https://docs.openadapt.ai/get-started/first-workflow/). If you're comparing RPA suites, read the posts on [UiPath](/posts/openadapt-vs-uipath/) and [Power Automate](/posts/openadapt-vs-power-automate/).
 
@@ -105,7 +105,7 @@ No. RFC 9110 defines 2xx as the server receiving and accepting the request. The 
 
 ### Can a read-only API help with screen automation?
 
-Yes. OpenAdapt can make the change on screen and confirm the stored value through a read-only REST or FHIR API, which is the strongest check. When an app has no API or database view (or file export), OpenAdapt checks observable UI evidence on the settled screen, or re-reads a reopened view or separate read-only tab when the app supports one, and records which check ran in the receipt.
+Yes. OpenAdapt checks the saved fields in the app. If you provide a read-only REST or FHIR API, it can also compare the values returned by that API.
 
 ### What happens if a save times out?
 

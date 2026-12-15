@@ -1,11 +1,11 @@
 ---
-title: "Compiling GUI clicks into a checked API call"
+title: "Replacing 29 OpenEMR clicks with one API call"
 date: 2026-11-20
 draft: false
 author: "Richard Abrich"
 tags: ["openadapt-flow", "api", "gui-automation", "openemr", "benchmark", "validation"]
-description: "When a database read-back checks the saved record, OpenAdapt compiles 29 OpenEMR form clicks into one 3.3 s HTTP request at $0 in model fees."
-thesis: "Once a separate database read-back checks the saved record, the compiler can replace slow form-fill clicks with one captured HTTP request whenever strict preconditions hold."
+description: "In our local referral test, OpenAdapt compiles 29 OpenEMR form clicks into one 3.3 s HTTP request at $0 in model fees."
+thesis: "Our OpenEMR test compared three ways to save the same referral and used the same record check for each."
 audience: "developer"
 post_type: "essay"
 ---

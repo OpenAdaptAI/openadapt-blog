@@ -1,12 +1,12 @@
 ---
-title: "Watch an automation report a save that never happened"
+title: "Run a local test of the saved record check"
 date: 2026-08-29
 lastmod: 2026-11-27
 draft: false
 author: "Richard Abrich"
 tags: ["openadapt-flow", "quickstart", "safety", "validation", "automation"]
-description: "A few-minute demo on your own computer: a fake clinic app shows \"Encounter saved\" after its server rejected the note, and a record check catches it."
-thesis: "uvx --python 3.12 openadapt@latest quickstart --break-it shows an app reporting a save its server rejected, and OpenAdapt reading the record and stopping."
+description: "Use the OpenAdapt quickstart to compare two runs on sample patient data. See where the second run stops and how to read its receipt."
+thesis: "The local quickstart shows how to check a saved note and inspect the receipt when OpenAdapt stops."
 audience: "developer"
 post_type: "essay"
 ---

@@ -14,7 +14,7 @@ faq:
   - q: "Should I replace my Playwright scripts with OpenAdapt?"
     a: "No, not if a developer owns them and their assertions prove the whole result. Consider OpenAdapt when non-developers depend on the task, it leaves the browser, or you need a check of the saved record on every run."
   - q: "Does Playwright wait for elements automatically?"
-    a: "Yes. Before a click, Playwright checks that the locator resolves to exactly one element that is visible, stable, receives events, and is enabled, and it fails with a TimeoutError if those checks don't pass in time."
+    a: "Yes. Playwright waits for one visible, stable element that can receive the click. If the element isn't enabled or the other checks don't pass in time, Playwright raises a TimeoutError."
   - q: "Can Playwright automate desktop apps?"
     a: "Not general Windows apps. Playwright drives browsers, plus experimental Electron support. If a task moves from a browser to a Windows app, you need a separate tool for the desktop part; OpenAdapt records each part as its own automation."
 thesis: "Keep Playwright for a browser script its developer owns, and record an OpenAdapt workflow when other people depend on the task or it leaves the browser."
@@ -22,9 +22,9 @@ audience: "practitioner"
 post_type: "comparison"
 ---
 
-Take a Playwright script that submits a weekly batch of claims through a payer portal. It's reliable, partly because Playwright does a lot for you. Locators find buttons by role and name, and every click waits until its element is ready. Then the operations team asks to run it on their own schedule, and they want to know whether every claim really saved.
+You've written a Playwright script that submits a weekly batch of claims through a payer portal. Now the operations team wants to run it on their own schedule. They'll need a way to tell which claims went through.
 
-Until that request, keep the script. Playwright is the better tool for a browser task a developer owns, and OpenAdapt's own browser recorder runs on it. What changes after the handoff is who maintains the task and what proves each save landed. Those two questions decide whether OpenAdapt is worth adding.
+If a developer owns the script and it checks each saved claim, you don't need to switch. OpenAdapt's browser recorder runs on Playwright too. The question is who'll maintain those checks after the handoff.
 
 ## OpenAdapt vs. Playwright at a glance
 
@@ -33,7 +33,7 @@ Until that request, keep the script. Playwright is the better tool for a browser
 | How you build it | Write code with [locators](https://playwright.dev/docs/locators) | A person or an agent shows the task while it records |
 | Before a click | [Actionability checks](https://playwright.dev/docs/actionability): exactly one element, visible, stable, receives events, enabled | Compares the recorded DOM identity and position with the live page |
 | Debugging a failed run | [Trace viewer](https://playwright.dev/docs/trace-viewer) with before and after snapshots, source line, and network requests | A run report that says why it stopped |
-| Checking the saved record | The script's assertions, which you write | Checks what landed per workflow (API or database, second tab or reopened view, or settled screen state) |
+| Checking the saved record | The script's assertions, which you write | Checks the saved fields in the app |
 | Desktop apps | Browsers only, plus [experimental Electron support](https://playwright.dev/docs/api/class-electron) | Yes, recorded as a separate automation |
 | After a timeout following Submit | Your code decides | Stops and asks a person to check the record |
 
@@ -45,15 +45,17 @@ You'll still write the business rules yourself. Your code decides which record m
 
 ## What OpenAdapt adds when others take over
 
-OpenAdapt's [browser recorder](https://github.com/OpenAdaptAI/openadapt-flow/blob/main/docs/BROWSER_RECORDING.md) runs on a Playwright page. For each action, it keeps the target's DOM identity, such as its ID or test ID, its role, and its accessible name, along with its position on screen. When the automation runs, it compares that identity with the live page before it acts.
+OpenAdapt's [browser recorder](https://github.com/OpenAdaptAI/openadapt-flow/blob/main/docs/BROWSER_RECORDING.md) runs on a Playwright page. For each action, it records the target's position and identifying details such as its role and accessible name. It checks those details against the live page before acting.
 
-The difference is in what happens around the click. Each workflow checks observable evidence that the change took hold, from the settled target fields on screen up to a reopened or second-tab view or an API read-back when the app supports one, and records which check ran in the receipt. After a timeout, it doesn't retry. It stops and asks a person to check the record. The operations team doesn't have to read code to see which runs need a look.
+After a save, OpenAdapt checks the fields on screen and reopens the record when needed. The receipt identifies the check. If a timeout leaves the outcome unclear, OpenAdapt stops and asks a person to review it.
 
 If the task leaves the browser for a desktop app, record each part as its own automation. [Two apps, one checked fact](/posts/record-each-surface-then-compose/) shows how that handoff works. And if a supported API can make the change, use the API instead of either tool ([how to choose](/posts/openadapt-vs-api/)).
 
 ## Before you hand the script over
 
-Write down what the script reads to decide that a claim went through. If it only checks that a banner appeared, that's the gap the new owners inherit. When an API can read the claim, you can close the gap in Playwright by adding that read to the script. When the portal has no API, check the settled claim fields or reference number on screen (especially in single-session wizards that can't safely reload), or re-read the saved claim in a reopened view or separate read-only tab when the portal allows it. Recording the task in OpenAdapt sets up those checks and labels which tier ran on every receipt.
+Write down how your script confirms a claim. Does it compare the saved fields or reference number with the expected values? Can it reopen the claim if those values aren't visible? Give the new owners a way to check the result when the portal changes.
+
+In [our upgrade study](/posts/sixty-web-app-upgrades/), we ran 15 tasks per app across 4 web apps. After the upgrades, 56 tasks had changed selectors or layouts. The static Playwright scripts completed 2 tasks in Gitea, 2 in Vikunja and 0 in Memos or Mealie. Those scripts used the old selectors. Results depend on the locators you choose and how you maintain them.
 
 ## FAQ
 
@@ -67,7 +69,7 @@ No, not if a developer owns them and their assertions prove the whole result. Co
 
 ### Does Playwright wait for elements automatically?
 
-Yes. Before a click, Playwright checks that the locator resolves to exactly one element that is visible, stable, receives events, and is enabled, and it fails with a TimeoutError if those checks don't pass in time.
+Yes. Playwright waits for one visible, stable element that can receive the click. If the element isn't enabled or the other checks don't pass in time, Playwright raises a TimeoutError.
 
 ### Can Playwright automate desktop apps?
 
