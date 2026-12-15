@@ -32,49 +32,59 @@
   "figures": [
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "token": "42/60",
+      "kind": "ratio",
+      "source": "ui_drift_n60",
+      "numerator": "/summary/arm4_commitjit_n60/verified_count",
+      "denominator": "/summary/arm4_commitjit_n60/n",
+      "context": "Correction (Dec 2026): 42/60 upgrades verified"
+    },
+    {
+      "file": "content/posts/sixty-web-app-upgrades/index.md",
       "token": "42 of 60",
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_n60/verified_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "We tested 60 tasks across four app upgrades"
+      "context": "Across four upgraded web apps, checking target identity"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0 of 60",
+      "token": "42 of 60",
       "kind": "ratio",
       "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
+      "numerator": "/summary/arm4_commitjit_n60/verified_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "We tested 60 tasks across four app upgrades"
+      "context": "Correction (December 2026):"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "1.88 s",
+      "token": "70.0%",
       "kind": "number",
       "source": "ui_drift_n60",
-      "pointer": "/summary/arm4_commitjit_n60/p50_latency_ms",
-      "scale": 0.001,
-      "round": 2,
-      "context": "We tested 60 tasks across four app upgrades"
+      "pointer": "/summary/arm4_commitjit_n60/survival_rate_v2",
+      "scale": 100,
+      "round": 1,
+      "context": "Correction (December 2026):"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "41 of 60",
+      "token": "3 of 20",
       "kind": "ratio",
       "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/warm_verified_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "On warm replay, 41 of 60 tasks verified"
+      "numerator": "/summary/arm0b_gpt54_frontier_n20/silent_error_count",
+      "denominator": "/summary/arm0b_gpt54_frontier_n20/n",
+      "context": "Correction (December 2026):"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0 of 60",
-      "kind": "ratio",
+      "token": "15.0%",
+      "kind": "number",
       "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Checking the target before a click and reading the saved record through the app’s API afterward"
+      "pointer": "/summary/arm0b_gpt54_frontier_n20/silent_error_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "Correction (December 2026):"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -126,25 +136,6 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/summary/arm4_commitjit_n60/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| OpenAdapt ( , ) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/60",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "| OpenAdapt ( , ) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
       "token": "1.88 s",
       "kind": "number",
       "source": "ui_drift_n60",
@@ -178,25 +169,6 @@
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_paired_n20/verified_count",
-      "denominator": "/summary/arm4_commitjit_paired_n20/n",
-      "context": "| OpenAdapt ( , paired ) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/summary/arm4_commitjit_paired_n20/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| OpenAdapt ( , paired ) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/20",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_paired_n20/silent_error_count",
       "denominator": "/summary/arm4_commitjit_paired_n20/n",
       "context": "| OpenAdapt ( , paired ) |"
     },
@@ -278,59 +250,50 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "70.0%",
-      "source": "asi_n60",
-      "pointer": "/arm2b_asi_summary/survival_rate_v2",
-      "scale": 100,
-      "round": 1,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/survival_rate_v2 = 0.7).",
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "42/60",
-      "source": "asi_n60",
-      "numerator": "/arm2b_asi_summary/verified_count",
-      "denominator": "/arm2b_asi_summary/n",
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/verified_count = 42, n = 60).",
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "18.3%",
-      "source": "asi_n60",
-      "pointer": "/arm2b_asi_summary/silent_error_rate",
-      "scale": 100,
-      "round": 1,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_rate = 0.1833).",
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "11/60",
-      "source": "asi_n60",
-      "numerator": "/arm2b_asi_summary/silent_error_count",
-      "denominator": "/arm2b_asi_summary/n",
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_count = 11, n = 60).",
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "1.88 s",
-      "source": "asi_n60",
-      "pointer": "/arm2b_asi_summary/p50_latency_ms",
-      "scale": 0.001,
-      "round": 2,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/p50_latency_ms = 1882.0).",
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "$0.000003",
-      "source": "asi_n60",
-      "pointer": "/arm2b_asi_summary/amortized_cost_usd_100_runs",
-      "round": 6,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/amortized_cost_usd_100_runs = 3e-06).",
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
@@ -563,50 +526,42 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "42 of 60",
-      "source": "asi_n60",
-      "numerator": "/arm2b_asi_summary/verified_count",
-      "denominator": "/arm2b_asi_summary/n",
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/verified_count = 42, n = 60).",
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "70.0%",
-      "source": "asi_n60",
-      "pointer": "/arm2b_asi_summary/survival_rate_v2",
-      "scale": 100,
-      "round": 1,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/survival_rate_v2 = 0.7).",
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "1.88 s",
-      "source": "asi_n60",
-      "pointer": "/arm2b_asi_summary/p50_latency_ms",
-      "scale": 0.001,
-      "round": 2,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/p50_latency_ms = 1882.0).",
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "11 of 60",
-      "source": "asi_n60",
-      "numerator": "/arm2b_asi_summary/silent_error_count",
-      "denominator": "/arm2b_asi_summary/n",
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_count = 11, n = 60).",
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "18.3%",
-      "source": "asi_n60",
-      "pointer": "/arm2b_asi_summary/silent_error_rate",
-      "scale": 100,
-      "round": 1,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_rate = 0.1833).",
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
@@ -774,24 +729,21 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "100.0%",
-      "source": "asi_n60",
-      "pointer": "/per_app_summary/gitea/survival_rate_v2",
-      "scale": 100,
-      "round": 1,
-      "context": "| Gitea (15 tasks) |",
-      "nth": 2
+      "nth": 2,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/gitea/survival_rate_v2 = 1.0).",
+      "context": "| Gitea (15 tasks) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "15/15",
-      "source": "asi_n60",
-      "numerator": "/per_app_summary/gitea/verified_count",
-      "denominator": "/per_app_summary/gitea/n",
-      "context": "| Gitea (15 tasks) |",
-      "nth": 2
+      "nth": 2,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/gitea/verified_count = 15, n = 15).",
+      "context": "| Gitea (15 tasks) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -811,25 +763,6 @@
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/per_app_summary/gitea/arm4_commitjit/verified_count",
-      "denominator": "/per_app_summary/gitea/arm4_commitjit/n",
-      "context": "| Gitea (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/per_app_summary/gitea/arm4_commitjit/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Gitea (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/15",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/per_app_summary/gitea/arm4_commitjit/silent_error_count",
       "denominator": "/per_app_summary/gitea/arm4_commitjit/n",
       "context": "| Gitea (15 tasks) |"
     },
@@ -875,24 +808,21 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "86.7%",
-      "source": "asi_n60",
-      "pointer": "/per_app_summary/vikunja/survival_rate_v2",
-      "scale": 100,
-      "round": 1,
-      "context": "| Vikunja (15 tasks) |",
-      "nth": 2
+      "nth": 2,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/vikunja/survival_rate_v2 = 0.8667).",
+      "context": "| Vikunja (15 tasks) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "13/15",
-      "source": "asi_n60",
-      "numerator": "/per_app_summary/vikunja/verified_count",
-      "denominator": "/per_app_summary/vikunja/n",
-      "context": "| Vikunja (15 tasks) |",
-      "nth": 2
+      "nth": 2,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/vikunja/verified_count = 13, n = 15).",
+      "context": "| Vikunja (15 tasks) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -912,25 +842,6 @@
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/per_app_summary/vikunja/arm4_commitjit/verified_count",
-      "denominator": "/per_app_summary/vikunja/arm4_commitjit/n",
-      "context": "| Vikunja (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/per_app_summary/vikunja/arm4_commitjit/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Vikunja (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/15",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/per_app_summary/vikunja/arm4_commitjit/silent_error_count",
       "denominator": "/per_app_summary/vikunja/arm4_commitjit/n",
       "context": "| Vikunja (15 tasks) |"
     },
@@ -976,21 +887,18 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "93.3%",
-      "source": "asi_n60",
-      "pointer": "/per_app_summary/memos/survival_rate_v2",
-      "scale": 100,
-      "round": 1,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/memos/survival_rate_v2 = 0.9333).",
       "context": "| Memos (15 tasks) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "14/15",
-      "source": "asi_n60",
-      "numerator": "/per_app_summary/memos/verified_count",
-      "denominator": "/per_app_summary/memos/n",
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/memos/verified_count = 14, n = 15).",
       "context": "| Memos (15 tasks) |"
     },
     {
@@ -1009,27 +917,6 @@
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/per_app_summary/memos/arm4_commitjit/verified_count",
-      "denominator": "/per_app_summary/memos/arm4_commitjit/n",
-      "context": "| Memos (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "nth": 2,
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/per_app_summary/memos/arm4_commitjit/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Memos (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/15",
-      "nth": 2,
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/per_app_summary/memos/arm4_commitjit/silent_error_count",
       "denominator": "/per_app_summary/memos/arm4_commitjit/n",
       "context": "| Memos (15 tasks) |"
     },
@@ -1077,24 +964,21 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "number",
       "token": "0.0%",
-      "source": "asi_n60",
-      "pointer": "/per_app_summary/mealie/survival_rate_v2",
-      "scale": 100,
-      "round": 1,
-      "context": "| Mealie (15 tasks) |",
-      "nth": 3
+      "nth": 3,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/mealie/survival_rate_v2 = 0.0).",
+      "context": "| Mealie (15 tasks) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "0/15",
-      "source": "asi_n60",
-      "numerator": "/per_app_summary/mealie/verified_count",
-      "denominator": "/per_app_summary/mealie/n",
-      "context": "| Mealie (15 tasks) |",
-      "nth": 3
+      "nth": 3,
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/mealie/verified_count = 0, n = 15).",
+      "context": "| Mealie (15 tasks) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -1112,27 +996,6 @@
       "kind": "ratio",
       "source": "ui_drift_n60",
       "numerator": "/per_app_summary/mealie/arm4_commitjit/verified_count",
-      "denominator": "/per_app_summary/mealie/arm4_commitjit/n",
-      "context": "| Mealie (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "nth": 4,
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/per_app_summary/mealie/arm4_commitjit/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Mealie (15 tasks) |"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0/15",
-      "nth": 4,
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/per_app_summary/mealie/arm4_commitjit/silent_error_count",
       "denominator": "/per_app_summary/mealie/arm4_commitjit/n",
       "context": "| Mealie (15 tasks) |"
     },
@@ -1177,30 +1040,10 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0 of 60",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Across the 56 tasks that drifted"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "token": "0.0%",
-      "kind": "number",
-      "source": "ui_drift_n60",
-      "pointer": "/summary/arm4_commitjit_n60/silent_error_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "Across the 56 tasks that drifted"
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "kind": "ratio",
       "token": "11 of 60",
-      "source": "asi_n60",
-      "numerator": "/arm2b_asi_summary/silent_error_count",
-      "denominator": "/arm2b_asi_summary/n",
+      "kind": "exempt",
+      "reviewed": "2026-11-27",
+      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_count = 11, n = 60).",
       "context": "Across the 56 tasks that drifted"
     },
     {
@@ -1221,6 +1064,473 @@
       "scale": 100,
       "round": 1,
       "context": "Mealie shows the price of refusing unverified repairs"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "94.4%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/verified_complete_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "With OpenAdapt, 10 calls verified 94.4%"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "2.7 s",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/p50_latency_ms",
+      "scale": 0.001,
+      "round": 1,
+      "context": "With OpenAdapt, 10 calls verified 94.4%"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "47.2%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/verified_complete_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "| Verified completions |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "17 of 36",
+      "kind": "ratio",
+      "source": "gemini31pro_n60",
+      "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/verified_complete",
+      "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
+      "context": "| Verified completions |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "94.4%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/verified_complete_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "| Verified completions |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "34 of 36",
+      "kind": "ratio",
+      "source": "gemini31pro_n60",
+      "numerator": "/summary/kernel_gemini_3_1_pro_preview/verified_complete",
+      "denominator": "/summary/kernel_gemini_3_1_pro_preview/n",
+      "context": "| Verified completions |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "52.8%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/halted_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "| Halted runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "19 of 36",
+      "kind": "ratio",
+      "source": "gemini31pro_n60",
+      "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/halted",
+      "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
+      "context": "| Halted runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "5.6%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/halted_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "| Halted runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "2 of 36",
+      "kind": "ratio",
+      "source": "gemini31pro_n60",
+      "numerator": "/summary/kernel_gemini_3_1_pro_preview/halted",
+      "denominator": "/summary/kernel_gemini_3_1_pro_preview/n",
+      "context": "| Halted runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "0.0%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/silent_error_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "| Silent errors |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "0 of 36",
+      "kind": "ratio",
+      "source": "gemini31pro_n60",
+      "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/silent_errors",
+      "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
+      "context": "| Silent errors |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "34.1 s",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/p50_latency_ms",
+      "scale": 0.001,
+      "round": 1,
+      "context": "| Median wall time per episode |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "2.7 s",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/p50_latency_ms",
+      "scale": 0.001,
+      "round": 1,
+      "context": "| Median wall time per episode |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$1.96",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/total_cost_usd",
+      "round": 2,
+      "context": "| Total model spend across 36 runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0.05",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/total_cost_usd",
+      "round": 2,
+      "context": "| Total model spend across 36 runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$2",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/pricing_usd_per_1m/input",
+      "round": 0,
+      "context": "Every raw episode log sits in the pinned Gemini 3.1 Pro artifact"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$12",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/pricing_usd_per_1m/output_including_thinking",
+      "round": 0,
+      "context": "Every raw episode log sits in the pinned Gemini 3.1 Pro artifact"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "34.1 s",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/p50_latency_ms",
+      "scale": 0.001,
+      "round": 1,
+      "context": "Look at why the two curves diverge"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "47.2%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/verified_complete_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "Look at why the two curves diverge"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "17 of 36",
+      "kind": "ratio",
+      "source": "gemini31pro_n60",
+      "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/verified_complete",
+      "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
+      "context": "Look at why the two curves diverge"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "8.6 s",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/cold_p50_latency_ms",
+      "scale": 0.001,
+      "round": 1,
+      "context": "Across nine distinct workflow categories"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "2.4 s",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/warm_p50_latency_ms",
+      "scale": 0.001,
+      "round": 1,
+      "context": "Across nine distinct workflow categories"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0",
+      "kind": "exempt",
+      "reason": "All 27 warm replay episodes in exp_proof_gemini31pro_n60_results.json (episodes_kernel where is_warm_replay is true) record llm_calls=0 and cost_usd=0.0; summary stores total_cost_usd across cold+warm combined rather than a separate warm_cost_usd scalar.",
+      "reviewed": "2026-11-27",
+      "context": "Across nine distinct workflow categories"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "2.7 s",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/p50_latency_ms",
+      "scale": 0.001,
+      "round": 1,
+      "context": "Across nine distinct workflow categories"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "94.4%",
+      "kind": "number",
+      "source": "gemini31pro_n60",
+      "pointer": "/summary/kernel_gemini_3_1_pro_preview/verified_complete_rate",
+      "scale": 100,
+      "round": 1,
+      "context": "Across nine distinct workflow categories"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "34 of 36",
+      "kind": "ratio",
+      "source": "gemini31pro_n60",
+      "numerator": "/summary/kernel_gemini_3_1_pro_preview/verified_complete",
+      "denominator": "/summary/kernel_gemini_3_1_pro_preview/n",
+      "context": "Across nine distinct workflow categories"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "36.5 s",
+      "kind": "number",
+      "source": "referral_timing",
+      "pointer": "/sets/published/agent/wall_s/median",
+      "round": 1,
+      "context": "warm timing study on OpenEMR"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0.08",
+      "kind": "number",
+      "source": "referral_timing",
+      "pointer": "/sets/published/agent/cost_usd/median_all_runs",
+      "round": 2,
+      "context": "warm timing study on OpenEMR"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "62 of 63",
+      "nth": 1,
+      "kind": "ratio",
+      "source": "referral_timing",
+      "numerator": "/sets/published/agent/normal_saved_correct",
+      "denominator": "/sets/published/agent/normal_runs",
+      "context": "warm timing study on OpenEMR"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "62 of 63",
+      "nth": 2,
+      "kind": "ratio",
+      "source": "referral_timing",
+      "numerator": "/sets/published/openadapt/normal_saved_correct",
+      "denominator": "/sets/published/openadapt/normal_runs",
+      "context": "warm timing study on OpenEMR"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "29.7 s",
+      "kind": "number",
+      "source": "referral_timing",
+      "pointer": "/sets/published/openadapt/wall_s/median",
+      "round": 1,
+      "context": "warm timing study on OpenEMR"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0",
+      "nth": 1,
+      "kind": "number",
+      "source": "referral_timing",
+      "pointer": "/sets/published/openadapt/cost_usd/median_all_runs",
+      "round": 0,
+      "context": "warm timing study on OpenEMR"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "3.3 s",
+      "kind": "exempt",
+      "reason": "Measured in the 19 Oct 2026 interleaved OpenEMR 8.0 referral bundle study (OpenAdaptAI/OpenAdapt#1365 and README table #1338): 18 of 18 verified referrals at 3.33 s median (3.3 s rounded, n=16 timed) for the compiled API step vs. 22.45 s median (22.5 s rounded, n=9 timed) for compiled GUI steps, both with $0 in model fees. Not vendored as a separate JSON file in sources.json.",
+      "reviewed": "2026-11-27",
+      "context": "warm timing study on OpenEMR"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0",
+      "nth": 2,
+      "kind": "exempt",
+      "reason": "Measured in the 19 Oct 2026 interleaved OpenEMR 8.0 referral bundle study (OpenAdaptAI/OpenAdapt#1365 and README table #1338): 18 of 18 verified referrals at 3.33 s median (3.3 s rounded, n=16 timed) for the compiled API step vs. 22.45 s median (22.5 s rounded, n=9 timed) for compiled GUI steps, both with $0 in model fees. Not vendored as a separate JSON file in sources.json.",
+      "reviewed": "2026-11-27",
+      "context": "warm timing study on OpenEMR"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "100%",
+      "nth": 1,
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/compiled/success_rate",
+      "scale": 100,
+      "round": 0,
+      "context": "| Verified runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "100 of 100",
+      "kind": "ratio",
+      "source": "comparison",
+      "numerator": "/benchmarks/mockmed/arms/compiled/success_count",
+      "denominator": "/benchmarks/mockmed/arms/compiled/n",
+      "context": "| Verified runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "100%",
+      "nth": 2,
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/agent/success_rate",
+      "scale": 100,
+      "round": 0,
+      "context": "| Verified runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "20 of 20",
+      "kind": "ratio",
+      "source": "comparison",
+      "numerator": "/benchmarks/mockmed/arms/agent/success_count",
+      "denominator": "/benchmarks/mockmed/arms/agent/n",
+      "context": "| Verified runs |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "4.9 s",
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/compiled/wall_s_p50",
+      "round": 1,
+      "context": "| Median wall time |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "37.5 s",
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/agent/wall_s_p50",
+      "round": 1,
+      "context": "| Median wall time |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "5.1 s",
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/compiled/wall_s_p95",
+      "round": 1,
+      "context": "| 95th-percentile wall time |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "43.4 s",
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/agent/wall_s_p95",
+      "round": 1,
+      "context": "| 95th-percentile wall time |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0",
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/compiled/cost_usd_per_run",
+      "round": 0,
+      "context": "| Model cost per run (list price) |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0.27",
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/agent/cost_usd_per_run",
+      "round": 2,
+      "context": "| Model cost per run (list price) |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0",
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/compiled/cost_usd_total",
+      "round": 0,
+      "context": "| Total model spend |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$5.43",
+      "kind": "number",
+      "source": "comparison",
+      "pointer": "/benchmarks/mockmed/arms/agent/cost_usd_total",
+      "round": 2,
+      "context": "| Total model spend |"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$27",
+      "kind": "exempt",
+      "reason": "Arithmetic projection for 500 runs from the measured Gemini 3.1 Pro unwrapped spend ($1.96314 / 36 * 500 = $27.27, rounded to $27), explicitly labelled as a 500-run shift projection.",
+      "reviewed": "2026-11-27",
+      "context": "500 runs at the measured per-run medians consume"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$136",
+      "kind": "exempt",
+      "reason": "Arithmetic projection for 500 runs from the measured July 2026 Claude Sonnet 5 per-run cost ($0.271555 * 500 = $135.78, rounded to $136), explicitly labelled as a 500-run shift projection.",
+      "reviewed": "2026-11-27",
+      "context": "500 runs at the measured per-run medians consume"
+    },
+    {
+      "file": "content/posts/the-500th-run/index.md",
+      "token": "$0",
+      "kind": "exempt",
+      "reason": "Architectural property of warm compiled execution via local MCP server: warm replay steps invoke zero LLM API calls (0 tokens), matching cost_usd_per_run=0.0 in comparison and referral_timing.",
+      "reviewed": "2026-11-27",
+      "context": "your 500th run costs $0 in model execution fees"
     },
     {
       "file": "content/posts/openadapt-kernel/index.md",
@@ -2547,454 +2857,6 @@
       "reason": "Ratio of the 36.493 s agent median (referral_timing) to the 3.33 s compiled API median (#1365): 36.493 / 3.33 = 10.96, reported as 11x.",
       "reviewed": "2026-11-27",
       "context": "Four days later, on 19 Oct 2026"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "94.4%",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/verified_complete_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "With OpenAdapt, 10 calls verified 94.4%"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "2.7 s",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/p50_latency_ms",
-      "scale": 0.001,
-      "round": 1,
-      "context": "With OpenAdapt, 10 calls verified 94.4%"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "47.2%",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/verified_complete_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Verified completions |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "17 of 36",
-      "kind": "ratio",
-      "source": "gemini31pro_n60",
-      "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/verified_complete",
-      "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
-      "context": "| Verified completions |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "94.4%",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/verified_complete_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Verified completions |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "34 of 36",
-      "kind": "ratio",
-      "source": "gemini31pro_n60",
-      "numerator": "/summary/kernel_gemini_3_1_pro_preview/verified_complete",
-      "denominator": "/summary/kernel_gemini_3_1_pro_preview/n",
-      "context": "| Verified completions |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "52.8%",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/halted_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Clean halts (zero silent bad writes) |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "19 of 36",
-      "kind": "ratio",
-      "source": "gemini31pro_n60",
-      "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/halted",
-      "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
-      "context": "| Clean halts (zero silent bad writes) |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "5.6%",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/halted_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "| Clean halts (zero silent bad writes) |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "2 of 36",
-      "kind": "ratio",
-      "source": "gemini31pro_n60",
-      "numerator": "/summary/kernel_gemini_3_1_pro_preview/halted",
-      "denominator": "/summary/kernel_gemini_3_1_pro_preview/n",
-      "context": "| Clean halts (zero silent bad writes) |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "34.1 s",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/p50_latency_ms",
-      "scale": 0.001,
-      "round": 1,
-      "context": "| Median wall time per episode |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "2.7 s",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/p50_latency_ms",
-      "scale": 0.001,
-      "round": 1,
-      "context": "| Median wall time per episode |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$1.96",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/total_cost_usd",
-      "round": 2,
-      "context": "| Total model spend across 36 runs |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0.05",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/total_cost_usd",
-      "round": 2,
-      "context": "| Total model spend across 36 runs |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$2",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/pricing_usd_per_1m/input",
-      "round": 0,
-      "context": "Every raw episode log sits in the pinned Gemini 3.1 Pro artifact"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$12",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/pricing_usd_per_1m/output_including_thinking",
-      "round": 0,
-      "context": "Every raw episode log sits in the pinned Gemini 3.1 Pro artifact"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "34.1 s",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/p50_latency_ms",
-      "scale": 0.001,
-      "round": 1,
-      "context": "Look at why the two curves diverge"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "47.2%",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/unwrapped_gemini_3_1_pro_preview/verified_complete_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "Look at why the two curves diverge"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "17 of 36",
-      "kind": "ratio",
-      "source": "gemini31pro_n60",
-      "numerator": "/summary/unwrapped_gemini_3_1_pro_preview/verified_complete",
-      "denominator": "/summary/unwrapped_gemini_3_1_pro_preview/n",
-      "context": "Look at why the two curves diverge"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "8.6 s",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/cold_p50_latency_ms",
-      "scale": 0.001,
-      "round": 1,
-      "context": "Across nine distinct workflow categories"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "2.4 s",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/warm_p50_latency_ms",
-      "scale": 0.001,
-      "round": 1,
-      "context": "Across nine distinct workflow categories"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0",
-      "kind": "exempt",
-      "reason": "All 27 warm replay episodes in exp_proof_gemini31pro_n60_results.json (episodes_kernel where is_warm_replay is true) record llm_calls=0 and cost_usd=0.0; summary stores total_cost_usd across cold+warm combined rather than a separate warm_cost_usd scalar.",
-      "reviewed": "2026-11-27",
-      "context": "Across nine distinct workflow categories"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "2.7 s",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/p50_latency_ms",
-      "scale": 0.001,
-      "round": 1,
-      "context": "Across nine distinct workflow categories"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "94.4%",
-      "kind": "number",
-      "source": "gemini31pro_n60",
-      "pointer": "/summary/kernel_gemini_3_1_pro_preview/verified_complete_rate",
-      "scale": 100,
-      "round": 1,
-      "context": "Across nine distinct workflow categories"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "34 of 36",
-      "kind": "ratio",
-      "source": "gemini31pro_n60",
-      "numerator": "/summary/kernel_gemini_3_1_pro_preview/verified_complete",
-      "denominator": "/summary/kernel_gemini_3_1_pro_preview/n",
-      "context": "Across nine distinct workflow categories"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "36.5 s",
-      "kind": "number",
-      "source": "referral_timing",
-      "pointer": "/sets/published/agent/wall_s/median",
-      "round": 1,
-      "context": "warm timing study on OpenEMR"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0.08",
-      "kind": "number",
-      "source": "referral_timing",
-      "pointer": "/sets/published/agent/cost_usd/median_all_runs",
-      "round": 2,
-      "context": "warm timing study on OpenEMR"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "62 of 63",
-      "nth": 1,
-      "kind": "ratio",
-      "source": "referral_timing",
-      "numerator": "/sets/published/agent/normal_saved_correct",
-      "denominator": "/sets/published/agent/normal_runs",
-      "context": "warm timing study on OpenEMR"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "62 of 63",
-      "nth": 2,
-      "kind": "ratio",
-      "source": "referral_timing",
-      "numerator": "/sets/published/openadapt/normal_saved_correct",
-      "denominator": "/sets/published/openadapt/normal_runs",
-      "context": "warm timing study on OpenEMR"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "29.7 s",
-      "kind": "number",
-      "source": "referral_timing",
-      "pointer": "/sets/published/openadapt/wall_s/median",
-      "round": 1,
-      "context": "warm timing study on OpenEMR"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0",
-      "nth": 1,
-      "kind": "number",
-      "source": "referral_timing",
-      "pointer": "/sets/published/openadapt/cost_usd/median_all_runs",
-      "round": 0,
-      "context": "warm timing study on OpenEMR"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "3.3 s",
-      "kind": "exempt",
-      "reason": "Measured in the 19 Oct 2026 interleaved OpenEMR 8.0 referral bundle study (OpenAdaptAI/OpenAdapt#1365 and README table #1338): 18 of 18 verified referrals at 3.33 s median (3.3 s rounded, n=16 timed) for the compiled API step vs. 22.45 s median (22.5 s rounded, n=9 timed) for compiled GUI steps, both with $0 in model fees. Not vendored as a separate JSON file in sources.json.",
-      "reviewed": "2026-11-27",
-      "context": "warm timing study on OpenEMR"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0",
-      "nth": 2,
-      "kind": "exempt",
-      "reason": "Measured in the 19 Oct 2026 interleaved OpenEMR 8.0 referral bundle study (OpenAdaptAI/OpenAdapt#1365 and README table #1338): 18 of 18 verified referrals at 3.33 s median (3.3 s rounded, n=16 timed) for the compiled API step vs. 22.45 s median (22.5 s rounded, n=9 timed) for compiled GUI steps, both with $0 in model fees. Not vendored as a separate JSON file in sources.json.",
-      "reviewed": "2026-11-27",
-      "context": "warm timing study on OpenEMR"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "100%",
-      "nth": 1,
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/compiled/success_rate",
-      "scale": 100,
-      "round": 0,
-      "context": "| Verified runs |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "100 of 100",
-      "kind": "ratio",
-      "source": "comparison",
-      "numerator": "/benchmarks/mockmed/arms/compiled/success_count",
-      "denominator": "/benchmarks/mockmed/arms/compiled/n",
-      "context": "| Verified runs |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "100%",
-      "nth": 2,
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/agent/success_rate",
-      "scale": 100,
-      "round": 0,
-      "context": "| Verified runs |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "20 of 20",
-      "kind": "ratio",
-      "source": "comparison",
-      "numerator": "/benchmarks/mockmed/arms/agent/success_count",
-      "denominator": "/benchmarks/mockmed/arms/agent/n",
-      "context": "| Verified runs |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "4.9 s",
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/compiled/wall_s_p50",
-      "round": 1,
-      "context": "| Median wall time |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "37.5 s",
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/agent/wall_s_p50",
-      "round": 1,
-      "context": "| Median wall time |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "5.1 s",
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/compiled/wall_s_p95",
-      "round": 1,
-      "context": "| 95th-percentile wall time |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "43.4 s",
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/agent/wall_s_p95",
-      "round": 1,
-      "context": "| 95th-percentile wall time |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0",
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/compiled/cost_usd_per_run",
-      "round": 0,
-      "context": "| Model cost per run (list price) |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0.27",
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/agent/cost_usd_per_run",
-      "round": 2,
-      "context": "| Model cost per run (list price) |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0",
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/compiled/cost_usd_total",
-      "round": 0,
-      "context": "| Total model spend |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$5.43",
-      "kind": "number",
-      "source": "comparison",
-      "pointer": "/benchmarks/mockmed/arms/agent/cost_usd_total",
-      "round": 2,
-      "context": "| Total model spend |"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$27",
-      "kind": "exempt",
-      "reason": "Arithmetic projection for 500 runs from the measured Gemini 3.1 Pro unwrapped spend ($1.96314 / 36 * 500 = $27.27, rounded to $27), explicitly labelled as a 500-run shift projection.",
-      "reviewed": "2026-11-27",
-      "context": "500 runs at the measured per-run medians consume"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$136",
-      "kind": "exempt",
-      "reason": "Arithmetic projection for 500 runs from the measured July 2026 Claude Sonnet 5 per-run cost ($0.271555 * 500 = $135.78, rounded to $136), explicitly labelled as a 500-run shift projection.",
-      "reviewed": "2026-11-27",
-      "context": "500 runs at the measured per-run medians consume"
-    },
-    {
-      "file": "content/posts/the-500th-run/index.md",
-      "token": "$0",
-      "kind": "exempt",
-      "reason": "Architectural property of warm compiled execution via local MCP server: warm replay steps invoke zero LLM API calls (0 tokens), matching cost_usd_per_run=0.0 in comparison and referral_timing.",
-      "reviewed": "2026-11-27",
-      "context": "your 500th run costs $0 in model execution fees"
     },
     {
       "file": "content/posts/human-sign-off-surfaces/index.md",
@@ -5426,15 +5288,6 @@
     },
     {
       "file": "static/llms.txt",
-      "token": "0 of 60",
-      "kind": "ratio",
-      "source": "ui_drift_n60",
-      "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
-      "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Testing browser automation on 60 tasks across four app upgrades"
-    },
-    {
-      "file": "static/llms.txt",
       "token": "20.8%",
       "kind": "exempt",
       "reason": "Paired Stanford HealthAdminBench single-tab reload study (N=24 across gpt-5.4 and claude-sonnet-5-5, reported in OpenAdapt benchmarks/public-runs/README.md and openadapt.ai/proof#healthadmin): single-tab reload cut silent errors by 25.0 percentage points (70.8% to 45.8%, p=0.03125), achieved 41.7% (10/24) full completion and 20.8% (5/24) verified completion without false stops, and produced 20.8% (5/24) false escalations across 51 critic calls.",
@@ -6091,26 +5944,6 @@
     }
   ],
   "universals": [
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "sentence": "Across all 60 tasks, silent write errors stayed at 0 of 60 (0.0%), cutting ASI's 11 of 60 silent errors with McNemar exact .",
-      "reviewed": "2026-11-27",
-      "evidence": {
-        "claim": "equals_zero",
-        "source": "ui_drift_n60",
-        "pointer": "/summary/arm4_commitjit_n60/silent_error_count"
-      }
-    },
-    {
-      "file": "content/posts/sixty-web-app-upgrades/index.md",
-      "sentence": "On the other 14 Mealie tasks, candidate repairs didn't pass the post-write API read-back, so OpenAdapt wouldn't cache them and stopped every run for a person to inspect.",
-      "reviewed": "2026-11-27",
-      "evidence": {
-        "claim": "equals_zero",
-        "source": "ui_drift_n60",
-        "pointer": "/per_app_summary/mealie/arm4_commitjit/silent_error_count"
-      }
-    },
     {
       "file": "content/posts/silent-wrong-action/index.md",
       "sentence": "Real clinical apps show how often agents misreport broken writes, while controlled fault injection shows which fault classes each check tier can see.",
