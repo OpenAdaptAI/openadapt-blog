@@ -112,6 +112,33 @@
       "sha256": "ebe13cd4153d67b043995c450c2013f2509e46b4d9567121a1c8c52107761560",
       "blob": "a56400faee5f0e5cb0a428998e062f2e6c4632d2",
       "note": "Screen-only runs over a real Windows H.264/AVC444 remote desktop (mstsc to Windows Server 2022), Patient Notes and OpenEMR, 105 counted runs, every save judged from the app's own database. The paper's reproducibility appendix cites this file for the RDP result."
+    },
+    "paper_2611_39728_fair_crash_rerun": {
+      "repo": "OpenAdaptAI/openadapt-evals",
+      "commit": "3b5e78963d78ce861cc87bb3b7181bdc0a9fae29",
+      "path": "docs/eval_results/screenshots_are_not_state/regime1_fair_crash_rerun/esb_fault_d_v4_obsv2_ledger.json",
+      "vendored": "upstream/paper_2611_39728_fair_crash_rerun_ledger.json",
+      "sha256": "7a414c08935b8b4459c1ecd21dac25367344752eef65247b6ed84e525004529c",
+      "blob": "7f81b934be1e8120fcd1afbf7292455951ea1a6d",
+      "note": "Fair SIGKILL crash rerun of arXiv:2611.39728 v3 (Regime I): gpt-6.2-sol, 32 runs per arm, page text and notes visible to every arm. Arms: A unwrapped, B unwrapped with a search-first prompt, C openadapt.wrap. Pinned at the head of the openadapt-evals branch feat/publish-fair-rerun-and-regime3; move the pin to the merge commit once it lands."
+    },
+    "paper_2611_39728_regime3_e1": {
+      "repo": "OpenAdaptAI/openadapt-evals",
+      "commit": "3b5e78963d78ce861cc87bb3b7181bdc0a9fae29",
+      "path": "docs/eval_results/screenshots_are_not_state/regime3/regime3_e1_concurrent_results.json",
+      "vendored": "upstream/paper_2611_39728_regime3_e1_results.json",
+      "sha256": "b9e2e0791a0c6a75ff47fef5464dd3e4ee882016502ebe6e8e6052a05d50f5eb",
+      "blob": "01884d073e6d2b9ba9173c8f82abe324dd9ad55b",
+      "note": "Regime III experiment E1 of arXiv:2611.39728 v3: two concurrent workers on one queue, claude-sonnet-5-5, 32 items per arm, arm0 unwrapped vs arm3 openadapt.wrap with SharedWorkLease. Same pin note as paper_2611_39728_fair_crash_rerun."
+    },
+    "paper_2611_39728_regime3_e2": {
+      "repo": "OpenAdaptAI/openadapt-evals",
+      "commit": "3b5e78963d78ce861cc87bb3b7181bdc0a9fae29",
+      "path": "docs/eval_results/screenshots_are_not_state/regime3/regime3_e2_dropped_ack_results.json",
+      "vendored": "upstream/paper_2611_39728_regime3_e2_results.json",
+      "sha256": "c861350362865dfc71a054f2b0f9b366ca277a58dc26d23a3be93aec7113fe79",
+      "blob": "c8752ffe19d607cd71d1aae996881da122e3ccf1",
+      "note": "Regime III experiment E2 of arXiv:2611.39728 v3: save response dropped after a commit delayed 0 to 45 s, claude-sonnet-5-5, 32 items per arm, arm0 unwrapped vs arm3 openadapt.wrap with BoundedSettleAndReconcile. Same pin note as paper_2611_39728_fair_crash_rerun."
     }
   }
 }
