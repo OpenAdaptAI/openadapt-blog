@@ -1,4 +1,4 @@
-{{- /* Article plate (1200x480): Gitea, Vikunja, Memos, and Mealie across 60 real upgrades, with drifted steps, verified repairs, REST API read-back, and per-app filters. */ -}}
+{{- /* Article plate (1200x480): Gitea, Vikunja, Memos, and Mealie in 60 tasks across four app upgrades, with drifted steps, verified repairs, REST API read-back, and per-app filters. */ -}}
 <style>
   .oa-u60-wrap .oa-upgrade-bay {
     cursor: pointer;
@@ -55,9 +55,9 @@
 
 <div class="oa-u60-wrap" id="oa-u60-stage" data-active-app="all">
   <div class="oa-article-plate__bar">
-    <span class="oa-mono-tag">60 web app upgrades, each save read back (N = 60)</span>
+    <span class="oa-mono-tag">60 tasks across four app upgrades</span>
     <div class="oa-plate-switches" role="tablist" aria-label="Show one upgraded web application">
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-u60-btn="all">All 60 Upgrades</button>
+      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-u60-btn="all">All 60 tasks</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-u60-btn="gitea">Gitea</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-u60-btn="vikunja">Vikunja</button>
       <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-u60-btn="memos">Memos</button>
@@ -66,7 +66,7 @@
   </div>
 
   <svg class="oa-article-plate__svg" id="oa-u60-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="u60-title u60-desc" xmlns="http://www.w3.org/2000/svg">
-    <title id="u60-title">Four web apps across 60 upgrades, with each save read back from the database</title>
+    <title id="u60-title">60 tasks across four app upgrades, checked through each app’s REST API</title>
     <desc id="u60-desc">Gitea, Vikunja, Memos, and Mealie, each upgraded from an older to a newer release. Unverified repairs of drifted steps are shown in coral; verified repairs connect down to a REST API read-back of the saved record, and all 60 runs carry an Ed25519 receipt.</desc>
 
     <defs>
@@ -215,7 +215,7 @@
         <circle cx="0" cy="0" r="3.6" fill="var(--art-emerald)" />
       </g>
       <text x="118" y="410" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.4" font-weight="700">15/15 VERIFIED · 1.40 s</text>
-      <text x="118" y="423" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.6">Static: 2/15 · Silent: 0/15</text>
+      <text x="118" y="423" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.6">Static verified 2/15 · ASI silent 0/15</text>
     </g>
 
     <!-- ================================================================== -->
@@ -357,7 +357,7 @@
         <circle cx="0" cy="0" r="3.6" fill="var(--art-emerald)" />
       </g>
       <text x="118" y="410" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.4" font-weight="700">13/15 VERIFIED · 1.87 s</text>
-      <text x="118" y="423" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.6">Static: 0/15 · Silent: 0/15</text>
+      <text x="118" y="423" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.6">Static verified 0/15 · ASI silent 0/15</text>
     </g>
 
     <!-- ================================================================== -->
@@ -437,71 +437,38 @@
     <text x="1152" y="466" text-anchor="end" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="8" letter-spacing="0.06em">CLICK ANY APP OR TAB TO INSPECT</text>
   </svg>
 
-  <div class="oa-article-plate__foot">
-    <div class="oa-plate-metrics" aria-live="polite">
-      <span class="oa-plate-stat oa-plate-stat--emerald">Verified: <strong id="u60-stat-verified">42 / 60 (70.0%)</strong></span>
-      <span class="oa-plate-stat oa-plate-stat--emerald">OA silent errors: <strong id="u60-stat-silent">0 / 60 (0.0%)</strong></span>
-      <span class="oa-plate-stat oa-plate-stat--coral">Peer silent errors: <strong id="u60-stat-peer">ASI 11/60 · gpt-5.4 3/20</strong></span>
-      <span class="oa-plate-stat oa-plate-stat--brass">Warm p50: <strong id="u60-stat-lat">1.88 s ($0.000015)</strong></span>
+  {{- $study := partialCached "upgrade-data.html" . }}
+  {{- $total := $study.oa.summary.arm4_commitjit_n60 }}
+  {{- $warm := len (where $study.oa.workflows "arm4_commitjit.warm_verified" true) }}
+  {{- $caption := "OpenAdapt verified 42 tasks and stopped 18 for review. Static Playwright verified 4 tasks. The ASI baseline also verified 42, but reported success incorrectly 11 times." }}
+  <div class="oa-article-plate__foot" aria-live="polite">
+    <div class="oa-plate-metrics">
+      <span class="oa-plate-stat oa-plate-stat--emerald">OpenAdapt verified <strong id="u60-stat-verified">{{ $total.verified_count }}/{{ $total.n }}</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--emerald">OpenAdapt silent errors <strong id="u60-stat-silent">{{ $total.silent_error_count }}/{{ $total.n }}</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--coral">ASI silent errors <strong id="u60-stat-peer">{{ $study.asi.arm2b_asi_summary.silent_error_count }}/{{ $total.n }}</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--brass">OpenAdapt verified on warm replay <strong id="u60-stat-warm">{{ $warm }}/{{ $total.n }}</strong></span>
     </div>
-    <p class="oa-plate-caption" id="u60-caption">
-      Across all 60 upgrade tasks, static Playwright survived on 4/60 (6.7%). OpenAdapt healed 38 of 56 drifted workflows and held silent write errors to 0/60 with signed Ed25519 receipts.
-    </p>
+    <p class="oa-plate-caption" id="u60-caption">{{ $caption }}</p>
   </div>
 </div>
 
+{{- $data := dict "all" (dict "verified" $total.verified_count "silent" $total.silent_error_count "peer" $study.asi.arm2b_asi_summary.silent_error_count "warm" $warm "n" $total.n "caption" $caption) }}
+{{- range $study.apps }}
+  {{- $key := lower .name }}
+  {{- $oa := (index $study.oa.per_app_summary $key).arm4_commitjit }}
+  {{- $asi := index $study.asi.per_app_summary $key }}
+  {{- $replays := len (where (where $study.oa.workflows "app" $key) "arm4_commitjit.warm_verified" true) }}
+  {{- $data = merge $data (dict $key (dict "verified" $oa.verified_count "silent" $oa.silent_error_count "peer" $asi.silent_error_count "warm" $replays "n" $oa.n "caption" .note)) }}
+{{- end }}
 <script>
 (function () {
   "use strict";
   var stage = document.getElementById("oa-u60-stage");
   if (!stage) return;
 
-  var data = {
-    all: {
-      verified: "42 / 60 (70.0%)",
-      silent: "0 / 60 (0.0%)",
-      peer: "ASI 11/60 · gpt-5.4 3/20",
-      lat: "1.88 s ($0.000015)",
-      caption: "Across all 60 upgrade tasks, static Playwright survived on 4/60 (6.7%). OpenAdapt healed 38 of 56 drifted workflows and held silent write errors to 0/60 with signed Ed25519 receipts."
-    },
-    gitea: {
-      verified: "15 / 15 (100.0%)",
-      silent: "0 / 15 (0.0%)",
-      peer: "Static Playwright 2/15",
-      lat: "1.40 s warm p50",
-      caption: "Gitea 1.21.11 to 1.23.6 removed .js-quick-submit and replaced #deadline with a Combo Markdown Editor. OpenAdapt re-bound and verified all 13 drifted tasks plus 2 unchanged repo controls."
-    },
-    vikunja: {
-      verified: "13 / 15 (86.7%)",
-      silent: "0 / 15 (0.0%)",
-      peer: "ASI 2/15 · Stagehand 2/15 silent",
-      lat: "1.91 s warm p50",
-      caption: "Vikunja 0.23.0 to 0.24.6 changed its quick-add placeholder and team creation CTA. Unverified self-heal and ASI silently dropped 2 task writes; OpenAdapt stopped cleanly on both."
-    },
-    memos: {
-      verified: "13 / 15 (86.7%)",
-      silent: "0 / 15 (0.0%)",
-      peer: "Static 0/15 · gpt-4o-mini 0/15",
-      lat: "1.87 s warm p50",
-      caption: "Memos 0.18.2 to 0.24.0 migrated its UI off MUI Joy onto Tailwind components, breaking all 15 static scripts. OpenAdapt verified 13 of 15 tasks and stopped on 2 tagged-memo tasks with 0 silent errors."
-    },
-    mealie: {
-      verified: "1 / 15 (14 safe stops)",
-      silent: "0 / 15 (0.0%)",
-      peer: "ASI 9/15 · gpt-5.4 3/5 silent",
-      lat: "Refused unverified cache",
-      caption: "Mealie v1.12.0 to v2.8.0 shifted Vuetify sequential #input-N dialog IDs. ASI cached 9 silent no-op scripts and unwrapped gpt-5.4 silently failed 3/5 runs; OpenAdapt refused every unverified repair."
-    }
-  };
-
+  var data = {{ $data | jsonify | safeJS }};
   var btns = stage.querySelectorAll("[data-u60-btn]");
   var bays = stage.querySelectorAll(".oa-upgrade-bay[data-app]");
-  var elVer = document.getElementById("u60-stat-verified");
-  var elSil = document.getElementById("u60-stat-silent");
-  var elPeer = document.getElementById("u60-stat-peer");
-  var elLat = document.getElementById("u60-stat-lat");
-  var elCap = document.getElementById("u60-caption");
-
   function selectApp(key) {
     var d = data[key] || data.all;
     stage.setAttribute("data-active-app", key);
@@ -510,11 +477,10 @@
       b.classList.toggle("is-active", active);
       b.setAttribute("aria-selected", active ? "true" : "false");
     });
-    if (elVer) elVer.textContent = d.verified;
-    if (elSil) elSil.textContent = d.silent;
-    if (elPeer) elPeer.textContent = d.peer;
-    if (elLat) elLat.textContent = d.lat;
-    if (elCap) elCap.textContent = d.caption;
+    ["verified", "silent", "peer", "warm"].forEach(function (metric) {
+      document.getElementById("u60-stat-" + metric).textContent = d[metric] + "/" + d.n;
+    });
+    document.getElementById("u60-caption").textContent = d.caption;
   }
 
   btns.forEach(function (btn) {

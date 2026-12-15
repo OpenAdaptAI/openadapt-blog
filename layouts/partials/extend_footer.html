@@ -1,6 +1,15 @@
+{{- if .IsHome }}
+{{- with resources.Get "js/home.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}"></script>
+{{- end }}
+{{- end }}
 <script>
 (function () {
   "use strict";
+
+  document.querySelectorAll("a[data-event]").forEach(link => {
+    link.addEventListener("click", () => window.oaTrack?.(link.dataset.event));
+  });
 
   const filters = document.querySelectorAll("[data-filter]");
   const search = document.getElementById("oa-post-search");
@@ -8,14 +17,12 @@
     const posts = Array.from(document.querySelectorAll(".oa-index-row"), row => ({
       row, text: row.textContent.toLowerCase().replaceAll("-", " ")
     }));
-    let category = "essays";
+    let category = "all";
     function filterPosts() {
       const query = search.value.trim().toLowerCase().replaceAll("-", " ");
       let count = 0;
       for (const {row, text} of posts) {
-        const match = category === "essays"
-          ? query.length > 0 || row.dataset.category !== "comparisons"
-          : category === row.dataset.category;
+        const match = category === "all" || category === row.dataset.category;
         row.hidden = !match || !text.includes(query);
         if (!row.hidden) count++;
       }
@@ -29,6 +36,26 @@
     search.addEventListener("input", filterPosts);
     filterPosts();
   }
+
+  // Keep the controls and captions in view while a reader pans the enlarged diagram.
+  document.querySelectorAll(".oa-article-plate__svg").forEach(svg => {
+    const viewport = document.createElement("div");
+    viewport.className = "oa-figure-scroll";
+    svg.before(viewport);
+    viewport.append(svg);
+    const zoom = document.createElement("button");
+    zoom.type = "button";
+    zoom.className = "oa-figure-zoom";
+    zoom.textContent = "Enlarge diagram";
+    zoom.setAttribute("aria-pressed", "false");
+    zoom.addEventListener("click", () => {
+      const expanded = viewport.classList.toggle("is-expanded");
+      zoom.setAttribute("aria-pressed", String(expanded));
+      zoom.textContent = expanded ? "Fit diagram to page" : "Enlarge diagram";
+      viewport.tabIndex = expanded ? 0 : -1;
+    });
+    svg.closest("figure").querySelector(".oa-article-plate__bar").append(zoom);
+  });
 
   /* Pause figure animations outside the viewport. */
   if ("IntersectionObserver" in window) {

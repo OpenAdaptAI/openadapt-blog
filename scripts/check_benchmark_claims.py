@@ -229,6 +229,12 @@ def load_artifacts(sources: dict) -> dict[str, object]:
         path = DATA / spec["vendored"]
         if path.is_file():
             artifacts[name] = json.loads(path.read_text(encoding="utf-8"))
+    # The published summary rounds the warm rate. Count the actual replay verdicts.
+    if "ui_drift_n60" in artifacts:
+        study = artifacts["ui_drift_n60"]
+        study["summary"]["arm4_commitjit_n60"]["warm_verified_count"] = sum(
+            row["arm4_commitjit"]["warm_verified"] for row in study["workflows"]
+        )
     return artifacts
 
 

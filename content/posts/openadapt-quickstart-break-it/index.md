@@ -1,7 +1,7 @@
 ---
 title: "Run a local test of the saved record check"
 date: 2026-08-29
-lastmod: 2026-11-27
+lastmod: 2026-12-15
 draft: false
 author: "Richard Abrich"
 tags: ["openadapt-flow", "quickstart", "safety", "validation", "automation"]
@@ -11,57 +11,45 @@ audience: "developer"
 post_type: "essay"
 ---
 
-Most automation decides a save worked by looking at the screen. If the app says "Encounter saved," the run is marked done. That holds until the app is wrong about its own save, for example when the server rejects the write after the page has already shown its success banner. Every check that reads the screen passes, and the record is empty.
-
-You can watch that happen on your own computer in a few minutes. OpenAdapt comes with MockMed, a synthetic clinic app with fake patients, and a quickstart that replays one recorded task twice. The first time, the app behaves. The second time, its server quietly rejects the note. Both runs end on the same "Encounter saved" screen, and only one of them saved anything.
+MockMed closes the form and shows “Encounter saved.” When you reopen the record, you can see the encounter, but the note is missing. The local quickstart shows how OpenAdapt catches that difference and when it asks you to check the record.
 
 ## Run it
 
-Run both passes in one command with [uv](https://docs.astral.sh/uv/):
+[Install uv](https://docs.astral.sh/uv/getting-started/installation/), open a terminal in a writable folder and run this command.
 
 ```bash
-uvx --python 3.12 openadapt@latest quickstart --break-it
+uvx --python 3.12 openadapt@latest quickstart
 ```
 
-`uvx` downloads Python 3.12 automatically if you don't already have it, runs the clean pass first, and then runs the broken pass right after it. Drop `--break-it` if you want the clean run on its own (`uvx --python 3.12 openadapt@latest quickstart`). If you work from `openadapt-flow` directly, `openadapt-flow tutorial --break-it` runs the same loop.
-
-If you'd rather see both runs side by side on a single local page, the Flow package ships a browser demo that runs a clean pass and a broken pass where the app shows "Encounter saved" and drops the note. The first run can take a minute while Playwright downloads Chromium.
-
-```bash
-uvx --python 3.12 --from 'openadapt-flow[browser]@latest' openadapt-flow demo
-```
+If you don't have Python 3.12 or Chromium, the first run downloads them. The demo uses sample clinic records and makes no model calls. You don't need an account or API key. Add `--watch` if you want to see the browser.
 
 ## What the screen said and what the record held
 
-Both runs replay one recorded task on MockMed. The task opens a patient, starts a triage encounter, types a note, and clicks Save Encounter. In the second run, the server rejects the save after the app has already shown its success banner.
+A script shows OpenAdapt how to add a triage note. OpenAdapt repeats the task with new text. The standard quickstart includes both a verified save and a stopped run.
 
-Here's what each pass produces on synthetic test data:
-
-| | Clean run | `--break-it` run |
+| What to check | Verified save | Stopped run |
 |---|---|---|
-| What the screen showed | "Encounter saved", and the note in the encounter list | The same screen |
-| What the record held | 1 saved encounter | 0 matching records |
-| What OpenAdapt reported | Done and checked | Stopped at Save Encounter for a person to check the record |
-| Report you can share | Yes | No, only a local report |
+| After the click | The form closes without an error | The form closes without an error |
+| After reopening | The note matches what OpenAdapt typed | The expected note is missing |
+| Terminal result | `VERIFIED` | `STOPPED` |
 
-These lines come from the broken run's `run-broken/REPORT.md`:
+If the result is `RECONCILIATION_REQUIRED`, don't retry until you've checked the record. Submitting again could create a duplicate encounter.
 
-```text
-- **Required contracts passed:** authorization 1/1, identity 5/5, postcondition 9/9, effect 0/2
-- **Model calls:** 0
-...
-[rest] record_written: 0 records match the target selector, expected 1 (missing / phantom / rejected write -- the screen may show success but nothing landed)
+You'll also see the demo interrupt a batch after the first note. When the runner restarts, it checks its log, skips the note it already saved and finishes the second.
+
+## Inspect the receipt
+
+Follow the terminal link to `openadapt-quickstart/run-1/seal.html`. Check the outcome and compare the intended values with the values OpenAdapt read after reopening. Keep the folder private because the page includes the report. If you run the demo again, use the new folder name printed in the terminal.
+
+To check the signature offline from the terminal, run this command from the same directory as the quickstart.
+
+```bash
+uvx --python 3.12 openadapt@latest verify openadapt-quickstart/run-1
 ```
 
-All 9 screen checks passed, because the app showed the same screens as the recording, success banner included. The record check failed, because a separate read found 0 matching records where it expected 1.
+## How often did a separate check catch a bad save?
 
-## What OpenAdapt did next
-
-OpenAdapt stopped at the Save step and left a pending item for a person in `run-broken/pending_escalation.json`. The Save click had already reached the app, so the run ends as "check the record" (the terminal prints `RECONCILIATION_REQUIRED`). Nothing is retried until a person looks at the record. The pending item offers three choices: check and correct the record, approve and resume from the last checkpoint, or abort the run.
-
-## One fault from a larger test
-
-`--break-it` runs one fault, called `optimistic`, once. The fault test behind the numbers below ran that fault and 8 others, plus 1 clean control, through OpenAdapt's replay engine against a test record service, 9 runs per scenario. It judged the result by reading the service's database file directly. In that test, 72 of 90 runs left the record wrong.
+In a separate experiment, we tested a server that rejected a write after the screen showed success. The fault test behind the numbers below ran that fault and 8 others, plus 1 clean control, through OpenAdapt's replay engine against a test record service, 9 runs per scenario. It judged the result by reading the service's database file directly. In that test, 72 of 90 runs left the record wrong.
 
 | Check after the save | Bad saves it passed | Share of the 90 runs |
 |---|---|---|
@@ -77,7 +65,9 @@ The method and its limits are in [the fault study write-up](/posts/silent-wrong-
 
 ## How OpenAdapt checks what landed in your app
 
-MockMed exposes a read-only endpoint that returns its saved records, and the app never calls it, so the screen can't change what the check reads. When your own application exposes a read-only API or database view (or an exported file), OpenAdapt uses that first as the strongest check. Most real portals and closed desktop apps don't offer backend access, and many update cells in place or run multi-step wizards where reloading isn't safe. On any UI, OpenAdapt checks the screen itself after the action settles, confirming the target region holds the expected value or reference number with no validation error. Where the app supports a stronger UI check, it re-reads a reopened view or checks a separate read-only tab; on Stanford `HealthAdminBench`, that second-tab check cut false stops from 20.8% to 4.2% with zero SQL or FHIR credentials ([multi-tab verification study](/posts/healthadminbench-multi-tab-verification/)). Every receipt records how the check ran (`same_screen`, `reopened`, `separate_session`, or `system_of_record`) instead of blocking apps that don't support reloads or APIs. If a supported API can make the whole change, use the API instead ([how to choose](/posts/openadapt-vs-api/)).
+In the quickstart, OpenAdapt checks that the form closed without an error and compares the reopened note with the text it typed. Some portals use multi-step forms where a reload would lose work. A separate read-only tab can preserve the working screen. On Stanford HealthAdminBench, that second-tab check cut false stops from 20.8% to 4.2% ([multi-tab verification study](/posts/healthadminbench-multi-tab-verification/)).
+
+If a supported API can make the whole change, [use the API](/posts/openadapt-vs-api/). A read-only API, a database view or an exported file can also provide an independent check.
 
 ## Try the same test on your own tool
 

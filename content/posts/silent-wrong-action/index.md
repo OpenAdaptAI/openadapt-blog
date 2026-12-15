@@ -80,4 +80,6 @@ openadapt bench medplum --agent "cmd:python my_agent.py" --down
 cat bench-medplum-results/SCORECARD.txt
 ```
 
-The first command checks your local setup with a deterministic scripted agent at zero model cost. The second runs your own agent against live FHIR write faults and prints a scorecard comparing broken writes missed alone against broken writes caught by read-back and clean writes held. If your team's putting agents or recorded workflows in front of a clinical or billing system and wants to measure silent bad saves against your staging database, you can [see how a one-week staging pilot works](https://openadapt.ai/pilot).
+The first command checks your local setup with a deterministic scripted agent at zero model cost. The second runs your own agent against live FHIR write faults and prints a scorecard comparing broken writes missed alone against broken writes caught by read-back and clean writes held.
+
+For a comparison with staff, agree on a maximum review rate before you [configure an Independent Acceptance Test](https://openadapt.ai/pilot). Use synthetic examples in the request.

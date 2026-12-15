@@ -9,7 +9,9 @@ links only icons, that the site ships.
 
 from __future__ import annotations
 
+import hashlib
 import importlib.util
+import json
 import shutil
 import struct
 import subprocess
@@ -301,8 +303,46 @@ class HeadAssetRenderTests(unittest.TestCase):
                 parser.feed((self.public / path).read_text(encoding="utf-8"))
                 self.assertEqual("dark", parser.theme)
                 self.assertLessEqual(destinations, parser.nav_links["Main"])
-                self.assertLessEqual(destinations, parser.nav_links["Footer"])
+                self.assertLessEqual(destinations | {"/index.xml"}, parser.nav_links["Footer"])
                 self.assertLessEqual({"/", "/archive/", "/tags/", "/about/"}, parser.nav_links["Main"])
+
+    def test_study_pairs_each_signed_workflow_with_its_baseline(self) -> None:
+        upstream = ROOT / "scripts" / "benchmark_claims" / "upstream"
+
+        def workflows(name):
+            data = json.loads((upstream / f"clean_{name}_n60_results.json").read_text())
+            return {row["wf_id"]: row for row in data["workflows"]}
+
+        study = workflows("ui_drift")
+        baseline = workflows("asi_baseline")
+        self.assertEqual(study.keys(), baseline.keys())
+        self.assertEqual(60, len(study))
+        html = (self.public / "index.html").read_text()
+        for task, workflow in study.items():
+            with self.subTest(task=task):
+                path = f"study/{task}.json"
+                self.assertIn(path, html)
+                pair = json.loads((self.public / path).read_text())
+                self.assertEqual(workflow, pair["openadapt"])
+                self.assertEqual(baseline[task], pair["asi"])
+                result = workflow["arm4_commitjit"]
+                receipt = result["ed25519_receipt"]
+                self.assertTrue(receipt["signature_b64"])
+                # Numeric JSON values can compare equal even if serialization changed
+                # (e.g. 1.0 becoming 1). Check the canonical payload digest as well.
+                rendered = pair["openadapt"]["arm4_commitjit"]["ed25519_receipt"]
+                payload = json.dumps(rendered["payload"], sort_keys=True, separators=(",", ":"))
+                self.assertEqual(receipt["sha256"], hashlib.sha256(payload.encode()).hexdigest())
+                self.assertEqual(result["verified"], result["claimed_success"])
+                for key in ("verified", "warm_verified"):
+                    self.assertEqual(result[key], receipt["payload"][key])
+
+        results = [row["arm4_commitjit"] for row in study.values()]
+        self.assertEqual(42, sum(row["verified"] for row in results))
+        self.assertEqual(18, sum(not row["claimed_success"] for row in results))
+        self.assertEqual(41, sum(row["warm_verified"] for row in results))
+        self.assertEqual(42, sum(row["verified"] for row in baseline.values()))
+        self.assertEqual(11, sum(row["silent_error"] for row in baseline.values()))
 
     def test_blog_links_x_with_the_x_icon(self) -> None:
         # PaperMod titles a social icon after its name and draws the icon the

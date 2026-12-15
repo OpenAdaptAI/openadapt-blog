@@ -98,7 +98,7 @@ Both studies judged results from the screen. A check that reads the saved record
 To try compiled replay and separate record verification on your own machine first, run the local quickstart with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uvx --python 3.12 openadapt@latest quickstart --break-it
+uvx --python 3.12 openadapt@latest quickstart
 ```
 
 To rerun the full benchmark scripts from source, clone `openadapt-flow` with Python 3.12. Agent runs need an Anthropic API key and cost real money. Today's engine is newer than Flow 0.1.0, so expect your numbers to differ.

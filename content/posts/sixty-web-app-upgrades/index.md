@@ -1,16 +1,17 @@
 ---
-title: "Testing browser automation across 60 web app upgrades"
+title: "Testing browser automation on 60 tasks across four app upgrades"
 date: 2026-11-26
 draft: false
 author: "Richard Abrich"
 tags: ["benchmark", "browser-automation", "playwright", "agents", "safety", "validation"]
-description: "Across 60 real upgrades of Gitea, Vikunja, Memos, and Mealie, OpenAdapt finished 42 of 60 tasks with 0 of 60 silent errors and 1.88 s warm median."
-thesis: "Checking target identity before a click and reading back database state afterward cut silent write errors to 0 of 60 across four real web app upgrades."
+description: "We tested 60 tasks across four app upgrades. OpenAdapt verified 42 of 60, stopped 18 for review and had 0 of 60 silent errors. Warm median 1.88 s."
+thesis: "Checking the target before a click and reading the saved record through the app’s API afterward cut silent write errors to 0 of 60 across four real web app upgrades."
 audience: "developer"
 post_type: "essay"
+takeaway: "A stop can mean the app saved a change that OpenAdapt could not confirm. Reopen the record before retrying."
 ---
 
-Record a browser script against a web app today, and it'll run cleanly until the upstream team ships a release next month. Buttons lose their helper classes. Framework upgrades rename form wrappers, and new features shift auto-generated input IDs down the page. When that happens, you're stuck with one of two bad outcomes: either the script crashes on a missing selector, or a self-healing wrapper clicks the wrong control and reports a clean run anyway.
+A new checkbox in Mealie shifted the identifiers on the fields below it. A script could still find the input it remembered and type into it. The problem was that the identifier now belonged to a different field.
 
 We didn't want to guess how often each failure happens on hand-crafted DOM tweaks, so we tested real open-source releases instead. We pinned Docker container pairs before and after upstream upgrades across four self-hosted web apps: Gitea (`gitea:1.21.11` to `gitea:1.23.6`), Vikunja (`vikunja:0.23.0` to `vikunja:0.24.6`), Memos (`memos:0.18.2` to `memos:0.24.0`), and Mealie (`mealie:v1.12.0` to `mealie:v2.8.0`). We recorded 15 write tasks on each older release, for 60 tasks in total, and ran every system cold against the upgraded containers without leaking any target-version selectors into prompts.
 
@@ -39,13 +40,13 @@ Teams usually respond to selector breakage by adding selector repair, synthesizi
 | Static Playwright (`N = 60`) | 6.7% (4/60) | 0.0% (0/60) | 2.82 s | $0 |
 | Prompt-AWM memory (`N = 60`) | 1.7% (1/60) | 0.0% (0/60) | 10.71 s | $0.001505 |
 
-Programmatic skill synthesis (ASI) wrote short async Playwright functions and matched OpenAdapt on verified completions at 42 of 60 tasks (70.0%) and a 1.88 s warm median. Look at the silent error column, though. On 11 of 60 tasks (18.3%), ASI's synthesized function typed into a shifted Vuetify `#input-110` field or clicked an inline add button, waited half a second, and returned cleanly while the backend database held nothing (`9 of 15` tasks on Mealie and `2 of 15` on Vikunja). Worse, once that broken skill is cached, every warm run replays the same no-op in under two seconds and never raises an exception.
+Programmatic skill synthesis (ASI) wrote short async Playwright functions and matched OpenAdapt on verified completions at 42 of 60 tasks (70.0%) and a 1.88 s warm median. Look at the silent error column, though. On 11 of 60 tasks (18.3%), ASI's synthesized function typed into a shifted Vuetify `#input-110` field or clicked an inline add button, waited half a second, and returned cleanly while the backend database held nothing (`9 of 15` tasks on Mealie and `2 of 15` on Vikunja).
 
 Stagehand-style unverified selector repair finished 43 of 60 tasks (71.7%) at a 4.47 s median, and it silently failed on 2 of 60 tasks (3.3%) in Vikunja when clicking `button.add-task-button` didn't persist the new task. Even a frontier model wasn't immune when left unwrapped. Because running `gpt-5.4` step by step costs $0.017824 per run even after 100 runs ($0.36 across 20 runs), we ran a paired 20-task slice with 5 tasks per app. Unwrapped `gpt-5.4` completed 16 of 20 tasks (80.0%) compared with 14 of 20 (70.0%) for OpenAdapt, a two-task gap that isn't statistically significant (McNemar exact `p = 0.50`). In exchange, `gpt-5.4` reported success on 3 of 20 runs (15.0%) on Mealie where its recipe and cookbook writes hadn't landed.
 
-## Re-binding on the live DOM and checking the backend
+## How OpenAdapt checked a repair
 
-OpenAdapt's `CommitJIT` engine treats every selector repair as an untrusted proposal until the backend confirms the write. When a compiled step hits a missing or shifted control on an upgraded page, OpenAdapt doesn't click the nearest match and hope for the best. It inspects the live mounted DOM, checks target identity before clicking, and asks a small repair model to re-bind the broken step. Next, it queries the app's REST API by record content to verify that the intended record actually exists in the database. Only when that independent read-back passes will OpenAdapt promote the repaired selectors for warm replay.
+In this experiment, we checked writes through each app’s REST API. In a portal without API access, OpenAdapt can reopen the record in the app and compare the saved fields. When a compiled step hits a missing or shifted control on an upgraded page, OpenAdapt doesn't click the nearest match and hope for the best. It inspects the live mounted DOM, checks target identity before clicking, and asks a small repair model to re-bind the broken step. Next, it queries the app's REST API by record content to verify that the intended record actually exists in the database. Only when that independent read-back passes will OpenAdapt promote the repaired selectors for warm replay.
 
 | Upgraded application | Static Playwright | Stagehand-style self-heal | ASI skill synthesis | OpenAdapt (`CommitJIT`) | OpenAdapt silent errors |
 |---|---|---|---|---|---|
@@ -56,9 +57,11 @@ OpenAdapt's `CommitJIT` engine treats every selector repair as an untrusted prop
 
 Across the 56 tasks that drifted, OpenAdapt repaired and verified 38 of 56 workflows (67.9%), using `gpt-4o-mini` for 37 repairs and `gpt-5.4` for 1 repair, with a cold first-run median of 7.61 s. Once they're promoted, warm compiled runs execute without LLM calls in 1.88 s at the median. Across all 60 tasks, silent write errors stayed at 0 of 60 (0.0%), cutting ASI's 11 of 60 silent errors with McNemar exact `p = 0.000977`.
 
-Mealie shows the price of refusing unverified repairs. When Vuetify shifted its dialog input IDs in `mealie:v2.8.0`, OpenAdapt verified only 1 of 15 tasks (6.7%). On the other 14 Mealie tasks, candidate repairs didn't pass the post-write API read-back, so OpenAdapt wouldn't cache them and stopped every run for a person to inspect. Stopping 14 runs is annoying, and you'll have to re-record that dialog flow, yet it's much cheaper than caching 9 broken recipe scripts that claim success while writing nothing.
+Mealie shows the price of refusing unverified repairs. When Vuetify shifted its dialog input IDs in `mealie:v2.8.0`, OpenAdapt verified only 1 of 15 tasks (6.7%). On the other 14 Mealie tasks, candidate repairs didn't pass the post-write API read-back, so OpenAdapt wouldn't cache them and stopped every run for a person to inspect.
 
-Every run in the 60-task suite, whether verified or stopped, emitted an Ed25519-signed receipt binding the before-and-after container digests and promoted selectors to the read-back verdict. You can inspect a live public receipt at [openadapt.ai/receipts/3fb27257dbc65e58](https://openadapt.ai/receipts/3fb27257dbc65e58).
+The initial run verified 42 tasks and stopped 18 for review. The one successful Mealie repair, `mealie_category_dinner`, did not verify again. On warm replay, 41 of 60 tasks verified.
+
+The [60 signed upgrade receipts](https://github.com/OpenAdaptAI/OpenAdapt/blob/2e04dbdde5a6c1cf7c8f5741580ff9a906458354/benchmarks/public-runs/clean_ui_drift_n60_results.json) record both outcomes. Compare the [ASI results by task](https://github.com/OpenAdaptAI/OpenAdapt/blob/2e04dbdde5a6c1cf7c8f5741580ff9a906458354/benchmarks/public-runs/clean_asi_baseline_n60_results.json) using the same workflow IDs. This [sample receipt for a synthetic OpenEMR patient](https://openadapt.ai/receipts/3fb27257dbc65e58) illustrates the format in a separate demo.
 
 ## Reproduce the benchmark or break a local save yourself
 
@@ -70,10 +73,10 @@ cd OpenAdapt
 bash benchmarks/public-runs/repro.sh
 ```
 
-If you'd like to watch the same read-back check catch a rejected save on your own machine in a couple of minutes, run the built-in fault lab (`uv` fetches Python 3.12 automatically if you don't have it installed):
+To see a different check on your own machine, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run the local demo with sample clinic records.
 
 ```bash
-uvx --python 3.12 openadapt@latest quickstart --break-it
+uvx --python 3.12 openadapt@latest quickstart
 ```
 
-That command runs one clean encounter save and one broken save where the app displays a success banner after rejecting the write, then stops on the missing record ([walkthrough of the `--break-it` lab](/posts/openadapt-quickstart-break-it/)). Once upstream teams start shipping UI updates underneath your workflows, a check that reads the backend record is what separates a clear maintenance ticket from weeks of missing writes.
+The [quickstart walkthrough](/posts/openadapt-quickstart-break-it/) shows how reopening a record catches a missing note even when the form appeared to save.

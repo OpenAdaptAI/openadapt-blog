@@ -34,7 +34,7 @@ Keep the cloud flow. For the last step, you can build a desktop flow or use Open
 | Screen automation | A [desktop flow](https://learn.microsoft.com/en-us/power-automate/desktop-flows/recording-flow) | An agent or a recorded workflow |
 | Checking the save | The flow's author adds a check | Checks the saved fields in the app |
 | After a possible double save | Up to the flow's author | Stops with "check the record" and doesn't retry |
-| Unattended price | Process, $150 per bot a month, paid yearly ([pricing](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing)) | See the [comparison page](https://openadapt.ai/compare/power-automate) |
+| Unattended price | Process, $150 per bot a month, paid yearly ([pricing](https://www.microsoft.com/en-us/power-platform/products/power-automate/pricing)) | $0 for unlimited local workflows under the MIT license. [Compare hosted and managed plans](https://openadapt.ai/pricing). |
 
 ## What Power Automate already does well
 

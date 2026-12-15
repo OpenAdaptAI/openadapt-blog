@@ -3,109 +3,67 @@
   <div>
     <p class="oa-kicker">Engineering &amp; research</p>
     {{- with site.Params.homeInfoParams }}
-    <h1 id="oa-title">{{ .Title | replaceRE " (for .+)$" " <span>$1</span>" | safeHTML }}</h1>
+    <h1 id="oa-title">{{ .Title | replaceRE " (clicks Save.+)$" " <span>$1</span>" | safeHTML }}</h1>
     <p class="oa-lede">{{ .Content }}</p>
     {{- end }}
     <div class="oa-actions">
       <a class="oa-btn-primary" href="#oa-index">Browse posts <span aria-hidden="true">↓</span></a>
-      <a class="oa-btn-ghost" href="/posts/openadapt-quickstart-break-it/">Run the local demo</a>
+      <a class="oa-btn-ghost" href="#oa-quickstart">Run the local demo</a>
     </div>
   </div>
-
   {{- with site.GetPage "/posts/sixty-web-app-upgrades" }}
-  {{- /* Read the same pinned results that check_benchmark_claims.py verifies. */}}
-  {{- $study := readFile "scripts/benchmark_claims/upstream/clean_ui_drift_n60_results.json" | transform.Unmarshal }}
-  {{- $total := $study.summary.arm4_commitjit_n60 }}
-  {{- $signed := where $study.workflows "arm4_commitjit.ed25519_receipt.signature_b64" "ne" nil }}
-  <article class="oa-study oa-card">
-    <div class="oa-byline">
-      <span class="oa-mono-tag">Featured study</span>
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-    </div>
-    <h2><a href="{{ .RelPermalink }}">Browser automation after a web app upgrade</a></h2>
-    <div class="oa-chart">
-      <div class="oa-byline">
-        <span>Tasks verified by OpenAdapt</span>
-        <strong>{{ $total.verified_count }} of {{ $total.n }}</strong>
-      </div>
-      {{- range slice "Gitea" "Vikunja" "Memos" "Mealie" }}
-      {{- $app := (index $study.per_app_summary (lower .)).arm4_commitjit }}
-      <div class="oa-result">
-        <span>{{ . }}</span>
-        <div class="oa-cells" aria-hidden="true">
-          {{- range seq (int $app.n) }}<i{{ if le . (int $app.verified_count) }} class="verified"{{ end }}></i>{{ end }}
-        </div>
-        <span>{{ $app.verified_count }}/{{ $app.n }}</span>
-      </div>
-      {{- end }}
-    </div>
-    <p class="oa-study-note">
-      OpenAdapt had {{ $total.silent_error_count }} silent errors in {{ $total.n }} tasks.
-      Programmatic skill synthesis had 11 in 60 (18.3%, exact McNemar p = 0.000977).
-    </p>
-    <div class="oa-byline">
-      <span>{{ len $signed }}/{{ $total.n }} signed receipts</span>
-      <span class="oa-more">Read the study <span aria-hidden="true">→</span></span>
-    </div>
-  </article>
+    {{- partial "featured-study.html" . }}
   {{- end }}
 </section>
 
-<section id="oa-featured" aria-labelledby="oa-featured-heading">
-  <h2 id="oa-featured-heading">Selected posts</h2>
-  <div class="oa-features">
-    {{- range slice "healthadminbench-multi-tab-verification" "openadapt-kernel" "compiling-clicks-into-checked-api-calls" }}
-    {{- $slug := . }}
-    {{- with site.GetPage (printf "/posts/%s" .) }}
-    <article class="oa-card">
-      <div class="oa-byline">
-        {{- if eq $slug "healthadminbench-multi-tab-verification" }}
-        <span class="oa-pill">Clinical workflows</span>
-        {{- else if eq $slug "openadapt-kernel" }}
-        <span class="oa-pill">Engineering</span>
-        {{- else }}
-        <span class="oa-pill">Benchmark</span>
-        {{- end }}
-        <span>{{ .ReadingTime }} min read</span>
-      </div>
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
-      <p>{{ .Description }}</p>
-      <div class="oa-byline">
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-        <span class="oa-more" aria-hidden="true">→</span>
-      </div>
-    </article>
-    {{- end }}
-    {{- end }}
+<section class="oa-quickstart" id="oa-quickstart" aria-labelledby="oa-demo-heading">
+  <div>
+    <h2 id="oa-demo-heading">Run the local demo</h2>
+    <p>Uses sample clinic records. No account or API key required.</p>
+  </div>
+  <div>
+    <div class="oa-command">
+      <code>uvx --python 3.12 openadapt@latest quickstart</code>
+      <button type="button" aria-live="polite" hidden>Copy</button>
+    </div>
+    <div class="oa-demo-links">
+      <a href="https://docs.astral.sh/uv/getting-started/installation/">Install uv ↗</a>
+      <a href="/posts/openadapt-quickstart-break-it/">Walkthrough</a>
+      <a href="https://docs.openadapt.ai/tutorials/quickstart/">Quickstart docs ↗</a>
+    </div>
   </div>
 </section>
+
+{{- partial "selected-findings.html" . }}
 
 {{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{- $comparisons := where $posts "Params.hiddeninhomelist" true }}
 {{- $essays := complement $comparisons $posts }}
-{{- $benchmarks := where $essays "Params.tags" "intersect" (slice "benchmark") }}
+{{- $studies := where $essays "Params.tags" "intersect" (slice "benchmark") }}
+{{- $tutorials := where $essays "Params.tags" "intersect" (slice "quickstart") }}
+{{- $engineering := complement $studies $tutorials $essays }}
 <section id="oa-index" aria-labelledby="oa-index-heading">
   <h2 id="oa-index-heading">All posts</h2>
   <div class="oa-index-controls">
     <div class="oa-filter-bar" role="group" aria-label="Filter posts">
-      <button type="button" data-filter="essays" aria-pressed="true">Essays &amp; studies <span>{{ len $essays }}</span></button>
-      <button type="button" data-filter="benchmarks" aria-pressed="false">Benchmarks <span>{{ len $benchmarks }}</span></button>
-      <button type="button" data-filter="verification" aria-pressed="false">Verification <span>{{ sub (len $essays) (len $benchmarks) }}</span></button>
-      <button type="button" data-filter="comparisons" aria-pressed="false">Comparisons <span>{{ len $comparisons }}</span></button>
+      {{- range slice (slice "All" $posts) (slice "Studies" $studies) (slice "Engineering" $engineering) (slice "Tutorials" $tutorials) (slice "Comparisons" $comparisons) }}
+      <button type="button" data-filter="{{ lower (index . 0) }}" aria-pressed="{{ eq (index . 0) "All" }}">{{ index . 0 }} <span>{{ len (index . 1) }}</span></button>
+      {{- end }}
     </div>
     <input type="search" id="oa-post-search" placeholder="Search by title or tag" aria-label="Search posts" autocomplete="off">
   </div>
   {{- range $posts }}
-    {{- $cat := "verification" }}
-    {{- $label := "Verification" }}
+    {{- $cat := "engineering" }}
+    {{- $label := "Engineering" }}
     {{- if .Params.hiddenInHomeList }}
       {{- $cat = "comparisons" }}
       {{- $label = "Comparison" }}
     {{- else if in .Params.tags "benchmark" }}
-      {{- $cat = "benchmarks" }}
+      {{- $cat = "studies" }}
       {{- $label = "Benchmark" }}
     {{- else if in .Params.tags "quickstart" }}
-      {{- $label = "Lab" }}
+      {{- $cat = "tutorials" }}
+      {{- $label = "Tutorial" }}
     {{- end }}
     <article class="oa-index-row" data-category="{{ $cat }}">
       <div class="oa-index-meta">

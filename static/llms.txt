@@ -1,9 +1,9 @@
 # OpenAdapt Blog
 
-> The computer-use agent harness for regulated work. OpenAdapt masks private fields, enforces approval rules and checks the saved record in the app.
+> We test computer-use agents on real applications and publish what went wrong.
 
 ## Studies and engineering notes
-- [Testing browser automation across 60 web app upgrades](https://blog.openadapt.ai/posts/sixty-web-app-upgrades/): Across 60 real upstream upgrades of Gitea, Vikunja, Memos, and Mealie, OpenAdapt verified 42 of 60 tasks with 0 of 60 silent errors, compared against static Playwright scripts and unwrapped agents.
+- [Testing browser automation on 60 tasks across four app upgrades](https://blog.openadapt.ai/posts/sixty-web-app-upgrades/): On Gitea, Vikunja, Memos and Mealie, OpenAdapt verified 42 of 60 tasks, stopped 18 for review and reported 0 of 60 silent errors.
 - [Checking clinical saves in a second tab on HealthAdminBench](https://blog.openadapt.ai/posts/healthadminbench-multi-tab-verification/): On Stanford HealthAdminBench, opening an independent read-only second browser tab cut false escalations from 20.8% to 4.2% and raised full verified task completion to 50.0%.
 - [What can an agent check before it clicks Save?](https://blog.openadapt.ai/posts/openadapt-kernel/): What the browser can check about the selected record and the user’s permission before an agent submits a change.
 - [How agents checked clinical records in OpenEMR and Medplum](https://blog.openadapt.ai/posts/silent-wrong-action/): A comparison of agent reports and saved records in two test systems with injected faults.

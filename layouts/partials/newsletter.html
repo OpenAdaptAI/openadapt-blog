@@ -1,20 +1,9 @@
-{{- /* Email updates, mounted once above the footer.
-
-       This used to be a Netlify Forms form. The blog is served by GitHub
-       Pages, which serves static files and answers a POST with 405, so no
-       signup ever arrived. Signup now lives on openadapt.ai, which can
-       record consent. This block is a plain link; it posts nothing.
-       scripts/validate_newsletter_render.py fails the build if a form that
-       posts to the blog comes back, or if more than one <a> or nested <section>
-       appears inside .oa-newsletter.
-
-       Describe the email the way the signup page's consent text does
-       (openadapt-web data/emailSignup.mjs: one email a month, one workflow
-       before and after, and what changed in the product). */ -}}
+{{- /* GitHub Pages cannot collect consent. Link directly to the signup form. */ -}}
 <section class="oa-newsletter" aria-labelledby="oa-newsletter-heading">
   <div>
     <h2 id="oa-newsletter-heading">Monthly updates</h2>
-    <p>Each month, see one workflow before and after OpenAdapt and find out what changed in the product.</p>
+    <p>See how a workflow changed and what’s new in OpenAdapt.</p>
+    <p>About once a month. Unsubscribe anytime.</p>
   </div>
-  <a class="oa-btn-primary" href="https://openadapt.ai/updates">Sign up on openadapt.ai</a>
+  <a class="oa-btn-primary" data-event="newsletter_click" href="https://openadapt.ai/#updates">Get monthly updates</a>
 </section>

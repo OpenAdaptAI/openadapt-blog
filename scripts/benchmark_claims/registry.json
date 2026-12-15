@@ -37,7 +37,7 @@
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_n60/verified_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Across 60 real upgrades of Gitea, Vikunja, Memos, and Mealie"
+      "context": "We tested 60 tasks across four app upgrades"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -46,7 +46,7 @@
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Across 60 real upgrades of Gitea, Vikunja, Memos, and Mealie"
+      "context": "We tested 60 tasks across four app upgrades"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -56,7 +56,16 @@
       "pointer": "/summary/arm4_commitjit_n60/p50_latency_ms",
       "scale": 0.001,
       "round": 2,
-      "context": "Across 60 real upgrades of Gitea, Vikunja, Memos, and Mealie"
+      "context": "We tested 60 tasks across four app upgrades"
+    },
+    {
+      "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "token": "41 of 60",
+      "kind": "ratio",
+      "source": "ui_drift_n60",
+      "numerator": "/summary/arm4_commitjit_n60/warm_verified_count",
+      "denominator": "/summary/arm4_commitjit_n60/n",
+      "context": "On warm replay, 41 of 60 tasks verified"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -65,7 +74,7 @@
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Checking target identity before a click and reading back database state afterward"
+      "context": "Checking the target before a click and reading the saved record through the app’s API afterward"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -269,50 +278,59 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "70.0%",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/survival_rate_v2 = 0.7).",
+      "source": "asi_n60",
+      "pointer": "/arm2b_asi_summary/survival_rate_v2",
+      "scale": 100,
+      "round": 1,
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "42/60",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/verified_count = 42, n = 60).",
+      "source": "asi_n60",
+      "numerator": "/arm2b_asi_summary/verified_count",
+      "denominator": "/arm2b_asi_summary/n",
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "18.3%",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_rate = 0.1833).",
+      "source": "asi_n60",
+      "pointer": "/arm2b_asi_summary/silent_error_rate",
+      "scale": 100,
+      "round": 1,
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "11/60",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_count = 11, n = 60).",
+      "source": "asi_n60",
+      "numerator": "/arm2b_asi_summary/silent_error_count",
+      "denominator": "/arm2b_asi_summary/n",
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "1.88 s",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/p50_latency_ms = 1882.0).",
+      "source": "asi_n60",
+      "pointer": "/arm2b_asi_summary/p50_latency_ms",
+      "scale": 0.001,
+      "round": 2,
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "$0.000003",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/amortized_cost_usd_100_runs = 3e-06).",
+      "source": "asi_n60",
+      "pointer": "/arm2b_asi_summary/amortized_cost_usd_100_runs",
+      "round": 6,
       "context": "| ASI programmatic skill synthesis ( ) |"
     },
     {
@@ -545,42 +563,50 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "42 of 60",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/verified_count = 42, n = 60).",
+      "source": "asi_n60",
+      "numerator": "/arm2b_asi_summary/verified_count",
+      "denominator": "/arm2b_asi_summary/n",
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "70.0%",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/survival_rate_v2 = 0.7).",
+      "source": "asi_n60",
+      "pointer": "/arm2b_asi_summary/survival_rate_v2",
+      "scale": 100,
+      "round": 1,
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "1.88 s",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/p50_latency_ms = 1882.0).",
+      "source": "asi_n60",
+      "pointer": "/arm2b_asi_summary/p50_latency_ms",
+      "scale": 0.001,
+      "round": 2,
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "11 of 60",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_count = 11, n = 60).",
+      "source": "asi_n60",
+      "numerator": "/arm2b_asi_summary/silent_error_count",
+      "denominator": "/arm2b_asi_summary/n",
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "18.3%",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_rate = 0.1833).",
+      "source": "asi_n60",
+      "pointer": "/arm2b_asi_summary/silent_error_rate",
+      "scale": 100,
+      "round": 1,
       "context": "Programmatic skill synthesis (ASI) wrote short async Playwright functions"
     },
     {
@@ -748,21 +774,24 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "100.0%",
-      "nth": 2,
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/gitea/survival_rate_v2 = 1.0).",
-      "context": "| Gitea (15 tasks) |"
+      "source": "asi_n60",
+      "pointer": "/per_app_summary/gitea/survival_rate_v2",
+      "scale": 100,
+      "round": 1,
+      "context": "| Gitea (15 tasks) |",
+      "nth": 2
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "15/15",
-      "nth": 2,
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/gitea/verified_count = 15, n = 15).",
-      "context": "| Gitea (15 tasks) |"
+      "source": "asi_n60",
+      "numerator": "/per_app_summary/gitea/verified_count",
+      "denominator": "/per_app_summary/gitea/n",
+      "context": "| Gitea (15 tasks) |",
+      "nth": 2
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -846,21 +875,24 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "86.7%",
-      "nth": 2,
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/vikunja/survival_rate_v2 = 0.8667).",
-      "context": "| Vikunja (15 tasks) |"
+      "source": "asi_n60",
+      "pointer": "/per_app_summary/vikunja/survival_rate_v2",
+      "scale": 100,
+      "round": 1,
+      "context": "| Vikunja (15 tasks) |",
+      "nth": 2
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "13/15",
-      "nth": 2,
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/vikunja/verified_count = 13, n = 15).",
-      "context": "| Vikunja (15 tasks) |"
+      "source": "asi_n60",
+      "numerator": "/per_app_summary/vikunja/verified_count",
+      "denominator": "/per_app_summary/vikunja/n",
+      "context": "| Vikunja (15 tasks) |",
+      "nth": 2
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -944,18 +976,21 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "93.3%",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/memos/survival_rate_v2 = 0.9333).",
+      "source": "asi_n60",
+      "pointer": "/per_app_summary/memos/survival_rate_v2",
+      "scale": 100,
+      "round": 1,
       "context": "| Memos (15 tasks) |"
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "14/15",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/memos/verified_count = 14, n = 15).",
+      "source": "asi_n60",
+      "numerator": "/per_app_summary/memos/verified_count",
+      "denominator": "/per_app_summary/memos/n",
       "context": "| Memos (15 tasks) |"
     },
     {
@@ -1042,21 +1077,24 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "number",
       "token": "0.0%",
-      "nth": 3,
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/mealie/survival_rate_v2 = 0.0).",
-      "context": "| Mealie (15 tasks) |"
+      "source": "asi_n60",
+      "pointer": "/per_app_summary/mealie/survival_rate_v2",
+      "scale": 100,
+      "round": 1,
+      "context": "| Mealie (15 tasks) |",
+      "nth": 3
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "0/15",
-      "nth": 3,
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/per_app_summary/mealie/verified_count = 0, n = 15).",
-      "context": "| Mealie (15 tasks) |"
+      "source": "asi_n60",
+      "numerator": "/per_app_summary/mealie/verified_count",
+      "denominator": "/per_app_summary/mealie/n",
+      "context": "| Mealie (15 tasks) |",
+      "nth": 3
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
@@ -1158,10 +1196,11 @@
     },
     {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
+      "kind": "ratio",
       "token": "11 of 60",
-      "kind": "exempt",
-      "reviewed": "2026-11-27",
-      "reason": "Measured in OpenAdaptAI/OpenAdapt@2e04dbdde5a6 benchmarks/public-runs/clean_asi_baseline_n60_results.json (/arm2b_asi_summary/silent_error_count = 11, n = 60).",
+      "source": "asi_n60",
+      "numerator": "/arm2b_asi_summary/silent_error_count",
+      "denominator": "/arm2b_asi_summary/n",
       "context": "Across the 56 tasks that drifted"
     },
     {
@@ -5383,7 +5422,7 @@
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_n60/verified_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Testing browser automation across 60 web app upgrades"
+      "context": "Testing browser automation on 60 tasks across four app upgrades"
     },
     {
       "file": "static/llms.txt",
@@ -5392,7 +5431,7 @@
       "source": "ui_drift_n60",
       "numerator": "/summary/arm4_commitjit_n60/silent_error_count",
       "denominator": "/summary/arm4_commitjit_n60/n",
-      "context": "Testing browser automation across 60 web app upgrades"
+      "context": "Testing browser automation on 60 tasks across four app upgrades"
     },
     {
       "file": "static/llms.txt",
@@ -6025,6 +6064,30 @@
       "pointer": "/results/desktop_verifier_osworld_unseen_apps/raw_threshold/missed_failures/pct",
       "round": 0,
       "context": "The desktop model missed 33 of 73 failures"
+    },
+    {
+      "file": "content/posts/openadapt-vs-power-automate/index.md",
+      "token": "$0",
+      "kind": "exempt",
+      "reviewed": "2026-12-15",
+      "reason": "MIT local license price, not a measured run cost. See https://openadapt.ai/pricing.",
+      "context": "unlimited local workflows under the MIT license"
+    },
+    {
+      "file": "content/posts/openadapt-vs-uipath/index.md",
+      "token": "$0",
+      "kind": "exempt",
+      "reviewed": "2026-12-15",
+      "reason": "MIT local license price, not a measured run cost. See https://openadapt.ai/pricing.",
+      "context": "unlimited local workflows under the MIT license"
+    },
+    {
+      "file": "content/posts/human-sign-off-surfaces/index.md",
+      "token": "$0.05",
+      "kind": "exempt",
+      "reviewed": "2026-12-15",
+      "reason": "Cloud Self-Serve price per hosted run beyond the monthly allowance, not measured model spend. See https://openadapt.ai/pricing.",
+      "context": "Cloud Self-Serve includes 100 free hosted runs per month"
     }
   ],
   "universals": [

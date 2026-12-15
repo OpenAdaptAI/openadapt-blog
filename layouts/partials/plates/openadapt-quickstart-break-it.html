@@ -1,17 +1,15 @@
-{{- /* Article plate (layouts/partials/plates/openadapt-quickstart-break-it.html, 1200x480 viewBox): clean run vs. --break-it.
-       Shows the screen reporting "Encounter saved" while the server rejects the save, and the read-back check that catches it. */ -}}
 <div class="oa-plate-breakit" id="oa-plate-breakit" data-brk-mode="broken">
   <div class="oa-article-plate__bar">
-    <span class="oa-mono-tag">Clean run vs. quickstart --break-it</span>
-    <div class="oa-plate-switches" role="tablist" aria-label="Toggle clean run versus --break-it fault injection">
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-brk-toggle="clean" data-brk-readout="PASS 1 · CLEAN RUN · EFFECT 2/2 · VERIFIED" data-brk-caption="Clean Run (VERIFIED): MockMed accepts the triage note and persists 1 encounter row. The read-back check confirms 1/1 matching record via an independent read-only endpoint and issues a shareable verified report.">Clean Run (VERIFIED)</button>
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-brk-toggle="broken" data-brk-readout="PASS 2 · --break-it · SCREEN 9/9 GREEN · EFFECT 0/2 · STOPPED" data-brk-caption="--break-it (STOPPED): The server rejects the save after the UI already displays 'Encounter saved' (9/9 screen checks pass). The read-back check finds 0 matching records, halts at Save Encounter (RECONCILIATION_REQUIRED), and refuses to retry.">--break-it (STOPPED)</button>
+    <span class="oa-mono-tag">Quickstart · Check the saved note</span>
+    <div class="oa-plate-switches" role="tablist" aria-label="Compare saved and missing notes">
+      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-brk-toggle="clean" data-brk-readout="REOPENED · NOTE MATCHES · VERIFIED" data-brk-caption="Verified. MockMed closed the form without an error. OpenAdapt reopened the encounter and found the note it typed.">Verified save</button>
+      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-brk-toggle="broken" data-brk-readout="REOPENED · NOTE MISSING · STOPPED" data-brk-caption="Stopped for review. MockMed showed “Encounter saved” but the reopened record lacked the note. Check the record before retrying.">Stopped run</button>
     </div>
   </div>
 
   <svg class="oa-article-plate__svg" id="oa-brk-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="brk-plate-title brk-plate-desc" xmlns="http://www.w3.org/2000/svg">
-    <title id="brk-plate-title">A clean verified save compared with a --break-it run where the server rejects the save</title>
-    <desc id="brk-plate-desc">Four steps, left to right: the recorded replay runs; the save is shown twice, as the screen reports it (top) and as the server stores it (bottom); a SQLite store where --break-it makes the server reject the save; and a read-back check that compares the stored record with the expected one and sends mismatches to a person.</desc>
+    <title id="brk-plate-title">A verified save compared with a missing note</title>
+    <desc id="brk-plate-desc">Both runs show a successful save. OpenAdapt reopens the encounter and stops for review if the note is missing.</desc>
 
     <defs>
       <radialGradient id="brk-aura" cx="55%" cy="46%" r="46%">
@@ -53,8 +51,8 @@
       {{- $maj := eq (mod $m 5) 0 }}
       <line x1="{{ $mx }}" y1="26" x2="{{ $mx }}" y2="{{ if $maj }}34{{ else }}30{{ end }}" stroke="var(--art-ink-faint)" stroke-width="{{ if $maj }}1{{ else }}0.6{{ end }}" opacity="{{ if $maj }}0.68{{ else }}0.36{{ end }}" />
     {{- end }}
-    <text x="44" y="20" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="7.6" letter-spacing="0.08em">MOCKMED SYNTHETIC BENCH · 0 MODEL CALLS · IDENTITY 5/5 · POSTCONDITION 9/9</text>
-    <text x="1156" y="20" text-anchor="end" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="7.6" font-weight="700" letter-spacing="0.08em" id="brk-svg-readout">PASS 2 · --break-it · SCREEN 9/9 GREEN · EFFECT 0/2 · STOPPED</text>
+    <text x="44" y="20" fill="var(--art-ink-faint)" font-family="var(--font-mono)" font-size="7.6" letter-spacing="0.08em">MOCKMED SYNTHETIC BENCH · 0 MODEL CALLS</text>
+    <text x="1156" y="20" text-anchor="end" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="7.6" font-weight="700" letter-spacing="0.08em" id="brk-svg-readout">REOPENED · NOTE MISSING · STOPPED</text>
 
     <!-- ======================================================================= -->
     <!-- PRECISION GRADUATED LABORATORY OPTICAL RAIL BED (y=368..406)            -->
@@ -121,7 +119,7 @@
         <polygon points="-76,-28 76,-28 88,28 -64,28" fill="var(--art-panel)" stroke="var(--art-brass)" stroke-width="1.4" stroke-dasharray="4 2" />
         <polygon points="-76,-28 76,-28 88,28 -64,28" fill="var(--art-emerald-glow)" />
         <text x="6" y="-4" text-anchor="middle" fill="var(--art-ink)" font-family="var(--font-mono)" font-size="8.2" font-weight="700">UI: "ENCOUNTER SAVED"</text>
-        <text x="6" y="13" text-anchor="middle" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="7.4" font-weight="600">SCREEN CHECKS: 9/9 PASS IN BOTH</text>
+        <text x="6" y="13" text-anchor="middle" fill="var(--art-brass)" font-family="var(--font-mono)" font-size="7.4" font-weight="600">FORM CLOSED · NO ERROR</text>
       </g>
     </g>
 
@@ -131,7 +129,7 @@
     <!-- Beam from Splitter Down to Persistence Axis (y=282) -->
     <path d="M 352 210 L 416 282 L 492 282" fill="none" stroke="var(--art-emerald)" stroke-width="2.4" stroke-dasharray="8 5" class="oa-svg-beam-flow" />
 
-    <!-- Station 2B (x=496): --break-it Fault-Injection Guillotine Shutter -->
+    <!-- Station 2B (x=496): Fault-Injection Guillotine Shutter -->
     <g transform="translate(496, 0)">
       <rect x="-14" y="352" width="28" height="20" rx="2" fill="var(--art-panel)" stroke="var(--art-coral)" stroke-width="1.3" />
       <line x1="0" y1="226" x2="0" y2="352" stroke="var(--art-rule)" stroke-width="1.4" />
@@ -141,7 +139,7 @@
         <line x1="-10" y1="-6" x2="10" y2="6" stroke="var(--art-coral)" stroke-width="1.6" />
         <line x1="-10" y1="6" x2="10" y2="-6" stroke="var(--art-coral)" stroke-width="1.6" />
       </g>
-      <text x="0" y="216" text-anchor="middle" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="7.5" font-weight="700" id="brk-lbl-valve">--break-it DROP</text>
+      <text x="0" y="216" text-anchor="middle" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="7.5" font-weight="700" id="brk-lbl-valve">NOTE DROPPED</text>
     </g>
 
     <!-- Post-Valve Write Segment into SQLite Vault (Active only in Clean Mode) -->
@@ -172,7 +170,7 @@
         <text x="0" y="287" text-anchor="middle" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="9" font-weight="700">0</text>
       </g>
 
-      <text x="0" y="232" text-anchor="middle" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="7.8" font-weight="700" id="brk-lbl-db">RECORD: 0 MATCHED (EXPECTED 1)</text>
+      <text x="0" y="232" text-anchor="middle" fill="var(--art-coral)" font-family="var(--font-mono)" font-size="7.8" font-weight="700" id="brk-lbl-db">REOPENED: NOTE MISSING</text>
     </g>
 
     <!-- ======================================================================= -->
@@ -219,7 +217,7 @@
       </g>
     </g>
 
-    <!-- Path B (Lower Right, y=248): --break-it Arrest Gate & Human Review Lantern (Active in Broken Mode) -->
+    <!-- Path B (Lower Right, y=248): Arrest Gate & Human Review Lantern (Active in Broken Mode) -->
     <g id="brk-verdict-broken" style="opacity: 1; transition: opacity 280ms ease;">
       <path d="M 868 128 C 918 168, 968 214, 1028 242" fill="none" stroke="var(--art-coral)" stroke-width="2.5" stroke-dasharray="6 4" class="oa-svg-dash-flow" />
       <g transform="translate(1068, 248)">
@@ -237,9 +235,9 @@
 
     <!-- Discreet Museum Frieze Engravings Along Base Margin -->
     <g font-family="var(--font-mono)" font-size="8.2" letter-spacing="0.08em">
-      <text x="44" y="462" fill="var(--art-ink-soft)" font-weight="600">I · COMMAND: uvx --python 3.12 openadapt@latest quickstart --break-it</text>
-      <text x="640" y="462" text-anchor="middle" fill="var(--art-emerald)" font-weight="600">II · SEPARATE GET /api/records BYPASSES UI BANNER</text>
-      <text x="1156" y="462" text-anchor="end" fill="var(--art-ink-soft)" font-weight="600">III · 0/72 FULL DB AUDIT</text>
+      <text x="44" y="462" fill="var(--art-ink-soft)" font-weight="600">I · COMMAND: uvx --python 3.12 openadapt@latest quickstart</text>
+      <text x="640" y="462" text-anchor="middle" fill="var(--art-emerald)" font-weight="600">II · REOPEN THE SAVED ENCOUNTER</text>
+      <text x="1156" y="462" text-anchor="end" fill="var(--art-ink-soft)" font-weight="600">III · COMPARE THE NOTE</text>
     </g>
 
     <!-- Corner Registration Crosshairs -->
@@ -251,9 +249,9 @@
     </g>
   </svg>
 
-  <div class="oa-observatory__placard">
-    <p class="oa-observatory__caption" id="oa-brk-caption">
-      --break-it (STOPPED): The server rejects the save after the UI already displays "Encounter saved" (9/9 screen checks pass). The read-back check finds 0 matching records, halts at Save Encounter (RECONCILIATION_REQUIRED), and refuses to retry.
+  <div class="oa-article-plate__placard" aria-live="polite">
+    <p class="oa-article-plate__caption" id="oa-brk-caption">
+      Stopped for review. MockMed showed “Encounter saved” but the reopened record lacked the note. Check the record before retrying.
     </p>
   </div>
 </div>
@@ -299,11 +297,11 @@
       if (dbSolid) dbSolid.style.opacity = isClean ? "1" : "0.08";
       if (dbEmpty) dbEmpty.style.opacity = isClean ? "0.08" : "1";
       if (lblValve) {
-        lblValve.textContent = isClean ? "SHUTTER OPEN" : "--break-it DROP";
+        lblValve.textContent = isClean ? "SHUTTER OPEN" : "NOTE DROPPED";
         lblValve.setAttribute("fill", isClean ? "var(--art-emerald)" : "var(--art-coral)");
       }
       if (lblDb) {
-        lblDb.textContent = isClean ? "RECORD: 1 SAVED ENCOUNTER" : "RECORD: 0 MATCHED (EXPECTED 1)";
+        lblDb.textContent = isClean ? "REOPENED: NOTE MATCHES" : "REOPENED: NOTE MISSING";
         lblDb.setAttribute("fill", isClean ? "var(--art-emerald)" : "var(--art-coral)");
       }
       if (verdictClean) verdictClean.style.opacity = isClean ? "1" : "0.22";

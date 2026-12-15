@@ -34,5 +34,5 @@ python3 -m unittest discover -s tests
 hugo --minify
 ```
 
-Every post ends with the same call to action from
+Every post gets one audience-specific call to action from
 `layouts/partials/post_cta.html`, so don't write one into the post.

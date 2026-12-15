@@ -30,6 +30,8 @@ To verify browser-only portals without wrecking the agent's workspace, we separa
 
 Because those ledger tabs keep independent views of both the EMR chart and the payer portal, the citation-forced critic can check the saved authorization in Payer A alongside the saved note in EMR Communications without clobbering the agent's cursor or session state. Across the 24 paired runs, the verifier executed 95 fresh reloads in the ledger tabs and needed only 17 critic calls, a 3x drop from the 51 critic calls used by single-tab reload. When the read-only tab showed a missing disposition or an unrecorded appeal deadline while steps remained, the verifier issued a short factual nudge (14 nudges total across the 24 runs) so the agent could finish the save before exiting.
 
+### Results {#results}
+
 | Verification setup on HealthAdminBench (24 paired runs) | Full task completion | Autonomous verified completion | Silent error rate | False escalations | Critic calls |
 |---|---|---|---|---|---|
 | Unwrapped baseline | 41.7% (10 of 24) | 41.7% (10 of 24) | 58.3% (14 of 24) | 0.0% (0 of 24) | 0 |

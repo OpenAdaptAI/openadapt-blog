@@ -36,8 +36,7 @@ If your robot already checks the saved values, keep it. If it doesn't, you can a
 | Model calls | Depend on the workflow | Recorded replay needs no model calls |
 | When the screen changes | [Healing Agent](https://www.uipath.com/pricing) can suggest repairs | Checks the target and stops if it can't identify it |
 | Checking the saved record | Your developers add checks | Checks the values in the app |
-
-| Price | Basic from $25 a month; Standard and Enterprise through sales (2026-10-16) | See the [comparison page](https://openadapt.ai/compare/uipath) |
+| Price | Basic from $25 a month; Standard and Enterprise through sales (2026-10-16) | $0 for unlimited local workflows under the MIT license. [Compare hosted and managed plans](https://openadapt.ai/pricing). |
 
 ## What UiPath already does for you
 

@@ -43,7 +43,7 @@ A front-desk clinic coordinator works in Chrome while an IT admin runs Windows a
 |---|---|---|---|
 | Chrome Co-Pilot | Single-operator browser portals | Fields stage inside the active Chrome tab; the user clicks Submit | Inside the local browser session with zero PHI egress |
 | OpenAdapt Desktop and phone | Local Windows, macOS, Linux, RDP, or Citrix | Desktop hold view or paired phone card with swipe and 5-second undo | Full run record stays on the controlled workstation |
-| OpenAdapt Cloud `/prepare` | Multi-office operations and shared queues | Stacked browser cards showing staged screenshots across sites | Non-PHI hosted browsers, or local host via BYOC connector |
+| OpenAdapt Cloud `/prepare` | Multi-office operations and shared queues | Stacked browser cards showing staged screenshots across sites | Hosted browsers for non-regulated test data, or your own host |
 | CLI and MCP (`openadapt wrap`, `openadapt agent serve`) | Headless agents (Claude Code, Codex, Cursor) | Terminal prompts with signed approval grants and structured stop states | Local machine or customer VPC; receipts carry zero record values |
 
 ### 1. Chrome Co-Pilot for active browser tabs
@@ -64,21 +64,27 @@ After a right swipe, a 5-second undo window gives you time to cancel before the 
 
 When one operations lead covers intake or vendor billing across several offices, walking over to each workstation doesn't scale. OpenAdapt Cloud provides a stacked sign-off queue at `/prepare`, which you can try with synthetic records in [the interactive `/prepare` demo](https://app.openadapt.ai/prepare?demo=1).
 
-Pending holds across your team stack in one list with the stop reason, such as two near-identical vendor names in an ERP dropdown (`0.52` vs `0.49`). Reviewers work through the stack one card at a time. Non-PHI web portals can run on hosted Linux browsers. For patient or member records, run `openadapt connect --token <token>` on your own Windows, Linux, or VPC host so credentials and PHI stay inside your network while signed Ed25519 receipts sync to the workspace.
+Pending holds across your team stack in one list with the stop reason, such as two near-identical vendor names in an ERP dropdown (`0.52` vs `0.49`). Reviewers work through the stack one card at a time. For non-regulated test data, Cloud Self-Serve includes 100 free hosted runs per month, then $0.05 per run. [Compare plans](https://openadapt.ai/pricing).
+
+A hosted run counts toward your allowance when it reaches a recorded result, including a stop for review. Failed runs and requests refused before execution do not count.
+
+For patient or member records, run `openadapt connect --token <token>` on your own Windows, Linux, or VPC host so credentials and PHI stay inside your network while signed Ed25519 receipts sync to the workspace.
 
 ### 4. CLI and MCP for developer-run agents
 
-Engineering teams running Claude Code, Codex, Cursor, or custom Python agents can't click through every test run. They also can't let an agent retry failed writes blindly. Two commands cover both cases:
+Engineering teams running Claude Code, Codex, Cursor, or custom Python agents can't click through every test run. They also can't let an agent retry failed writes blindly. On Flow 4.2.0, prepare a [JSON task](https://github.com/OpenAdaptAI/OpenAdapt/blob/openadapt-flow-v4.2.0/packages/flow/docs/WRAP.md) with a `note` input and a test account. The agent must use the supplied MCP tools. Attend the first run because it can save a record.
 
 ```bash
 # Expose approved compiled workflows as MCP tools for Claude Code
-claude mcp add openadapt -- uvx --python 3.12 openadapt agent serve
+claude mcp add openadapt -- uvx --python 3.12 openadapt agent serve --allow-run
 
 # Wrap an existing script or browser agent at the write boundary
-openadapt wrap --task task.yaml --cdp-url <url> -- python agent.py
+openadapt wrap --task task.json --param note="Synthetic follow-up" --person "Your Name" -- python agent.py
 ```
 
-With `openadapt agent serve`, your assistant picks the input values and calls an approved compiled program by name. The program enters the fields with zero model calls, checks identity before typing, then verifies the saved state and returns a structured status. On a stop, the tool call won't report success and doesn't retry on its own. Operators can also sign a cryptographic grant letting a named agent approve specific low-risk saves while keeping high-impact writes behind human review.
+See [the wrapper setup](/posts/openadapt-kernel/#wrap-an-existing-browser-agent) for installation and browser options.
+
+With `openadapt agent serve --allow-run`, your assistant picks the input values and calls an approved compiled program by name. The program enters the fields with zero model calls, checks identity before typing, then verifies the saved state and returns a structured status. On a stop, the tool call won't report success and doesn't retry on its own. Operators can also sign a cryptographic grant letting a named agent approve specific low-risk saves while keeping high-impact writes behind human review.
 
 ## Pick the surface where staff already work
 

@@ -4,13 +4,14 @@
   <div class="oa-footer-row">
     <span>&copy; {{ now.Year }} <a href="{{ "" | relLangURL }}">{{ site.Title }}</a></span>
     <nav aria-label="Footer">
+      <a href="/index.xml" type="application/rss+xml">RSS</a>
       {{- range site.Menus.main }}
       {{- if hasPrefix .URL "https://" }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
       {{- end }}
     </nav>
   </div>
   <div class="oa-footer-row">
-    <p>{{ site.Params.homeInfoParams.Title }}</p>
+    <p>Engineering &amp; research from the OpenAdapt team</p>
     {{ partial "social_icons.html" (dict) }}
   </div>
 </footer>

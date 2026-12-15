@@ -57,7 +57,7 @@ googleAnalytics = "G-CJ01Y19XJN"
 
 [params]
   # SEO
-  description = "The computer-use agent harness for regulated work. OpenAdapt masks private fields, enforces approval rules and checks the saved record in the app."
+  description = "We test computer-use agents on real applications and publish what went wrong."
   env = "production"
   # Google Analytics loads only on these hostnames (an allowlist), never under
   # automation, and not with Do-Not-Track. See
@@ -92,8 +92,8 @@ googleAnalytics = "G-CJ01Y19XJN"
     safari_pinned_tab = "/safari-pinned-tab.svg"
 
   [params.homeInfoParams]
-    Title = "The computer-use agent harness for regulated work."
-    Content = "OpenAdapt masks private fields, enforces approval rules and checks the saved record in the app."
+    Title = "What happens after an agent clicks Save?"
+    Content = "We test computer-use agents on real applications and publish what went wrong."
 
   [[params.socialIcons]]
     name = "github"

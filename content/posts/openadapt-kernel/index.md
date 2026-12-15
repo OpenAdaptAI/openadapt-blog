@@ -52,9 +52,9 @@ We regraded every episode with the arm labels removed. A run counts as a silent 
 
 Write checks have a clear limit. If an agent breaks a read-only browsing scope rule or skips a required `ask_the_user` turn without leaving a dirty form or an unverified write behind, a write-boundary check doesn't have anything to catch unless that rule is registered as a capability token in `ledger.py`.
 
-## Wrap an existing browser agent in two commands
+## Try the standalone kernel
 
-You don't need to rewrite your agent to add these checks. Install `openadapt-kernel` when you want the standalone CLI, receipt signer, or JSON-RPC stdio server:
+Use a fresh directory for the test keys. The standalone kernel needs a pack and dossier for your test portal. Replace the example URL and selector with yours.
 
 ```bash
 pip install openadapt-kernel
@@ -70,11 +70,41 @@ openadapt-kernel run \
 openadapt-kernel verify-receipt --receipt receipt.json --pub pub.pem
 ```
 
-If you're already running a Playwright script or Python agent over Chrome DevTools Protocol, wrap it with `openadapt wrap`:
+## Wrap an existing browser agent
+
+For Flow 4.2.0, use a [JSON task file](https://github.com/OpenAdaptAI/OpenAdapt/blob/openadapt-flow-v4.2.0/packages/flow/docs/WRAP.md). Set up a test account and define the inputs, expected change, record check and test values (`canary_params`) in `task.json`. This example assumes a `note` input and a Chrome DevTools WebSocket address in `CDP_URL`. Omit `--cdp-url "$CDP_URL"` to use a local browser.
 
 ```bash
-pip install openadapt
-openadapt wrap --cdp-url "$CDP_URL" -- python my_agent.py
+python -m pip install openadapt==1.28.0 openadapt-flow==4.2.0
+python -m playwright install chromium
+openadapt wrap --task task.json --param note="Synthetic follow-up" \
+  --person "Your Name" --cdp-url "$CDP_URL" -- python my_agent.py
 ```
+
+Your script reads `OPENADAPT_TASK` and drives the browser through `OPENADAPT_MCP_URL` with `OPENADAPT_MCP_TOKEN` as its bearer token. OpenAdapt can check only the actions it handles. Stay at the terminal to review the steps and attend the test run, which can save a record. The [newer wrapper on main](https://github.com/OpenAdaptAI/OpenAdapt/pull/2988) adds `--url`, YAML tasks and pinning. Check `openadapt wrap --help` before using those options.
+
+## Check a Python function
+
+For a smaller test, this [Python wrapper](https://github.com/OpenAdaptAI/OpenAdapt/blob/570d10d22/README.md#L35-L70) reopens a temporary file after a save. Run `openadapt trust init` first if you need a signed receipt. Without a signing key, the SDK records a digest alone.
+
+```python
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import openadapt
+
+def save(path, note):
+    path.write_text(note, encoding="utf-8")
+
+def check(result, path, note):
+    return path.read_text(encoding="utf-8") == note
+
+checked_save = openadapt.wrap(save, check=check)
+with TemporaryDirectory() as folder:
+    checked_save(Path(folder) / "sample.txt", "Follow-up scheduled")
+    receipt = checked_save.last_receipt
+    print(receipt["outcome"], receipt["checked_how"], receipt["signed"])
+```
+
+Look for `confirmed` and `caller_check`. The check covers the file contents. A signature tells you who signed the receipt and whether it changed.
 
 The kernel source and test suite are in [`packages/kernel/`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/kernel), and the sanitized `ST-WebAgentBench` episode traces are in [`benchmarks/public-runs/`](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/benchmarks/public-runs).

@@ -91,7 +91,7 @@ uvx --python 3.12 openadapt@latest quickstart
 
 `uvx` downloads Python 3.12 if you don't already have it. The quickstart runs a local workflow on sample data. You can see which fields OpenAdapt masks, how it checks the saved record and what it includes in the signed receipt.
 
-To see the check catch a bad save, run `uvx --python 3.12 openadapt@latest quickstart --break-it` ([what it shows](/posts/openadapt-quickstart-break-it/)). To record a task in your own web app, follow the [first-workflow guide](https://docs.openadapt.ai/get-started/first-workflow/). If you're comparing RPA suites, read the posts on [UiPath](/posts/openadapt-vs-uipath/) and [Power Automate](/posts/openadapt-vs-power-automate/).
+To see the check catch a missing note, [install uv](https://docs.astral.sh/uv/getting-started/installation/) and run `uvx --python 3.12 openadapt@latest quickstart` ([what it shows](/posts/openadapt-quickstart-break-it/)). To record a task in your own web app, follow the [first-workflow guide](https://docs.openadapt.ai/tutorials/first-workflow/). If you're comparing RPA suites, read the posts on [UiPath](/posts/openadapt-vs-uipath/) and [Power Automate](/posts/openadapt-vs-power-automate/).
 
 ## FAQ
 
