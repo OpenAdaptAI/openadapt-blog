@@ -1,53 +1,8 @@
 <section id="oa-featured" aria-labelledby="oa-featured-heading">
-  <h2 id="oa-featured-heading">Selected findings</h2>
-  <div class="oa-features">
-    {{- $cards := slice
-      (dict "slug" "healthadminbench-multi-tab-verification" "anchor" "#results" "label" "HealthAdminBench"
-        "title" "Can a second tab prevent unnecessary reviews?" "unit" "False stops"
-        "values" (slice (slice "Same tab" 5) (slice "Second tab" 1)) "n" 24
-        "note" "The second tab cut false stops. The agent still made 10 silent errors in 24 runs.")
-      (dict "slug" "openadapt-kernel" "anchor" "#what-our-st-webagentbench-run-showed" "label" "OpenAdapt Kernel"
-        "title" "When did browser checks make no difference?" "unit" "Silent errors"
-        "values" (slice (slice "Agent alone" 10) (slice "With Kernel" 10)) "n" 44
-        "note" "We rescored both groups with the same rule for requests for permission. The error counts matched.")
-      (dict "slug" "compiling-clicks-into-checked-api-calls" "anchor" "#three-ways-to-enter-the-same-openemr-referral" "label" "OpenEMR"
-        "title" "Can 29 clicks become one API call?" "unit" "Median referral time"
-        "values" (slice (slice "Agent" 36.5) (slice "GUI replay" 22.5) (slice "API replay" 3.3))
-        "note" "We timed the agent and compiled replays in separate local tests using synthetic referrals.")
-    }}
-    {{- range $cards }}
-    {{- $page := site.GetPage (printf "/posts/%s" .slug) }}
-    {{- $n := .n }}
-    <article class="oa-card">
-      <div class="oa-byline">
-        <span class="oa-pill">{{ .label }}</span>
-        <span>{{ $page.ReadingTime }} min read</span>
-      </div>
-      <h3><a href="{{ $page.RelPermalink }}{{ .anchor }}">{{ .title }}</a></h3>
-      <div class="oa-mini">
-        <span class="oa-mono-tag">{{ .unit }}</span>
-        {{- range .values }}
-        {{- $value := index . 1 }}
-        <div class="oa-mini-row">
-          <span>{{ index . 0 }}</span>
-          {{- if $n }}
-          <span class="oa-ticks" aria-hidden="true">
-            {{- range seq $n }}<i{{ if le . $value }} class="filled"{{ end }}></i>{{ end }}
-          </span>
-          <strong>{{ $value }}/{{ $n }}</strong>
-          {{- else }}
-          <span class="oa-bar" aria-hidden="true"><i style="width: {{ mul 100 (div $value 36.5) }}%"></i></span>
-          <strong>{{ $value }}s</strong>
-          {{- end }}
-        </div>
-        {{- end }}
-      </div>
-      <p>{{ .note }}</p>
-      <div class="oa-byline">
-        <time datetime="{{ $page.Date.Format "2006-01-02" }}">{{ $page.Date.Format "Jan 2, 2006" }}</time>
-        <span class="oa-more" aria-hidden="true">→</span>
-      </div>
-    </article>
-    {{- end }}
-  </div>
+  <h2 id="oa-featured-heading">More findings</h2>
+  <ul>
+    <li><a href="/posts/healthadminbench-multi-tab-verification/#results">Unnecessary reviews on HealthAdminBench affected 5/24 runs with an active-tab check and 1/24 in a separate second-tab test.</a></li>
+    <li><a href="/posts/compiling-clicks-into-checked-api-calls/">The same OpenEMR referral workflow took 22.5 seconds through the browser and 3.3 seconds through the API.</a></li>
+    <li><a href="/posts/the-500th-run/">Gemini used 219 model calls in 36 runs. Replay used 10.</a></li>
+  </ul>
 </section>

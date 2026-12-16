@@ -1,7 +1,7 @@
 ---
 title: "OpenAdapt vs. Power Automate: which for screen-only entry?"
 date: 2026-08-26
-lastmod: 2026-11-27
+lastmod: 2026-12-16
 draft: false
 hiddenInHomeList: true
 canonicalURL: "https://openadapt.ai/compare/power-automate"
@@ -54,7 +54,9 @@ A desktop flow can fill out the EMR form. Decide how you'll check the result. Ou
 
 ## What OpenAdapt adds at that step
 
-OpenAdapt checks the patient before typing. It masks private fields and waits for approval when your rules require it. Once the form closes, it looks for errors and compares the saved values with the approved referral. If staff would reopen the chart, OpenAdapt can do that too.
+Configure and test [local masking](https://docs.openadapt.ai/security/data-handling/) with synthetic records first. Cloud Self-Serve supports non-regulated test data only. For regulated work, arrange a reviewed local or VPC deployment.
+
+OpenAdapt checks the patient before typing. It waits for approval when your rules require it. Once the form closes, it looks for errors and compares the saved values with the approved referral. If staff would reopen the chart, OpenAdapt can do that too.
 
 ## The same referral, step by step
 

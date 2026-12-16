@@ -1,6 +1,6 @@
 .oa-newsletter,
 .oa-cta {
-    background: var(--glass);
+    background: var(--surface-raised);
     border: 1px solid var(--hairline);
     border-radius: var(--radius);
     padding: clamp(1.25rem, 3vw, 2.25rem);
@@ -36,9 +36,7 @@
 
 .oa-cta { margin: 2.75rem 0 1.25rem; }
 .oa-cta__text { margin-bottom: 1.25rem; }
-.oa-cta__seal { flex: 0 0 24%; }
 
 @media (max-width: 48rem) {
     .oa-newsletter { flex-direction: column; align-items: start; }
-    .oa-cta__seal { display: none; }
 }

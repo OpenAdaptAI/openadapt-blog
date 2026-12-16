@@ -3,19 +3,19 @@
 > We test computer-use agents on real applications and publish what went wrong.
 
 ## Studies and engineering notes
-- [Testing browser automation on 60 tasks across four app upgrades](https://blog.openadapt.ai/posts/sixty-web-app-upgrades/): Across 60 real upstream upgrades of Gitea, Vikunja, Memos, and Mealie, OpenAdapt verified 42 of 60 tasks (with 18 stopped) compared against static Playwright scripts and unwrapped agents; OpenAdapt's silent-error rate was not independently measured in this run.
-- [Checking clinical saves in a second tab on HealthAdminBench](https://blog.openadapt.ai/posts/healthadminbench-multi-tab-verification/): On Stanford HealthAdminBench, opening an independent read-only second browser tab cut false escalations from 20.8% to 4.2% and raised full verified task completion to 50.0%.
-- [What can an agent check before it clicks Save?](https://blog.openadapt.ai/posts/openadapt-kernel/): What the browser can check about the selected record and the user’s permission before an agent submits a change.
+- [What can an agent check before it clicks Save?](https://blog.openadapt.ai/posts/openadapt-kernel/): In the corrected GPT-5.4 study, the agent made 10 silent errors in 44 tasks with browser checks and 10 without. OpenAdapt Kernel increased token use by 39%.
+- [What broke when we upgraded four web apps?](https://blog.openadapt.ai/posts/sixty-web-app-upgrades/): December 15, 2026 correction. A separate benchmark script imported no OpenAdapt code. Its REST query found the expected record in 42 of 60 tasks across four upgrades and the script stopped 18. Silent errors were not independently measured. We withdrew the comparison.
+- [Checking clinical saves in a second tab on HealthAdminBench](https://blog.openadapt.ai/posts/healthadminbench-multi-tab-verification/): Two models ran 12 tasks apiece. Active-tab and second-tab experiments had separate baselines of 17/24 and 14/24 silent errors. Unnecessary reviews affected 5/24 and 1/24 runs respectively. With the second tab, full completion was 12/24, autonomous completion was 11/24 and silent errors affected 10/24 runs.
 - [How agents checked clinical records in OpenEMR and Medplum](https://blog.openadapt.ai/posts/silent-wrong-action/): A comparison of agent reports and saved records in two test systems with injected faults.
-- [Replacing 29 OpenEMR clicks with one API call](https://blog.openadapt.ai/posts/compiling-clicks-into-checked-api-calls/): A local timing study comparing a computer-use agent, recorded steps and a single request.
-- [What happens to agent cost and rate limits at 500 runs](https://blog.openadapt.ai/posts/the-500th-run/): How many model calls each approach used and how long the runs took.
-- [Reviewing uncertain agent writes from browser, desktop, or phone](https://blog.openadapt.ai/posts/human-sign-off-surfaces/): Where reviewers can inspect proposed changes and approve or reject them.
+- [OpenEMR referral timing](https://blog.openadapt.ai/posts/compiling-clicks-into-checked-api-calls/): Median time on the same bundle was 22.5 seconds for 29 browser actions and 3.3 seconds through the API. Both included sign-in and a REST check. Approval and durable recovery were off.
+- [How many model calls would 500 runs take?](https://blog.openadapt.ai/posts/the-500th-run/): December 15, 2026 correction. Gemini used 219 calls across 36 runs and replay used 10. Replay silent errors were not independently measured. The 500-run costs are estimates.
+- [When an agent stops, should you approve it or check the record?](https://blog.openadapt.ai/posts/human-sign-off-surfaces/): Prepare receives masked proposals from configured workflows. Approval gives permission to submit. Check the saved record before retrying.
 - [Testing runtime guards on AgentDojo, OS-Harm, and unseen desktops](https://blog.openadapt.ai/posts/agentdojo-and-os-harm/): How the runtime handled prompt injection and harmful desktop actions.
 - [Testing our write verifier on four unfamiliar apps](https://blog.openadapt.ai/posts/unfamiliar-apps-first-contact/): Which errors OpenAdapt caught and which correct entries it stopped in InvenTree, Snipe-IT, Kimai and OpenMRS.
 - [The write audit: count the saves your automation didn't check](https://blog.openadapt.ai/posts/the-write-audit/): How to sort automation runs into correct saves, silent bad saves, unnecessary stops, and safe stops, and how to audit your own saves against the record in a week.
 - [Two apps, one checked fact: how OpenAdapt hands work between systems](https://blog.openadapt.ai/posts/record-each-surface-then-compose/): Why multi-app workflows should record each application separately and start the second app only from a fact confirmed in the first system's record.
 - [OpenEMR field test: compiled replay 19/20 at $0, agent 10/10 at $0.55](https://blog.openadapt.ai/posts/openemr-benchmark/): The time and model fees for entering notes in the OpenEMR demo.
-- [Run a local test of the saved record check](https://blog.openadapt.ai/posts/openadapt-quickstart-break-it/): Compare receipts from two runs on sample clinic data.
+- [The app says it saved the note. Where did it go?](https://blog.openadapt.ai/posts/openadapt-quickstart-break-it/): Compare receipts from two runs on sample clinic data.
 
 ## Tool comparisons
 - [API, script, or recorded workflow: how to choose](https://blog.openadapt.ai/posts/openadapt-vs-api/): How to handle a step the vendor’s API doesn’t cover.
@@ -31,8 +31,8 @@
 ## Project
 - [OpenAdapt](https://openadapt.ai): Product overview and downloads
 - [About the blog](https://blog.openadapt.ai/about/): How OpenAdapt checks a save and what we publish
-- [OpenAdapt on GitHub](https://github.com/OpenAdaptAI/OpenAdapt): Source code for the agent harness
+- [OpenAdapt on GitHub](https://github.com/OpenAdaptAI/OpenAdapt): Source code for OpenAdapt
 - [OpenAdapt Cloud](https://app.openadapt.ai): Team approvals and receipts
 - [Documentation](https://docs.openadapt.ai): Installation, quick start, and CLI reference
-- [Kernel source](https://github.com/OpenAdaptAI/openadapt-kernel): MIT-licensed transaction and write-verification kernel
-- [Flow source](https://github.com/OpenAdaptAI/openadapt-flow): MIT-licensed recording, compilation, and replay engine
+- [Kernel source](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/kernel): MIT-licensed transaction and write-verification kernel
+- [Flow source](https://github.com/OpenAdaptAI/OpenAdapt/tree/main/packages/flow): MIT-licensed recording, compilation, and replay engine

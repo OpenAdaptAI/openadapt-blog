@@ -1,6 +1,7 @@
 ---
 title: "About the OpenAdapt Blog"
 description: "How the OpenAdapt team tests computer-use agents, publishes evidence and corrects results."
+lastmod: 2026-12-16
 hideMeta: true
 showToc: false
 disableShare: true
@@ -10,22 +11,22 @@ build:
 
 ## What happens when an agent saves a record?
 
-OpenAdapt masks private fields on your computer before the model sees the screen. If your rules require approval, OpenAdapt pauses before the agent submits the change. A reviewer can check the proposed values and decide whether to proceed.
+We test computer-use agents on real applications. We check that the form closed, the app showed no error and the expected values appeared on the right record. When staff would reopen the record, we test that too. In [HealthAdminBench](/posts/healthadminbench-multi-tab-verification/), a fresh view of one saved field still showed an empty placeholder.
 
-After the save, OpenAdapt checks that the form closed, the app shows no error and the saved values match the approved change. It can reopen the record when that's how your team checks the work. If it can't confirm the change, it stops for review.
+Before working with private records, configure and test [local masking](https://docs.openadapt.ai/security/data-handling/) with synthetic data. Check the files and images that a model or reviewer can see. Cloud Self-Serve supports non-regulated test data only. For regulated work, arrange a reviewed local or VPC deployment.
 
-## What we publish
-
-We write about how we test computer-use agents and where they make mistakes. In [our HealthAdminBench study](/posts/healthadminbench-multi-tab-verification/), we compared two ways to check a clinical record. Opening a second tab let us check the saved values without interrupting the agent's work.
+Configure the workflow to send masked proposals to [Prepare](https://docs.openadapt.ai/cloud/prepare-queue/). Signing a decision requires a configured key. Approval grants permission to submit. Reopen the record in the target app to confirm the save before retrying.
 
 ## Evidence and corrections
 
-The OpenAdapt team chooses tasks we can repeat and score independently. We use released applications for upgrade tests and label demonstrations such as [MockMed](/posts/openadapt-quickstart-break-it/) that use synthetic records. A demonstration shows how a check works. It cannot tell you how often your team will need to intervene.
+We compare the saved record with the intended change. We call a false report of success a silent error. We count stops separately. Our [local demonstration](/posts/openadapt-quickstart-break-it/) uses synthetic clinic records to show how a check works. It can't predict how often your staff will need to intervene.
 
-We compare the saved record with the intended change. We count a claim of success that fails the check as a silent error. We report stops separately so readers can see how much work went to a person. Studies explain the scoring rules and link to the data or scripts where available. You can [recompute the upgrade results](/posts/sixty-web-app-upgrades/#reproduce-the-benchmark-or-break-a-local-save-yourself) from the published runs.
+**December 16, 2026.** We separated the [HealthAdminBench baselines](/posts/healthadminbench-multi-tab-verification/#results) and distinguished full completion from completion without review. We also corrected the [OpenEMR timing comparison](/posts/compiling-clicks-into-checked-api-calls/) to cover two paths through the same workflow. A separate study timed the agent.
 
-When scoring changes a conclusion, we explain what changed in the article and date the correction here.
+**December 15, 2026.** We withdrew the [four-app upgrade comparison](/posts/sixty-web-app-upgrades/). The benchmark script imported no OpenAdapt code and used its own confirmation query to score the 60 tasks. Silent errors were not independently measured.
 
-**December 12, 2026.** We withdrew the [Kernel comparison](/posts/openadapt-kernel/#what-our-st-webagentbench-run-showed) because we had counted requests for permission differently between groups. With the same rule for both groups, each had 10 silent errors in 44 tasks.
+**December 15, 2026.** We corrected the [Gemini replay experiment](/posts/the-500th-run/). Its replay check also scored its own work. We withdrew the silent-error claim and couldn't locate the original script.
+
+**December 12, 2026.** We withdrew the [Kernel comparison](/posts/openadapt-kernel/#what-our-st-webagentbench-run-showed) because we had scored permission requests differently between groups. Rescoring both groups under the same rule gave 10 silent errors in 44 tasks with browser checks and 10 without.
 
 [Browse the archive](/archive/) or [subscribe by RSS](/index.xml). To try OpenAdapt on your own computer, [download the app](https://openadapt.ai/download) or follow the [documentation](https://docs.openadapt.ai).

@@ -1,7 +1,7 @@
 ---
 title: "OpenAdapt vs. AutoHotkey: when to switch from a macro"
 date: 2026-08-26
-lastmod: 2026-11-27
+lastmod: 2026-12-16
 draft: false
 hiddenInHomeList: true
 canonicalURL: "https://openadapt.ai/compare/autohotkey"
@@ -44,7 +44,9 @@ A macro you run and watch yourself doesn't need any of that. When the wrong wind
 
 ## What OpenAdapt adds once the macro is shared
 
-OpenAdapt checks that the right record is open before typing. It masks private fields, waits for any required approval and checks the saved values on screen. If it can't confirm the change, it stops for review. The receipt tells you which check ran. The [limits page](https://github.com/OpenAdaptAI/openadapt-flow/blob/main/docs/LIMITS.md) describes what each check covers.
+Configure and test [local masking](https://docs.openadapt.ai/security/data-handling/) with synthetic records first. Cloud Self-Serve supports non-regulated test data only. For regulated work, arrange a reviewed local or VPC deployment.
+
+OpenAdapt checks that the right record is open before typing. It waits for any required approval and checks the saved values on screen. If it can't confirm the change, it stops for review. The receipt tells you which check ran. The [limits page](https://github.com/OpenAdaptAI/openadapt-flow/blob/main/docs/LIMITS.md) describes what each check covers.
 
 Count review time when you decide whether to share the macro. Suppose you process 40 entries a day and the macro cuts each entry from 3 minutes to 1. That's 80 minutes saved. If you spend 30 minutes checking the batch, you've saved 50 minutes before maintenance. Time a batch yourself to see whether it's worth changing tools.
 

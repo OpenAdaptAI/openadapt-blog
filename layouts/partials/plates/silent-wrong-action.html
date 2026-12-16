@@ -1,10 +1,10 @@
 {{- /* Interactive article plate (1200x480): what the clinical screen showed (top) vs. what the patient_data, transactions, and billing tables stored (bottom), across 3 verification modes. */ -}}
 <div class="oa-article-plate__bar">
   <span class="oa-mono-tag">What the screen showed vs. what the database stored</span>
-  <div class="oa-plate-switches" role="tablist" aria-label="Select post-save verification channel">
-    <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-swa-mode="screen">Screen self-report</button>
-    <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-swa-mode="single">Single-row read</button>
-    <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-swa-mode="audit">Cross-table SQL audit</button>
+  <div class="oa-plate-switches" role="group" aria-label="Select post-save verification channel">
+    <button type="button" class="oa-plate-btn" aria-pressed="false" data-swa-mode="screen">Screen self-report</button>
+    <button type="button" class="oa-plate-btn" aria-pressed="false" data-swa-mode="single">Single-row read</button>
+    <button type="button" class="oa-plate-btn is-active" aria-pressed="true" data-swa-mode="audit">Cross-table SQL audit</button>
   </div>
 </div>
 
@@ -481,7 +481,7 @@
     btns.forEach(function (b) {
       var active = b.getAttribute("data-swa-mode") === key;
       b.classList.toggle("is-active", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
+      b.setAttribute("aria-pressed", active ? "true" : "false");
     });
     if (kicker) {
       kicker.textContent = m.kicker;

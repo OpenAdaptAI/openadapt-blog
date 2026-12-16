@@ -19,8 +19,8 @@
   </g>
   <g font-family="Avenir Next, sans-serif" fill="#edf2fa" font-weight="600">
     <text x="195" y="136" font-size="52">OpenAdapt <tspan fill="#79adff">Blog</tspan></text>
-    <text x="86" y="297" font-size="78">The computer-use agent</text>
-    <text x="86" y="391" font-size="78">harness <tspan fill="#79adff">for regulated work.</tspan></text>
+    <text x="86" y="297" font-size="78">What happens after</text>
+    <text x="86" y="391" font-size="78">an agent <tspan fill="#79adff">clicks Save?</tspan></text>
   </g>
   <path d="M90 479H1110" stroke="#31415b" stroke-width="2"/>
   <text x="90" y="546" font-family="Menlo, monospace" font-size="30" fill="#9fb0c9">blog.openadapt.ai</text>

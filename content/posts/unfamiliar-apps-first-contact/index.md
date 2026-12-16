@@ -16,6 +16,8 @@ To find out what our verifier actually catches on software it hasn't met, we ran
 
 Every aggregate count and file hash from this study is published on [our proof ledger](https://openadapt.ai/proof). We're sharing the full breakdown here, including the delayed fault that slipped past the check and the noisy timestamp columns that tripped way too many false stops on clean writes.
 
+{{< study-figure >}}
+
 ## Freezing the engine and generating data packs in 10 to 17 minutes
 
 Our generality rule forbids naming a target application inside runtime code. Everything the verifier knows about an app's schema and expected write effects has to live in a declarative data pack generated from machine-readable specs and database probes.

@@ -18,6 +18,8 @@ We wanted to see what happens when the clinical database disagrees with that scr
 
 That gap shows up whenever an agent grades its own writes from the user interface. Browser screens are built to reassure a human clerk that a click went through, even when a proxy drops a field or a session race attaches the note to a neighbor's chart.
 
+{{< study-figure >}}
+
 ## What frontier agents reported on OpenEMR and Medplum
 
 In the OpenEMR referral study, `Claude Sonnet 5.5` drove the real web interface with computer use. We didn't alter the browser or feed fake screenshots. We injected faults in the test database across six categories, five items each, alongside five clean referrals: a blanked field, an altered value, a duplicate patient chart, a write that never persisted, a deleted neighbor chart, and an edited neighbor chart.

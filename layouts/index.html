@@ -1,40 +1,26 @@
 {{- define "main" }}
-<section class="oa-hero" aria-labelledby="oa-title">
-  <div>
-    <p class="oa-kicker">Engineering &amp; research</p>
-    {{- with site.Params.homeInfoParams }}
-    <h1 id="oa-title">{{ .Title | replaceRE " (clicks Save.+)$" " <span>$1</span>" | safeHTML }}</h1>
-    <p class="oa-lede">{{ .Content }}</p>
-    {{- end }}
-    <div class="oa-actions">
-      <a class="oa-btn-primary" href="#oa-index">Browse posts <span aria-hidden="true">↓</span></a>
-      <a class="oa-btn-ghost" href="#oa-quickstart">Run the local demo</a>
-    </div>
-  </div>
-  {{- with site.GetPage "/posts/sixty-web-app-upgrades" }}
-    {{- partial "featured-study.html" . }}
+<div class="oa-publication">
+<header class="oa-hero">
+  {{- with site.Params.homeInfoParams }}
+  <h1 id="oa-title">{{ .Title }}</h1>
+  <p class="oa-lede">{{ .Content }}</p>
   {{- end }}
-</section>
-
-<section class="oa-quickstart" id="oa-quickstart" aria-labelledby="oa-demo-heading">
-  <div>
-    <h2 id="oa-demo-heading">Run the local demo</h2>
-    <p>Uses sample clinic records. No account or API key required.</p>
-  </div>
-  <div>
+  <div class="oa-quickstart" id="oa-quickstart">
     <div class="oa-command">
       <code>uvx --python 3.12 openadapt@latest quickstart</code>
       <button type="button" aria-live="polite" hidden>Copy</button>
     </div>
-    <div class="oa-demo-links">
-      <a href="https://docs.astral.sh/uv/getting-started/installation/">Install uv ↗</a>
-      <a href="/posts/openadapt-quickstart-break-it/">Walkthrough</a>
-      <a href="https://docs.openadapt.ai/tutorials/quickstart/">Quickstart docs ↗</a>
-    </div>
+    <a href="/posts/openadapt-quickstart-break-it/">Demo walkthrough</a>
+    <a href="#oa-index">All posts ↓</a>
   </div>
-</section>
+</header>
 
-{{- partial "selected-findings.html" . }}
+<div class="oa-highlights">
+  {{- with site.GetPage "/posts/openadapt-kernel" }}
+    {{- partial "featured-study.html" . }}
+  {{- end }}
+  {{- partial "selected-findings.html" . }}
+</div>
 
 {{- $posts := where site.RegularPages "Type" "in" site.Params.mainSections }}
 {{- $comparisons := where $posts "Params.hiddeninhomelist" true }}
@@ -54,34 +40,22 @@
   </div>
   {{- range $posts }}
     {{- $cat := "engineering" }}
-    {{- $label := "Engineering" }}
     {{- if .Params.hiddenInHomeList }}
       {{- $cat = "comparisons" }}
-      {{- $label = "Comparison" }}
     {{- else if in .Params.tags "benchmark" }}
       {{- $cat = "studies" }}
-      {{- $label = "Benchmark" }}
     {{- else if in .Params.tags "quickstart" }}
       {{- $cat = "tutorials" }}
-      {{- $label = "Tutorial" }}
     {{- end }}
-    <article class="oa-index-row" data-category="{{ $cat }}">
-      <div class="oa-index-meta">
-        <span>{{ $label }}</span>
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
-        <span>{{ .ReadingTime }} min read</span>
-      </div>
+    <article class="oa-index-row" data-category="{{ $cat }}" data-tags="{{ delimit .Params.tags " " }}">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
       <div>
         <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
         <p>{{ .Description }}</p>
-        <div class="oa-tags">
-          {{- range .GetTerms "tags" }}
-          <a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>
-          {{- end }}
-        </div>
       </div>
     </article>
   {{- end }}
   <p id="oa-index-empty" role="status" hidden>No matching posts. Try another search or filter.</p>
 </section>
+</div>
 {{- end }}

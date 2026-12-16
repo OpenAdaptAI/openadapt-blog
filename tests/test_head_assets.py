@@ -39,7 +39,7 @@ X_HOSTS = {"x.com", "www.x.com", "twitter.com", "www.twitter.com"}
 
 
 class AnchorParser(HTMLParser):
-    """Collect the attributes of every <a> on a page."""
+    """Collect links, labels and study evidence from the minified site."""
 
     def __init__(self) -> None:
         super().__init__()
@@ -47,20 +47,45 @@ class AnchorParser(HTMLParser):
         self.nav_links: dict[str, set[str]] = {}
         self.nav = ""
         self.theme = None
+        self.archive_tags: list[str] = []
+        self.gauges: list[float] = []
+        self.parts: list[str] = []
+        self.classes: set[str] = set()
+        self.in_main = False
+        self.article_body = ""
+
+    def handle_data(self, data: str) -> None:
+        if self.in_main:
+            self.parts.append(data)
+        elif '"articleBody"' in data:
+            self.article_body = " ".join(json.loads(data)["articleBody"].split())
+
+    @property
+    def text(self) -> str:
+        return " ".join(" ".join(self.parts).split())
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = {key: value or "" for key, value in attrs}
-        if tag == "html":
+        self.classes.update(attributes.get("class", "").split())
+        if tag == "main":
+            self.in_main = True
+        elif tag == "html":
             self.theme = attributes.get("data-theme")
         elif tag == "nav":
             self.nav = attributes.get("aria-label", "")
+        elif tag == "article" and "oa-index-row" in attributes.get("class", "").split():
+            self.archive_tags.append(attributes.get("data-tags", ""))
+        elif tag == "rect" and attributes.get("class") == "hab-false-bar":
+            self.gauges.append(float(attributes["width"]))
         elif tag == "a":
             self.anchors.append(attributes)
             if self.nav:
                 self.nav_links.setdefault(self.nav, set()).add(attributes.get("href", ""))
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "nav":
+        if tag == "main":
+            self.in_main = False
+        elif tag == "nav":
             self.nav = ""
 
 
@@ -306,43 +331,137 @@ class HeadAssetRenderTests(unittest.TestCase):
                 self.assertLessEqual(destinations | {"/index.xml"}, parser.nav_links["Footer"])
                 self.assertLessEqual({"/", "/archive/", "/tags/", "/about/"}, parser.nav_links["Main"])
 
-    def test_study_pairs_each_signed_workflow_with_its_baseline(self) -> None:
-        upstream = ROOT / "scripts" / "benchmark_claims" / "upstream"
+    def rendered(self, path: str) -> AnchorParser:
+        parser = AnchorParser()
+        parser.feed((self.public / path / "index.html").read_text(encoding="utf-8"))
+        return parser
 
-        def workflows(name):
-            data = json.loads((upstream / f"clean_{name}_n60_results.json").read_text())
-            return {row["wf_id"]: row for row in data["workflows"]}
+    def test_featured_study_and_archive(self) -> None:
+        home = self.rendered(".")
+        self.assertEqual(
+            ["/posts/openadapt-kernel/"],
+            [a["href"] for a in home.anchors if a.get("data-event") == "study_open"],
+        )
+        self.assertIn("Featured study · OpenAdapt Kernel", home.text)
+        self.assertIn("10 silent errors in 44 tasks with browser checks, 10 without", home.text)
+        self.assertIn("increased token use by 39%", home.text)
+        self.assertIn("5/24 runs with an active-tab check and 1/24", home.text)
+        self.assertIn("22.5 seconds through the browser and 3.3 seconds through the API", home.text)
+        self.assertIn("219 model calls in 36 runs. Replay used 10", home.text)
+        self.assertIn("uvx --python 3.12 openadapt@latest quickstart", home.text)
+        self.assertTrue(home.classes.isdisjoint({"oa-ticks", "oa-tags", "oa-dot", "oa-kicker"}))
+        self.assertTrue(home.archive_tags)
+        self.assertTrue(all(home.archive_tags))
+        self.assertIn("gui-automation", " ".join(home.archive_tags))
+        self.assertFalse(any(a["href"].startswith("/tags/") and a["href"] != "/tags/" for a in home.anchors))
+        self.assertFalse((self.public / "posts/screenshots-are-not-state").exists())
 
-        study = workflows("ui_drift")
-        baseline = workflows("asi_baseline")
-        self.assertEqual(study.keys(), baseline.keys())
-        self.assertEqual(60, len(study))
-        html = (self.public / "index.html").read_text()
-        for task, workflow in study.items():
-            with self.subTest(task=task):
-                path = f"study/{task}.json"
-                self.assertIn(path, html)
-                pair = json.loads((self.public / path).read_text())
-                self.assertEqual(workflow, pair["openadapt"])
-                self.assertEqual(baseline[task], pair["asi"])
-                result = workflow["arm4_commitjit"]
+    def test_withdrawn_comparison_is_not_published(self) -> None:
+        self.assertFalse(list(self.public.rglob("study/*.json")))
+        for path in (".", "posts/sixty-web-app-upgrades", "posts/the-500th-run"):
+            with self.subTest(path=path):
+                html = (self.public / path / "index.html").read_text()
+                for obsolete in ("/study/", "data-asi", "oa-inspector", "repro.sh", "3fb27257dbc65e58"):
+                    self.assertNotIn(obsolete, html)
+                self.assertNotRegex(html, r"\bASI\b|0\.000977|60 web app upgrades")
+
+        about = self.rendered("about")
+        self.assertGreaterEqual(about.text.count("December 15, 2026"), 2)
+        for slug in ("sixty-web-app-upgrades", "the-500th-run"):
+            self.assertIn(f"/posts/{slug}/", [a["href"] for a in about.anchors])
+            post = self.rendered(f"posts/{slug}")
+            self.assertIn("Correction, December 15, 2026", post.text)
+            self.assertIn("Updated Dec 15, 2026", post.text)
+            self.assertIn("Silent errors were not independently measured", post.text)
+        upgrade = self.rendered("posts/sixty-web-app-upgrades")
+        self.assertIn("imported no OpenAdapt code", upgrade.text)
+        self.assertIn("42 of 60 runs and stopped 18", upgrade.text)
+        self.assertIn("41 of 42 initial matches passed again", upgrade.text)
+        self.assertIn("excludes the promoted selectors and the silent-error flag", upgrade.text)
+        self.assertTrue(any("clean_ui_drift_n60_results.json#L3936" in a["href"] for a in upgrade.anchors))
+
+    def test_original_receipts_cover_verdicts_but_exclude_selectors_and_error_flags(self) -> None:
+        upstream = ROOT / "scripts/benchmark_claims/upstream/clean_ui_drift_n60_results.json"
+        workflows = json.loads(upstream.read_text())["workflows"]
+        self.assertEqual(60, len(workflows))
+        for row in workflows:
+            with self.subTest(task=row["wf_id"]):
+                result = row["arm4_commitjit"]
                 receipt = result["ed25519_receipt"]
+                payload = receipt["payload"]
                 self.assertTrue(receipt["signature_b64"])
-                # Numeric JSON values can compare equal even if serialization changed
-                # (e.g. 1.0 becoming 1). Check the canonical payload digest as well.
-                rendered = pair["openadapt"]["arm4_commitjit"]["ed25519_receipt"]
-                payload = json.dumps(rendered["payload"], sort_keys=True, separators=(",", ":"))
-                self.assertEqual(receipt["sha256"], hashlib.sha256(payload.encode()).hexdigest())
-                self.assertEqual(result["verified"], result["claimed_success"])
+                canonical = json.dumps(payload, sort_keys=True, separators=(",", ":"))
+                self.assertEqual(receipt["sha256"], hashlib.sha256(canonical.encode()).hexdigest())
+                self.assertEqual(row["wf_id"], payload["wf_id"])
                 for key in ("verified", "warm_verified"):
-                    self.assertEqual(result[key], receipt["payload"][key])
+                    self.assertEqual(result[key], payload[key])
+                self.assertTrue(payload["v1_digest"] and payload["v2_digest"])
+                self.assertNotIn("silent_error", payload)
+                self.assertNotIn("promoted_selectors", payload)
+                self.assertEqual(result["verified"], result["claimed_success"])
 
-        results = [row["arm4_commitjit"] for row in study.values()]
-        self.assertEqual(42, sum(row["verified"] for row in results))
-        self.assertEqual(18, sum(not row["claimed_success"] for row in results))
-        self.assertEqual(41, sum(row["warm_verified"] for row in results))
-        self.assertEqual(42, sum(row["verified"] for row in baseline.values()))
-        self.assertEqual(11, sum(row["silent_error"] for row in baseline.values()))
+        for app, matches, stops, repeats in (
+            ("gitea", 15, 0, 15), ("vikunja", 13, 2, 13),
+            ("memos", 13, 2, 13), ("mealie", 1, 14, 0),
+        ):
+            results = [row["arm4_commitjit"] for row in workflows if row["app"] == app]
+            self.assertEqual(matches, sum(r["verified"] for r in results))
+            self.assertEqual(stops, sum(not r["claimed_success"] for r in results))
+            self.assertEqual(repeats, sum(r["warm_verified"] for r in results))
+
+    def test_healthadminbench_baselines_and_review_gauges(self) -> None:
+        page = self.rendered("posts/healthadminbench-multi-tab-verification")
+        for row in (
+            "Active-tab experiment 17/24 11/24",
+            "Second-tab experiment 14/24 10/24",
+            "Unnecessary reviews 5/24 1/24",
+            "Full completion 10/24 12/24",
+            "Autonomous completion 5/24 11/24",
+            "Silent errors 11/24 10/24",
+        ):
+            self.assertIn(row, page.text)
+        self.assertIn("Autonomous completion 5/24 11/24", page.article_body)
+        self.assertEqual(2, len(page.gauges))
+        for count, width in zip((5, 1), page.gauges):
+            self.assertAlmostEqual(68 * count / 24, width, places=4)
+
+    def test_timing_samples_and_calibration(self) -> None:
+        referral = self.rendered("posts/compiling-clicks-into-checked-api-calls")
+        for label in (
+            "Measure Browser API", "Median total time 22.5 s 3.3 s",
+            "Timed runs 9 16", "Correct saves 18/18 18/18",
+            "29 browser actions", "COMPLETED_UNVERIFIED", "REST record check",
+            "Approval and durable recovery were off",
+        ):
+            self.assertIn(label, referral.text)
+        self.assertIn("Timed runs 9 16", referral.article_body)
+        self.assertNotRegex(referral.text, r"29 clicks|11[x×]|36\.5 s")
+        replay = self.rendered("posts/the-500th-run")
+        self.assertIn("Model calls 219 10", replay.text)
+        self.assertIn("Stopped runs 19/36 2/36", replay.text)
+        self.assertIn("Model calls 219 10", replay.article_body)
+        self.assertIn("Run time 21.45 min 2.44 min", replay.text)
+        self.assertIn("proof: simulated", replay.text)
+        guard = self.rendered("posts/agentdojo-and-os-harm")
+        self.assertIn("Calibrated AUROC 0.786 · 38/73 failures caught", guard.text)
+
+    def test_review_and_deployment_limits(self) -> None:
+        for path in ("about", "posts/human-sign-off-surfaces", "posts/openadapt-vs-uipath",
+                     "posts/openadapt-vs-power-automate", "posts/openadapt-vs-autohotkey"):
+            with self.subTest(path=path):
+                page = self.rendered(path)
+                self.assertIn("configure and test local masking", page.text.lower())
+                self.assertIn("Cloud Self-Serve supports non-regulated test data only", page.text)
+                self.assertIn("reviewed local or VPC deployment", page.text)
+                self.assertNotIn("oa-cta__seal", page.classes)
+                if "openadapt-vs-" in path:
+                    self.assertNotIn("oa-article-plate", page.classes)
+        review = self.rendered("posts/human-sign-off-surfaces")
+        self.assertIn("Prepare receives masked proposals", review.text)
+        self.assertIn("Signing requires a configured key", review.text)
+        self.assertIn("unsigned digest", review.text)
+        self.assertIn("including a stop for review", review.text)
+        self.assertNotIn("--allow-run", review.text)
 
     def test_blog_links_x_with_the_x_icon(self) -> None:
         # PaperMod titles a social icon after its name and draws the icon the

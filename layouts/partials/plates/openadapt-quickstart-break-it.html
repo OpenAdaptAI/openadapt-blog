@@ -1,9 +1,9 @@
 <div class="oa-plate-breakit" id="oa-plate-breakit" data-brk-mode="broken">
   <div class="oa-article-plate__bar">
     <span class="oa-mono-tag">Quickstart · Check the saved note</span>
-    <div class="oa-plate-switches" role="tablist" aria-label="Compare saved and missing notes">
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-brk-toggle="clean" data-brk-readout="REOPENED · NOTE MATCHES · VERIFIED" data-brk-caption="Verified. MockMed closed the form without an error. OpenAdapt reopened the encounter and found the note it typed.">Verified save</button>
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-brk-toggle="broken" data-brk-readout="REOPENED · NOTE MISSING · STOPPED" data-brk-caption="Stopped for review. MockMed showed “Encounter saved” but the reopened record lacked the note. Check the record before retrying.">Stopped run</button>
+    <div class="oa-plate-switches" role="group" aria-label="Compare saved and missing notes">
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-brk-toggle="clean" data-brk-readout="REOPENED · NOTE MATCHES · VERIFIED" data-brk-caption="Verified. MockMed closed the form without an error. OpenAdapt reopened the encounter and found the note it typed.">Verified save</button>
+      <button type="button" class="oa-plate-btn is-active" aria-pressed="true" data-brk-toggle="broken" data-brk-readout="REOPENED · NOTE MISSING · STOPPED" data-brk-caption="Stopped for review. MockMed showed “Encounter saved” but the reopened record lacked the note. Check the record before retrying.">Stopped run</button>
     </div>
   </div>
 
@@ -282,7 +282,7 @@
       btns.forEach(function (b) {
         var active = b === btn;
         b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
       if (readout) {

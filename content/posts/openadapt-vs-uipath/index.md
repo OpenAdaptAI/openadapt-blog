@@ -1,7 +1,7 @@
 ---
 title: "OpenAdapt vs. UiPath: which one for screen-only data entry?"
 date: 2026-08-26
-lastmod: 2026-11-27
+lastmod: 2026-12-16
 draft: false
 hiddenInHomeList: true
 canonicalURL: "https://openadapt.ai/compare/uipath"
@@ -46,7 +46,9 @@ On 2026-10-16, UiPath's [pricing page](https://www.uipath.com/pricing) listed Ba
 
 ## What OpenAdapt does at the entry step
 
-OpenAdapt checks the patient's identity on screen before entering approved values. It masks private fields and waits for a reviewer when required. After the save, it checks for errors and compares the values in the chart with the referral. It can reopen the chart to do that. If it can't confirm a match, it stops for review.
+Configure and test [local masking](https://docs.openadapt.ai/security/data-handling/) with synthetic records first. Cloud Self-Serve supports non-regulated test data only. For regulated work, arrange a reviewed local or VPC deployment.
+
+OpenAdapt checks the patient's identity on screen before entering approved values. It waits for a reviewer when required. After the save, it checks for errors and compares the values in the chart with the referral. It can reopen the chart to do that. If it can't confirm a match, it stops for review.
 
 ## What changes in your team's day
 

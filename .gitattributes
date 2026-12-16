@@ -1,0 +1,2 @@
+# Preserve upstream line endings for the digest check.
+scripts/benchmark_claims/upstream/*.csv -text whitespace=cr-at-eol

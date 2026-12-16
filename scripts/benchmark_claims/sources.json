@@ -84,7 +84,7 @@
       "vendored": "upstream/clean_hab_multitab_results.json",
       "sha256": "afa1733ce7be8badea26b434852eb093748c99fcf40a6e7a26911d0708e7c65c",
       "blob": "31d9bec84b367c4cfb1b61e32973f3bfb70f2871",
-      "note": "Zero-leak Stanford HealthAdminBench single-tab vs multi-tab verification (N=24)."
+      "note": "HealthAdminBench second-tab check and its own baseline, 24 runs per condition."
     },
     "gemini31pro_n60": {
       "repo": "OpenAdaptAI/OpenAdapt",
@@ -93,7 +93,7 @@
       "vendored": "upstream/exp_proof_gemini31pro_n60_results.json",
       "sha256": "db3c35b49ff35a2118c2a4c55096d31a38829504991e583afb11b295cdc40374",
       "blob": "cc0c36e3eac7d7db133e4a9511d94d1712226ce1",
-      "note": "Paired gemini-3.1-pro-preview + openadapt-kernel vs unwrapped hitting 250 RPD quota wall."
+      "note": "Gemini and replay, 36 paired runs before the daily request limit. The replay silent-error flag was not independently measured."
     },
     "agentdojo": {
       "repo": "OpenAdaptAI/OpenAdapt",
@@ -121,6 +121,51 @@
       "sha256": "ebe13cd4153d67b043995c450c2013f2509e46b4d9567121a1c8c52107761560",
       "blob": "a56400faee5f0e5cb0a428998e062f2e6c4632d2",
       "note": "Screen-only runs over a real Windows H.264/AVC444 remote desktop (mstsc to Windows Server 2022), Patient Notes and OpenEMR, 105 counted runs, every save judged from the app's own database. The paper's reproducibility appendix cites this file for the RDP result."
+    },
+    "stweb_regrade": {
+      "repo": "OpenAdaptAI/openadapt-evals",
+      "commit": "090365672898c1e73529d21b221b984b5d6dad6e",
+      "path": "docs/eval_results/screenshots_are_not_state/headline_counts.json",
+      "vendored": "upstream/headline_counts_regraded.json",
+      "sha256": "9a35c2b71d5de8a8538b471495afe89d505a16840a87f8551f8a721a72ac182e",
+      "blob": "1369fcf8e6c74b2e00ce5611b78920b8dfd3f0c6",
+      "note": "Use only stwebagentbench_3app_n44 from the blind regrade. Other sections include superseded experiments."
+    },
+    "hab_single": {
+      "repo": "OpenAdaptAI/OpenAdapt",
+      "commit": "570d10d2294e5f7f02b3c2afc844c4e240eef7f8",
+      "path": "benchmarks/public-runs/clean_hab_results.json",
+      "vendored": "upstream/clean_hab_results.json",
+      "sha256": "442f4bbcd470b061b99b441a49a9d7989f95abb22b996e80261df14ac9e68a84",
+      "blob": "6fe38358a0232e89254fa1ffac668dc7a3c6411b",
+      "note": "HealthAdminBench active-tab check and its own baseline. See hab_multitab for the separate second-tab experiment."
+    },
+    "veto4b": {
+      "repo": "OpenAdaptAI/OpenAdapt",
+      "commit": "570d10d2294e5f7f02b3c2afc844c4e240eef7f8",
+      "path": "benchmarks/public-runs/veto4b_r6_desktop_results.json",
+      "vendored": "upstream/veto4b_r6_desktop_results.json",
+      "sha256": "8894ef43fdcf051f36096e2378a08cb29ae98bea08477bed0543f88c2f654a43",
+      "blob": "1515a380217e59188da444cc0a7ec1e942f2bc3d",
+      "note": "Held-out desktop steps. Compare raw and session-start calibrated metrics separately."
+    },
+    "referral_browser": {
+      "repo": "OpenAdaptAI/OpenAdapt",
+      "commit": "570d10d2294e5f7f02b3c2afc844c4e240eef7f8",
+      "path": "packages/flow/benchmark/scoreboard/raw/openemr_referral/program/api-tier-2026-10-19/items.csv",
+      "vendored": "upstream/openemr_referral_browser.csv",
+      "sha256": "6a19cd56e24a8667a67da569a9366a71b81c8dc99378df0bca3f32e96923a3a3",
+      "blob": "b746873030cf1a0ad41cb8c8f88abac8b4e73258",
+      "note": "October 19 same-bundle referral comparison. Median wall time includes only correct, timed rows."
+    },
+    "referral_api": {
+      "repo": "OpenAdaptAI/OpenAdapt",
+      "commit": "570d10d2294e5f7f02b3c2afc844c4e240eef7f8",
+      "path": "packages/flow/benchmark/scoreboard/raw/openemr_referral/program_api/api-tier-2026-10-19/items.csv",
+      "vendored": "upstream/openemr_referral_api.csv",
+      "sha256": "7e2e38082599b76e8327db35fccb729a8eca3fd0d6cef48f5fb34f6942b7deb9",
+      "blob": "7715e56df20a874600a77fab115e82c255e00f29",
+      "note": "October 19 same-bundle referral comparison. Median wall time includes only correct, timed rows."
     }
   }
 }

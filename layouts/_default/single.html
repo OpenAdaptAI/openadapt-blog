@@ -1,19 +1,7 @@
 {{- define "main" }}
 {{- /* Repo override of PaperMod's single.html.
-       Adds a reading progress bar, the per-post SVG figure, a sticky table of
+       Adds a reading progress bar, a sticky table of
        contents on desktop, and the shared post CTA. */ -}}
-
-{{- $slug := path.Base (strings.TrimSuffix "/" .RelPermalink) }}
-{{- $eyebrow := "Essay" }}
-{{- if hasPrefix $slug "openadapt-vs-" }}
-  {{- $eyebrow = "Comparison" }}
-{{- else if in .Params.tags "benchmark" }}
-  {{- $eyebrow = "Benchmark" }}
-{{- else if in .Params.tags "quickstart" }}
-  {{- $eyebrow = "Lab" }}
-{{- else if or (in .Params.tags "validation") (in .Params.tags "safety") }}
-  {{- $eyebrow = "Verification" }}
-{{- end }}
 
 {{- if eq .Section "posts" }}
 <div class="oa-reading-progress" aria-hidden="true">
@@ -23,10 +11,7 @@
 
 <article class="post-single oa-article">
   <header class="post-header oa-article-header">
-    <div class="oa-article-header__top">
-      {{ partial "breadcrumbs.html" . }}
-      {{ if eq .Section "posts" }}<span class="oa-mono-tag oa-article-eyebrow">{{ $eyebrow }}</span>{{ end }}
-    </div>
+    {{ partial "breadcrumbs.html" . }}
 
     <h1 class="post-title entry-hint-parent">
       {{ .Title }}
@@ -58,9 +43,6 @@
     </div>
     {{- end }}
   </header>
-
-  {{- /* Per-post SVG figure */ -}}
-  {{- partial "post_artwork.html" . }}
 
   {{- $isHidden := (.Param "cover.hiddenInSingle") | default (.Param "cover.hidden") | default false }}
   {{- partial "cover.html" (dict "cxt" . "IsSingle" true "isHidden" $isHidden) }}

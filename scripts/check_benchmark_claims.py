@@ -75,6 +75,7 @@ Zero dependencies beyond the standard library.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -82,6 +83,7 @@ import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+from statistics import median
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -91,9 +93,15 @@ REGISTRY_FILE = DATA / "registry.json"
 
 ONLINE_TIMEOUT_S = 20
 
-# Files swept. Posts plus the machine-readable index that assistants read.
+# Figures quoted outside articles need the same source checks.
 SWEPT_GLOBS = ["content/posts/**/index.md"]
-SWEPT_FILES = ["static/llms.txt"]
+SWEPT_FILES = [
+    "static/llms.txt",
+    "content/about/index.md",
+    "layouts/index.html",
+    "layouts/partials/featured-study.html",
+    "layouts/partials/selected-findings.html",
+]
 
 # A figure-shaped token: a ratio, a percentage, a dollar amount, a duration, or
 # a speed multiple. These are the shapes a benchmark result gets published in.
@@ -227,14 +235,43 @@ def load_artifacts(sources: dict) -> dict[str, object]:
     artifacts: dict[str, object] = {}
     for name, spec in sources["sources"].items():
         path = DATA / spec["vendored"]
-        if path.is_file():
+        if not path.is_file():
+            continue
+        if name in ("referral_browser", "referral_api"):
+            # The same-bundle October 19 comparison excludes high-load rows
+            # from timing, even when the REST read-back was correct.
+            with path.open(encoding="utf-8", newline="") as handle:
+                times = [
+                    float(row["wall_s"])
+                    for row in csv.DictReader(handle)
+                    if row["fault"] == "none"
+                    and row["timed"] == "True"
+                    and row["readback"] == "correct"
+                ]
+            artifacts[name] = {"wall_s_median": median(times)}
+        else:
             artifacts[name] = json.loads(path.read_text(encoding="utf-8"))
-    # The published summary rounds the warm rate. Count the actual replay verdicts.
+    if "gemini31pro_n60" in artifacts:
+        for mode in ("unwrapped", "kernel"):
+            row = artifacts["gemini31pro_n60"]["summary"][mode + "_gemini_3_1_pro_preview"]
+            row["projected_cost_500_usd"] = row["total_cost_usd"] * 500 / row["n"]
+    # The ledger rounds sensitivity to four decimal places. Use counts to
+    # avoid double rounding when publishing 38/73 as a percentage.
+    if "veto4b" in artifacts:
+        for row in artifacts["veto4b"]["arms"].values():
+            row["sensitivity"] = row["tp"] / row["n_failures"]
+    # Count only repeat matches among the original matches.
     if "ui_drift_n60" in artifacts:
         study = artifacts["ui_drift_n60"]
         study["summary"]["arm4_commitjit_n60"]["warm_verified_count"] = sum(
-            row["arm4_commitjit"]["warm_verified"] for row in study["workflows"]
+            row["arm4_commitjit"]["verified"] and row["arm4_commitjit"]["warm_verified"]
+            for row in study["workflows"]
         )
+    # Derive unnecessary reviews separately for the two experiments.
+    for source, arm in (("hab_single", "clean_commit_jit"), ("hab_multitab", "clean_multitab_jit")):
+        if source in artifacts:
+            row = artifacts[source]["pooled_n24"][arm]
+            row["unnecessary_reviews"] = row["escalation_count"] - row["true_escalation_count"]
     return artifacts
 
 

@@ -4,7 +4,7 @@
     <div class="oa-cta__copy">
       {{- if eq .Params.audience "business" }}
       <h2 class="oa-cta__heading" id="oa-cta-heading">How often would your team need to intervene?</h2>
-      <p class="oa-cta__text">An Independent Acceptance Test compares automation with staff on the same cases. Test one candidate for $5,000 over two weeks or two for $10,000 over four weeks. Get accuracy, the share that needed staff review and signed receipts. Leave patient and customer details out of your request.</p>
+      <p class="oa-cta__text">An Independent Acceptance Test compares automation with staff on the same cases. Measure accuracy and the share of cases that needed staff review. Leave patient and customer details out of your request.</p>
       <a class="oa-btn-primary" data-event="acceptance_test_click" href="https://openadapt.ai/pilot">Configure an acceptance test</a>
       {{- else if or (in .Params.tags "quickstart") .Params.hiddenInHomeList }}
       <h2 class="oa-cta__heading" id="oa-cta-heading">Try a save that looks successful</h2>
@@ -19,16 +19,6 @@
       <p class="oa-cta__text">Open the Cloud review queue and compare a proposed change with a sample record before you decide whether to approve it.</p>
       <a class="oa-btn-primary" href="https://app.openadapt.ai/prepare?demo=1">Review a sample submission</a>
       {{- end }}
-    </div>
-    <div class="oa-cta__seal" aria-hidden="true">
-      <svg viewBox="0 0 180 140" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="90" cy="70" r="54" fill="var(--art-canvas-top)" stroke="var(--art-rule)" stroke-width="1.2" />
-        <circle cx="90" cy="70" r="44" fill="none" stroke="var(--art-emerald)" stroke-width="1.1" stroke-dasharray="4 3" />
-        <polygon points="90,32 118,52 118,88 90,108 62,88 62,52" fill="var(--art-panel)" stroke="var(--art-ink)" stroke-width="1.2" stroke-opacity="0.55" />
-        <path d="M 78 70 L 86 78 L 104 60" fill="none" stroke="var(--art-emerald)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
-        <circle cx="90" cy="24" r="2.5" fill="var(--art-emerald)" />
-        <circle cx="90" cy="116" r="2.5" fill="var(--art-cobalt)" />
-      </svg>
     </div>
   </div>
 </aside>

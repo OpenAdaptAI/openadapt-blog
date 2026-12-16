@@ -3,12 +3,12 @@
 <div class="oa-plate-compose" id="oa-plate-compose">
   <div class="oa-article-plate__bar">
     <span class="oa-mono-tag">Browser, desktop, and Citrix steps joined by a checked handoff</span>
-    <div class="oa-plate-switches" role="tablist" aria-label="Select cross-application composition stage">
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-cmp-stage="all" data-cmp-readout="FULL WORKFLOW · 0 SCREEN GUESSES PASSED FORWARD" data-cmp-caption="On WindowsWorld, agent success drops from 46.15% within one app to 14.29% across two apps of equal length. OpenAdapt records each surface separately and connects them only through facts confirmed in the system of record.">Full Span</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p1" data-cmp-readout="STEP 1 · BROWSER PORTAL INTAKE &amp; RECORD CHECK" data-cmp-caption="Step 1 (Browser Portal): Stays inside one browser tab, enters the referral, and reads the saved record back by a separate route. Unverified window titles and clipboard guesses are rejected before the handoff.">Step 1 · Browser</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="k1" data-cmp-readout="HANDOFF 1 · VERIFIED (intake.patient_id)" data-cmp-caption="Handoff: Authoring refuses any handoff field not bound by the predecessor's confirmed record check. If step 1 stops or times out, the handoff stays closed and step 2 never starts.">Checked Handoff</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p2" data-cmp-readout="STEP 2 · NATIVE DESKTOP BILLING" data-cmp-caption="Step 2 (Native Desktop App): Bound to a single OS application identity. Starts with the confirmed patient_id already populated, posts the charge, and runs its own independent record read-back.">Step 2 · Desktop</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-cmp-stage="p3" data-cmp-readout="STEP 3 · PROCESS CONTRACT V1 &amp; REMOTE CITRIX FRAME" data-cmp-caption="Step 3 (Remote Citrix Frame &amp; Process Contract v1): Checks Ed25519 qualification envelopes (<=30 days) before dispatch, passes artifacts by sha256 digest, and emits one signed ProcessEvidenceReceiptV1.">Step 3 · Citrix Frame</button>
+    <div class="oa-plate-switches" role="group" aria-label="Select cross-application composition stage">
+      <button type="button" class="oa-plate-btn is-active" aria-pressed="true" data-cmp-stage="all" data-cmp-readout="FULL WORKFLOW · 0 SCREEN GUESSES PASSED FORWARD" data-cmp-caption="On WindowsWorld, agent success drops from 46.15% within one app to 14.29% across two apps of equal length. OpenAdapt records each surface separately and connects them only through facts confirmed in the system of record.">Full Span</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-cmp-stage="p1" data-cmp-readout="STEP 1 · BROWSER PORTAL INTAKE &amp; RECORD CHECK" data-cmp-caption="Step 1 (Browser Portal): Stays inside one browser tab, enters the referral, and reads the saved record back by a separate route. Unverified window titles and clipboard guesses are rejected before the handoff.">Step 1 · Browser</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-cmp-stage="k1" data-cmp-readout="HANDOFF 1 · VERIFIED (intake.patient_id)" data-cmp-caption="Handoff: Authoring refuses any handoff field not bound by the predecessor's confirmed record check. If step 1 stops or times out, the handoff stays closed and step 2 never starts.">Checked Handoff</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-cmp-stage="p2" data-cmp-readout="STEP 2 · NATIVE DESKTOP BILLING" data-cmp-caption="Step 2 (Native Desktop App): Bound to a single OS application identity. Starts with the confirmed patient_id already populated, posts the charge, and runs its own independent record read-back.">Step 2 · Desktop</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-cmp-stage="p3" data-cmp-readout="STEP 3 · PROCESS CONTRACT V1 &amp; REMOTE CITRIX FRAME" data-cmp-caption="Step 3 checks the approval before running the remote task and records the result in the process receipt.">Step 3 · Citrix Frame</button>
     </div>
   </div>
 
@@ -176,7 +176,7 @@
     </g>
 
     <!-- ======================================================================= -->
-    <!-- KEYSTONE II & PIER III (x=807..1014): CITRIX FRAME & ED25519 RECEIPT    -->
+    <!-- KEYSTONE II & PIER III (x=807..1014): CITRIX FRAME & RECEIPT    -->
     <!-- ======================================================================= -->
     <g class="cmp-stage" data-stage="p3" style="transition: opacity 240ms ease; cursor: pointer;">
       <!-- Keystone II: Signed Qualification Envelope & sha256 Artifact Gate (cx=807) -->
@@ -185,7 +185,7 @@
         <circle cx="0" cy="0" r="32" fill="var(--art-panel)" stroke="var(--art-cobalt)" stroke-width="1.5" />
         <polygon points="0,-18 16,-9 16,9 0,18 -16,9 -16,-9" fill="var(--art-cobalt-glow)" stroke="var(--art-cobalt)" stroke-width="1.3" />
         <path d="M -5 0 L -1.5 3.5 L 5.5 -4" fill="none" stroke="var(--art-emerald)" stroke-width="1.8" stroke-linecap="round" />
-        <text x="0" y="48" text-anchor="middle" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="7.6" font-weight="700">ED25519 ENVELOPE</text>
+        <text x="0" y="48" text-anchor="middle" fill="var(--art-cobalt)" font-family="var(--font-mono)" font-size="7.6" font-weight="700">SIGNED APPROVAL</text>
       </g>
 
       <!-- Pier III Masonry Tower (x=1014) -->
@@ -246,7 +246,7 @@
     btns.forEach(function (b) {
       var active = btn ? b === btn : b.getAttribute("data-cmp-stage") === target;
       b.classList.toggle("is-active", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
+      b.setAttribute("aria-pressed", active ? "true" : "false");
       if (active && !btn) btn = b;
     });
     if (btn) {

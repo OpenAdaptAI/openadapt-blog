@@ -15,7 +15,7 @@
   const search = document.getElementById("oa-post-search");
   if (search) {
     const posts = Array.from(document.querySelectorAll(".oa-index-row"), row => ({
-      row, text: row.textContent.toLowerCase().replaceAll("-", " ")
+      row, text: (row.textContent + " " + row.dataset.tags).toLowerCase().replaceAll("-", " ")
     }));
     let category = "all";
     function filterPosts() {

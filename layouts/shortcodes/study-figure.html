@@ -1,0 +1,9 @@
+{{- $slug := path.Base (strings.TrimSuffix "/" .Page.RelPermalink) -}}
+{{- if eq (.Get 0) "table" -}}
+{{- /* Leave spaces between cells: Hugo strips tags for the articleBody metadata. */ -}}
+<figure class="oa-article-plate oa-study-table">
+  {{ partial (printf "plates/%s.html" $slug) .Page }}
+</figure>
+{{- else -}}
+  {{ partial "post_artwork.html" .Page }}
+{{- end -}}
