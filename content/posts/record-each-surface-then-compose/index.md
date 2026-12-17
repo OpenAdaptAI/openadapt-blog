@@ -16,6 +16,8 @@ Say your team enters a referral in the EMR, and then someone posts the charge in
 
 OpenAdapt connects the two steps with one named fact. You record intake in the EMR and posting in billing as two separate automations. Posting starts only after intake is done and checked, which means OpenAdapt read the saved record back from the EMR and confirmed it. Posting then starts with the patient ID that record check confirmed. If the ID is missing, the run stops before anything happens in billing.
 
+{{< study-figure >}}
+
 ## What a two-app run looks like
 
 This table illustrates the intake-then-billing example.

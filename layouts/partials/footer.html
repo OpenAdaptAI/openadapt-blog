@@ -1,21 +1,19 @@
-{{- /* Repo override of PaperMod's footer.html: renders the newsletter
-       capture above the footer, sitewide. Keep in sync with the theme
-       partial when the PaperMod submodule is updated. */ -}}
 {{- if not (.Param "hideFooter") }}
 {{- partial "newsletter.html" . }}
 <footer class="footer">
-    {{- if not site.Params.footer.hideCopyright }}
-        {{- if site.Copyright }}
-        <span>{{ site.Copyright | markdownify }}</span>
-        {{- else }}
-        <span>&copy; {{ now.Year }} <a href="{{ "" | absLangURL }}">{{ site.Title }}</a></span>
-        {{- end }}
-    {{- end }}
-
-    {{- with site.Params.footer.text }}
-        {{- if not site.Params.footer.hideCopyright }}{{ print " · " }}{{ end }}
-        {{ . | markdownify }}
-    {{- end }}
+  <div class="oa-footer-row">
+    <span>&copy; {{ now.Year }} <a href="{{ "" | relLangURL }}">{{ site.Title }}</a></span>
+    <nav aria-label="Footer">
+      <a href="/index.xml" type="application/rss+xml">RSS</a>
+      {{- range site.Menus.main }}
+      {{- if hasPrefix .URL "https://" }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+      {{- end }}
+    </nav>
+  </div>
+  <div class="oa-footer-row">
+    <p>Engineering &amp; research from the OpenAdapt team</p>
+    {{ partial "social_icons.html" (dict) }}
+  </div>
 </footer>
 {{- end }}
 
@@ -30,17 +28,23 @@
 {{- partial "extend_footer.html" . }}
 
 <script>
-    let menu = document.getElementById('menu');
-    if (menu) {
-        // Set the scroll position
-        const scrollPosition = localStorage.getItem("menu-scroll-position");
-        if (scrollPosition) {
-            menu.scrollLeft = parseInt(scrollPosition, 10);
+    const menuButton = document.querySelector(".oa-menu-toggle");
+    function setMenu(open) {
+        menuButton.setAttribute("aria-expanded", String(open));
+    }
+    menuButton.addEventListener("click", () => setMenu(menuButton.getAttribute("aria-expanded") !== "true"));
+    document.addEventListener("keydown", event => {
+        if (event.key === "Escape" && menuButton.getAttribute("aria-expanded") === "true") {
+            setMenu(false);
+            menuButton.focus();
         }
-        
-        menu.onscroll = function () {
-            localStorage.setItem("menu-scroll-position", menu.scrollLeft);
-        }
+    });
+    for (const type of ["click", "focusin"]) {
+        document.addEventListener(type, event => {
+            if (!event.target.closest(".oa-menu-toggle, #oa-links") || (type === "click" && event.target.closest("a"))) {
+                setMenu(false);
+            }
+        });
     }
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -82,17 +86,20 @@
 
 {{- if (not site.Params.disableThemeToggle) }}
 <script>
-    document.getElementById("theme-toggle").addEventListener("click", () => {
-        const html = document.querySelector("html");
-        if (html.dataset.theme === "dark") {
-            html.dataset.theme = 'light';
-            localStorage.setItem("pref-theme", 'light');
-        } else {
-            html.dataset.theme = 'dark';
-            localStorage.setItem("pref-theme", 'dark');
-        }
-    })
-
+    const html = document.documentElement;
+    const toggle = document.getElementById("theme-toggle");
+    function updateTheme() {
+        const dark = html.dataset.theme === "dark";
+        toggle.title = dark ? "Switch to light theme" : "Switch to dark theme";
+        toggle.setAttribute("aria-label", toggle.title);
+        document.querySelector('meta[name="theme-color"]').content = getComputedStyle(html).getPropertyValue("--surface").trim();
+    }
+    updateTheme();
+    toggle.addEventListener("click", () => {
+        html.dataset.theme = html.dataset.theme === "dark" ? "light" : "dark";
+        updateTheme();
+        localStorage.setItem("pref-theme", html.dataset.theme);
+    });
 </script>
 {{- end }}
 

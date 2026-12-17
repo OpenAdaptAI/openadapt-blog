@@ -1,0 +1,29 @@
+{{- define "main" }}
+<header class="page-header">
+  {{ partial "breadcrumbs.html" . }}
+  <h1>{{ .Title }}</h1>
+  {{- with .Description }}<p class="post-description">{{ . }}</p>{{ end }}
+</header>
+{{- with .Content }}<div class="post-content">{{ . }}</div>{{ end }}
+
+{{- /* Keep post and tag listings in sync with the homepage and feed. */}}
+{{- $paginator := .Paginate (union .RegularPages .Sections) }}
+{{- range $paginator.Pages }}
+<article class="post-entry oa-card">
+  <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ if .Draft }} (Draft){{ end }}</h2>
+  {{- if not (.Param "hideSummary") }}
+  <p>{{ .Description | default (.Summary | plainify | htmlUnescape) }}</p>
+  {{- end }}
+  {{- if not (.Param "hideMeta") }}
+  <footer class="entry-footer">{{ partial "post_meta.html" . }}</footer>
+  {{- end }}
+</article>
+{{- end }}
+
+{{- if gt $paginator.TotalPages 1 }}
+<nav class="pagination" aria-label="Post pages">
+  {{- with $paginator.Prev }}<a class="prev" href="{{ .URL }}">« {{ i18n "prev_page" }}</a>{{ end }}
+  {{- with $paginator.Next }}<a class="next" href="{{ .URL }}">{{ i18n "next_page" }} »</a>{{ end }}
+</nav>
+{{- end }}
+{{- end }}

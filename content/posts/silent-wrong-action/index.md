@@ -1,11 +1,11 @@
 ---
-title: "When the agent says saved and the database disagrees"
+title: "How agents checked clinical records in OpenEMR and Medplum"
 date: 2026-11-22
 draft: false
 author: "Richard Abrich"
 tags: ["openadapt-flow", "openemr", "safety", "automation", "benchmark", "rpa", "validation"]
-description: "On OpenEMR and Medplum, frontier agents reported broken clinical writes as done. Reading the database or FHIR record back catches them."
-thesis: "Agents judge saves from the screen they just typed into, so checking clinical writes requires reading the saved record back over a separate channel."
+description: "We introduced faults in two test systems and compared what agents reported with the saved referrals and notes."
+thesis: "In our fault tests, checking the saved record caught errors the agents missed."
 audience: "practitioner"
 post_type: "essay"
 aliases:
@@ -17,6 +17,8 @@ When a computer-use agent enters a patient referral into OpenEMR and tells your 
 We wanted to see what happens when the clinical database disagrees with that screen. On a local OpenEMR copy loaded with synthetic patients, we ran `Claude Sonnet 5.5` across referral intake tasks while injecting six kinds of database write faults ([SCOREBOARD.md](https://github.com/OpenAdaptAI/OpenAdapt/blob/main/packages/flow/benchmark/scoreboard/SCOREBOARD.md#the-agents-claims-versus-the-read-back), run `openemr_referral/2026-11-20-a`). Across 30 broken saves, the agent reported 28 of 30 failed saves back to the caller as completed work. On the remaining 2 of 30 failed saves, it said it'd saved the chart while noting it couldn't read the full email field on screen. It didn't catch a single database fault. When `openadapt-flow` checked those same runs by reading OpenEMR's database over a separate SQL connection, it caught 30 of 30 broken saves and confirmed 5 of 5 clean saves with zero false alarms.
 
 That gap shows up whenever an agent grades its own writes from the user interface. Browser screens are built to reassure a human clerk that a click went through, even when a proxy drops a field or a session race attaches the note to a neighbor's chart.
+
+{{< study-figure >}}
 
 ## What frontier agents reported on OpenEMR and Medplum
 
@@ -80,4 +82,6 @@ openadapt bench medplum --agent "cmd:python my_agent.py" --down
 cat bench-medplum-results/SCORECARD.txt
 ```
 
-The first command checks your local setup with a deterministic scripted agent at zero model cost. The second runs your own agent against live FHIR write faults and prints a scorecard comparing broken writes missed alone against broken writes caught by read-back and clean writes held. If your team's putting agents or recorded workflows in front of a clinical or billing system and wants to measure silent bad saves against your staging database, you can [see how a one-week staging pilot works](https://openadapt.ai/pilot).
+The first command checks your local setup with a deterministic scripted agent at zero model cost. The second runs your own agent against live FHIR write faults and prints a scorecard comparing broken writes missed alone against broken writes caught by read-back and clean writes held.
+
+For a comparison with staff, agree on a maximum review rate before you [configure an Independent Acceptance Test](https://openadapt.ai/pilot). Use synthetic examples in the request.

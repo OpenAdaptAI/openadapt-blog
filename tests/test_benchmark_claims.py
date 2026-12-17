@@ -29,6 +29,27 @@ class BenchmarkClaimTests(unittest.TestCase):
         self.assertEqual([], figure_failures)
         self.assertEqual([], claims.check_universals(registry, artifacts, bound))
 
+    def test_withdrawn_measurements_cannot_back_claims(self) -> None:
+        # Keep the original ledgers byte-for-byte, including their bad flags.
+        # Check numeric claims and prose universals against the same exclusions.
+        registry = claims.load_registry()
+        bindings = registry["figures"] + [u["evidence"] for u in registry["universals"]]
+        for entry in bindings:
+            source = entry.get("source")
+            for field in ("pointer", "numerator", "denominator", "success", "total"):
+                paths = entry.get(field, [])
+                for path in [paths] if isinstance(paths, str) else paths:
+                    with self.subTest(source=source, path=path):
+                        if source in ("paper_2611_39728", "stweb_regrade"):
+                            self.assertNotIn("/results/ui_drift_n60/", path)
+                            self.assertNotIn("/results/esb_sigkill_", path)
+                            if source == "paper_2611_39728":
+                                self.assertNotIn("/results/stwebagentbench_3app_n44/", path)
+                        if source == "ui_drift_n60":
+                            self.assertNotRegex(path, r"arm4_commitjit.*silent_error")
+                        if source == "gemini31pro_n60":
+                            self.assertNotRegex(path, r"kernel.*silent_error")
+
     def test_one_selector_cannot_approve_two_occurrences(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

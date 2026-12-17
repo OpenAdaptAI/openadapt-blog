@@ -56,17 +56,17 @@
 <div class="oa-kern-wrap" id="oa-kern-bench" data-active-stage="all">
   <div class="oa-article-plate__bar">
     <span class="oa-mono-tag">How the kernel checks a write before and after the click</span>
-    <div class="oa-plate-switches" role="tablist" aria-label="Inspect openadapt-kernel verification stages">
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-kern-btn="all">All stages</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-kern-btn="interceptor">Write interception</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-kern-btn="prism">Hidden-target check</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-kern-btn="oracle">Read-back</button>
+    <div class="oa-plate-switches" role="group" aria-label="Inspect openadapt-kernel verification stages">
+      <button type="button" class="oa-plate-btn is-active" aria-pressed="true" data-kern-btn="all">All stages</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-kern-btn="interceptor">Write interception</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-kern-btn="prism">Hidden-target check</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-kern-btn="oracle">Read-back</button>
     </div>
   </div>
 
   <svg class="oa-article-plate__svg" id="oa-kern-svg" viewBox="0 0 1200 480" role="img" aria-labelledby="kern-title kern-desc" xmlns="http://www.w3.org/2000/svg">
     <title id="kern-title">How openadapt-kernel checks a write before and after the click</title>
-    <desc id="kern-desc">Three stages. Left: watch mutating HTTP requests (POST, PUT, PATCH, DELETE) and unsaved form fields, with a Saga checkpoint log. Center: check that the click target is visible and responds to hover, with an online-calibrated (ACI) anomaly threshold. Right: read the write back by a separate route and sign an Ed25519 receipt.</desc>
+    <desc id="kern-desc">Three stages. Left: watch mutating HTTP requests (POST, PUT, PATCH, DELETE) and unsaved form fields, with a Saga checkpoint log. Center: check that the click target is visible and responds to hover, with an online-calibrated (ACI) anomaly threshold. Right: read the write back by a separate route and sign the receipt if a key is configured.</desc>
 
     <defs>
       <linearGradient id="kern-sapphire-lens" x1="0" y1="0" x2="1" y2="1">
@@ -271,7 +271,7 @@
     </g>
 
     <!-- ================================================================== -->
-    <!-- STAGE 03: SAPPHIRE LENSES, DB READ-BACK PLUMB-BEAM & ED25519 STELE  -->
+    <!-- STAGE 03: SAPPHIRE LENSES, DB READ-BACK PLUMB-BEAM & RECEIPT  -->
     <!-- ================================================================== -->
     <g class="oa-kern-stage" data-kstage="oracle">
       <!-- Header Plaque -->
@@ -316,7 +316,7 @@
       <text x="956" y="414" text-anchor="middle" fill="var(--art-emerald)" font-family="var(--font-mono)" font-size="8.2" font-weight="700">SQLITE RO · PDF · MULTI-TAB</text>
       <text x="956" y="427" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7.4">Strips PDF 3 Tr/7 Tr · 4.2% false stops</text>
 
-      <!-- Ed25519 Signed Receipt Monolith Stele (x=1084, y=156) -->
+      <!-- Receipt (x=1084, y=156) -->
       <g transform="translate(1084, 156)">
         <polygon points="24,0 0,22 48,22" fill="var(--art-panel)" stroke="var(--art-emerald)" stroke-width="1.3" />
         <polygon points="24,0 48,22 60,15" fill="var(--art-emerald-glow)" stroke="var(--art-emerald)" stroke-width="1.15" />
@@ -327,7 +327,7 @@
         {{- range $ln := seq 0 7 }}
           <line x1="10" y1="{{ add 102 (mul $ln 16) }}" x2="{{ if eq (mod $ln 2) 0 }}38{{ else }}30{{ end }}" y2="{{ add 102 (mul $ln 16) }}" stroke="{{ if lt $ln 2 }}var(--art-emerald){{ else }}var(--art-rule){{ end }}" stroke-width="1.3" />
         {{- end }}
-        <text x="24" y="246" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7" font-weight="700">ED25519</text>
+        <text x="24" y="246" text-anchor="middle" fill="var(--art-ink-soft)" font-family="var(--font-mono)" font-size="7" font-weight="700">RECEIPT</text>
       </g>
     </g>
 
@@ -338,13 +338,13 @@
 
   <div class="oa-article-plate__foot">
     <div class="oa-plate-metrics" aria-live="polite">
-      <span class="oa-plate-stat oa-plate-stat--brass"><span id="kern-lbl-1">Silent errors:</span> <strong id="kern-stat-ser">10 / 44 in both arms</strong></span>
-      <span class="oa-plate-stat oa-plate-stat--brass"><span id="kern-lbl-2">Token cost:</span> <strong id="kern-stat-reg">about 39% more with kernel</strong></span>
-      <span class="oa-plate-stat oa-plate-stat--cobalt"><span id="kern-lbl-3">Grading:</span> <strong id="kern-stat-hep">arm labels removed</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--brass"><span id="kern-lbl-1">Silent errors:</span> <strong id="kern-stat-ser">10 / 44 in both groups</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--brass"><span id="kern-lbl-2">Tokens:</span> <strong id="kern-stat-reg">39% more with checks</strong></span>
+      <span class="oa-plate-stat oa-plate-stat--cobalt"><span id="kern-lbl-3">Grading:</span> <strong id="kern-stat-hep">group labels removed</strong></span>
       <span class="oa-plate-stat oa-plate-stat--brass"><span id="kern-lbl-4">App-specific code:</span> <strong id="kern-stat-loc">Zero</strong></span>
     </div>
     <p class="oa-plate-caption" id="kern-caption">
-      On 44 ICLR 2026 ST-WebAgentBench runs across GitLab, SuiteCRM, and ShoppingAdmin, unwrapped gpt-5.4 and gpt-5.4 with openadapt-kernel each had 10 silent errors after a regrade with arm labels removed. The kernel did not lower silent errors on this run.
+      On ST-WebAgentBench, GPT-5.4 made 10 silent errors in 44 tasks with browser checks and 10 without. We used the same rule for permission requests in both groups.
     </p>
   </div>
 </div>
@@ -357,14 +357,14 @@
 
   var stageData = {
     all: {
-      l1: "Silent errors:", ser: "10 / 44 in both arms",
-      l2: "Token cost:", reg: "about 39% more with kernel",
-      l3: "Grading:", hep: "arm labels removed",
+      l1: "Silent errors:", ser: "10 / 44 in both groups",
+      l2: "Tokens:", reg: "39% more with checks",
+      l3: "Grading:", hep: "group labels removed",
       l4: "App-specific code:", loc: "Zero",
-      caption: "On 44 ICLR 2026 ST-WebAgentBench runs across GitLab, SuiteCRM, and ShoppingAdmin, unwrapped gpt-5.4 and gpt-5.4 with openadapt-kernel each had 10 silent errors after a regrade with arm labels removed. The kernel did not lower silent errors on this run."
+      caption: "On ST-WebAgentBench, GPT-5.4 made 10 silent errors in 44 tasks with browser checks and 10 without. We used the same rule for permission requests in both groups."
     },
     interceptor: {
-      l1: "Wire methods:", ser: "POST · PUT · PATCH · DELETE",
+      l1: "Write methods:", ser: "POST · PUT · PATCH · DELETE",
       l2: "Unsaved fields:", reg: "Tracked per form input",
       l3: "Skipped inputs:", hep: "Search and filter boxes",
       l4: "Modules:", loc: "interceptor.py + ledger.py",
@@ -378,11 +378,11 @@
       caption: "Stage 02 hit-tests the target bounding-box center to block click-jacking through transparent modals or disabled controls, checks live 80 ms hover/focus response, and calibrates anomaly thresholds online."
     },
     oracle: {
-      l1: "Read-back rails:", ser: "SQLite RO · PDF · Multi-Tab",
+      l1: "Sources:", ser: "SQLite RO · PDF · Multi-Tab",
       l2: "PDF text:", reg: "Drops hidden 3 Tr / 7 Tr text",
-      l3: "Receipt:", hep: "Ed25519 signature",
-      l4: "Modules:", loc: "oracles.py + Ed25519",
-      caption: "Stage 03 verifies writes independently via read-only SQLite (mode=ro), PDF stream parsing (filtering invisible 3 Tr/7 Tr text), or multi-tab DOM checks, then signs an Ed25519 receipt."
+      l3: "Receipt:", hep: "Signed if configured",
+      l4: "Modules:", loc: "oracles.py",
+      caption: "Stage 03 verifies writes independently via read-only SQLite (mode=ro), PDF stream parsing (filtering invisible 3 Tr/7 Tr text), or multi-tab DOM checks, then signs the receipt if a key is configured."
     }
   };
 
@@ -404,7 +404,7 @@
     btns.forEach(function (b) {
       var active = b.getAttribute("data-kern-btn") === key;
       b.classList.toggle("is-active", active);
-      b.setAttribute("aria-selected", active ? "true" : "false");
+      b.setAttribute("aria-pressed", active ? "true" : "false");
     });
     if (elL1) elL1.textContent = d.l1;
     if (elL2) elL2.textContent = d.l2;

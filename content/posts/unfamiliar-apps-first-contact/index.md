@@ -16,6 +16,8 @@ To find out what our verifier actually catches on software it hasn't met, we ran
 
 Every aggregate count and file hash from this study is published on [our proof ledger](https://openadapt.ai/proof). We're sharing the full breakdown here, including the delayed fault that slipped past the check and the noisy timestamp columns that tripped way too many false stops on clean writes.
 
+{{< study-figure >}}
+
 ## Freezing the engine and generating data packs in 10 to 17 minutes
 
 Our generality rule forbids naming a target application inside runtime code. Everything the verifier knows about an app's schema and expected write effects has to live in a declarative data pack generated from machine-readable specs and database probes.
@@ -64,4 +66,4 @@ To test delayed rechecks and non-blocking deployment on live software, we also r
 
 On `Dolibarr 21.0.4`, two of the 8 injected harms edited another customer record 5 seconds after the initial check passed, and the delayed recheck window caught both of them while confirming 5 of 5 clean creates. On `Medplum 5.2.8`, the 4 flagged runs in the `Claude Sonnet 5.5` row were cases where the fault proxy first saved the record under the wrong patient or slot and Claude repaired it with a follow-up `PUT`; the record was temporarily wrong, so flagging it for human review was the right call. Across both apps, shadow mode's read-only credentials (`SELECT`-only in MariaDB) produced 0 unwanted writes in the audit trail, and machine setup on Medplum took 76.5 seconds and 3 operator decisions.
 
-If you're putting an agent in front of an internal ERP or clinical system, don't trust a verifier that was hand-tuned after seeing the answers. Inspect the full per-test breakdown on [our proof page](https://openadapt.ai/proof), or run a bounded 1-week shadow audit on your own staging software through [our Proof Pilot](https://openadapt.ai/pilot).
+If you're putting an agent in front of an internal ERP or clinical system, don't trust a verifier that was hand-tuned after seeing the answers. Inspect the full per-test breakdown on [our proof page](https://openadapt.ai/proof), or [configure an Independent Acceptance Test](https://openadapt.ai/pilot) to compare one candidate with staff over two weeks or two candidates over four weeks. Leave patient and customer details out of your request.

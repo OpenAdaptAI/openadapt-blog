@@ -31,6 +31,12 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+  // Only fixed action names. Never pass task details or reader-entered text.
+  const actions = ["study_open", "study_result_inspect", "quickstart_copy",
+    "wrap_guide_open", "newsletter_click", "acceptance_test_click"];
+  window.oaTrack = function (name) {
+    if (actions.includes(name)) gtag("event", name);
+  };
   var script = document.createElement("script");
   script.async = true;
   script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent({{ . }});

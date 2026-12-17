@@ -3,11 +3,11 @@
 <div class="oa-plate-audit" id="oa-plate-audit" data-audit-state="all">
   <div class="oa-article-plate__bar">
     <span class="oa-mono-tag">Bad saves that pass at each check level</span>
-    <div class="oa-plate-switches" role="tablist" aria-label="Select write-audit verification tier">
-      <button type="button" class="oa-plate-btn is-active" role="tab" aria-selected="true" data-wa-tier="all" data-wa-tilt="-5.5" data-wa-readout="ALL TIERS · MEDPLUM 5.2.8: 28/111 &amp; 33/111 MISREPORTS" data-wa-caption="A naive success rate weighs finished runs equally, mixing verified saves with phantom writes. Checking at Tiers 0, 2, and 3 sorts runs into four outcomes.">All Tiers</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-wa-tier="t0" data-wa-tilt="-7.5" data-wa-readout="TIER 0 · SCREEN BANNER · 54/72 BAD SAVES PASSED (75.0%)" data-wa-caption="Tier 0 (Screen Banner): Trusts the UI toast or spinner. In our 90-run fault study, 54 of 72 bad saves were counted as successes (Silent Bad Save).">Tier 0 · Banner (54/72)</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-wa-tier="t2" data-wa-tilt="-1.8" data-wa-readout="TIER 2 · SINGLE RECORD READ · 9/72 BAD SAVES PASSED (12.5%)" data-wa-caption="Tier 2 (API / Record Read): Queries the target record by ID over a separate route, catching 63 of 72 bad saves. Only 9 side-effect writes to an unread billing table escaped.">Tier 2 · Record Read (9/72)</button>
-      <button type="button" class="oa-plate-btn" role="tab" aria-selected="false" data-wa-tier="t3" data-wa-tilt="0" data-wa-readout="TIER 3 · FULL TABLE AUDIT · 0/72 BAD SAVES PASSED (0.0%)" data-wa-caption="Tier 3 (System-of-Record Audit): Compares every database table before and after the write, passing 0 of 72 bad saves while holding 9 lost-reply timeouts safely for human review.">Tier 3 · All Tables (0/72)</button>
+    <div class="oa-plate-switches" role="group" aria-label="Select write-audit verification tier">
+      <button type="button" class="oa-plate-btn is-active" aria-pressed="true" data-wa-tier="all" data-wa-tilt="-5.5" data-wa-readout="ALL TIERS · MEDPLUM 5.2.8: 28/111 &amp; 33/111 MISREPORTS" data-wa-caption="A naive success rate weighs finished runs equally, mixing verified saves with phantom writes. Checking at Tiers 0, 2, and 3 sorts runs into four outcomes.">All Tiers</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-wa-tier="t0" data-wa-tilt="-7.5" data-wa-readout="TIER 0 · SCREEN BANNER · 54/72 BAD SAVES PASSED (75.0%)" data-wa-caption="Tier 0 (Screen Banner): Trusts the UI toast or spinner. In our 90-run fault study, 54 of 72 bad saves were counted as successes (Silent Bad Save).">Tier 0 · Banner (54/72)</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-wa-tier="t2" data-wa-tilt="-1.8" data-wa-readout="TIER 2 · SINGLE RECORD READ · 9/72 BAD SAVES PASSED (12.5%)" data-wa-caption="Tier 2 (API / Record Read): Queries the target record by ID over a separate route, catching 63 of 72 bad saves. Only 9 side-effect writes to an unread billing table escaped.">Tier 2 · Record Read (9/72)</button>
+      <button type="button" class="oa-plate-btn" aria-pressed="false" data-wa-tier="t3" data-wa-tilt="0" data-wa-readout="TIER 3 · FULL TABLE AUDIT · 0/72 BAD SAVES PASSED (0.0%)" data-wa-caption="Tier 3 (System-of-Record Audit): Compares every database table before and after the write, passing 0 of 72 bad saves while holding 9 lost-reply timeouts safely for human review.">Tier 3 · All Tables (0/72)</button>
     </div>
   </div>
 
@@ -284,8 +284,8 @@
     </g>
   </svg>
 
-  <div class="oa-observatory__placard">
-    <p class="oa-observatory__caption" id="oa-wa-caption">
+  <div class="oa-article-plate__placard" aria-live="polite">
+    <p class="oa-article-plate__caption" id="oa-wa-caption">
       A naive success rate weighs finished runs equally, mixing verified saves with phantom writes. Checking at Tiers 0, 2, and 3 sorts runs into four outcomes.
     </p>
   </div>
@@ -322,7 +322,7 @@
       btns.forEach(function (b) {
         var active = b === btn;
         b.classList.toggle("is-active", active);
-        b.setAttribute("aria-selected", active ? "true" : "false");
+        b.setAttribute("aria-pressed", active ? "true" : "false");
       });
 
       if (beam) beam.setAttribute("transform", "translate(276, 122) rotate(" + tilt + ")");

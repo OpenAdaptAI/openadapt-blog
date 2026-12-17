@@ -15,6 +15,8 @@ Look at how your automation decides a run succeeded. If reaching the last step w
 
 A write audit pulls those runs out. You compare what each run saved with the record itself, and you report two numbers: the bad saves that got through, and the good saves your automation stopped anyway. It's the same method whether the work is done by an RPA bot, an AI agent, or a person following a checklist, and it needs only tools you already have.
 
+{{< study-figure >}}
+
 ## Sort every run into four outcomes
 
 Ask two questions about each run. What did it do to the record? And what did it tell you? The answers give four outcomes.

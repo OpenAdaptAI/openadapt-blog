@@ -18,6 +18,8 @@ A demo app with five tidy screens flatters any automation. [The 500th run](/post
 
 The agent did better on success. A computer-use agent, an AI model that chooses its clicks from screenshots, finished 10 of 10 runs of the 18-step charting task and spent about $0.55 a run on model fees. OpenAdapt's compiled replay, a program built from a recording of the task, finished 19 of 20 runs and made no model calls. It was also 1.8x faster at the median. On its one miss, the program clicked Save, saw that the screen didn't change as recorded, and stopped instead of reporting success.
 
+{{< study-figure >}}
+
 ## What we tested
 
 In the task, you log in as the demo admin, find a patient, open the chart, scroll to the Messages card, open Patient Messages, add a note, and save. Both sides worked only from screenshots, in a fresh browser for each run. They sent clicks and keystrokes at pixel positions and didn't use the page's HTML at run time.
@@ -98,7 +100,7 @@ Both studies judged results from the screen. A check that reads the saved record
 To try compiled replay and separate record verification on your own machine first, run the local quickstart with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-uvx --python 3.12 openadapt@latest quickstart --break-it
+uvx --python 3.12 openadapt@latest quickstart
 ```
 
 To rerun the full benchmark scripts from source, clone `openadapt-flow` with Python 3.12. Agent runs need an Anthropic API key and cost real money. Today's engine is newer than Flow 0.1.0, so expect your numbers to differ.

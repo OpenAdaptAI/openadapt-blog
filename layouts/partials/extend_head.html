@@ -1,9 +1,7 @@
 {{- /* Vector favicon for browsers that take one. PaperMod links the .ico and
        PNG sizes itself (hugo.toml [params.assets]). */ -}}
 <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | absURL }}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="{{ "fonts/InterTight-Variable.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
 {{- /* PaperMod calls this hook from its head.html. Emits FAQPage JSON-LD
        when a page sets front matter like:
          faq:
@@ -24,3 +22,13 @@
 </script>
 {{- end }}
 {{- end }}
+<noscript>
+  <style>
+    .oa-index-controls, .oa-menu-toggle { display: none !important; }
+    @media (max-width: 62rem) {
+      .oa-brand-header { position: static; }
+      .oa-nav { flex-direction: column; padding-block: 1rem; }
+      .oa-nav .oa-links { display: grid; position: static; }
+    }
+  </style>
+</noscript>

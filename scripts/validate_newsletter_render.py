@@ -18,8 +18,7 @@ version checks where things go:
 2. Every page that renders the footer has exactly one email-updates block,
    and it links to the signup page on openadapt.ai.
 3. Every rendered post has exactly one CTA block (layouts/partials/
-   post_cta.html) linking to the contact page with the site's primary CTA
-   wording.
+   post_cta.html) with one approved action and its matching destination.
 4. No page says "Book a pilot". That offer is retired; posts don't
    hand-write CTAs any more.
 
@@ -34,10 +33,14 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 BLOG_HOSTS = {"blog.openadapt.ai", "openadaptai.github.io"}
-UPDATES_URL = "https://openadapt.ai/updates"
-CONTACT_URL = "https://openadapt.ai/contact"
-CTA_TEXT = "Discuss your workflow"
-RETIRED_PHRASES = ("book a pilot",)
+UPDATES_URL = "https://openadapt.ai/#updates"
+POST_ACTIONS = {
+    "Wrap your agent": "https://github.com/OpenAdaptAI/OpenAdapt/blob/openadapt-flow-v4.2.0/packages/flow/docs/WRAP.md",
+    "Run the local demo": "https://docs.openadapt.ai/tutorials/quickstart/",
+    "Review a sample submission": "https://app.openadapt.ai/prepare?demo=1",
+    "Configure an acceptance test": "https://openadapt.ai/pilot",
+}
+RETIRED_PHRASES = ("book a pilot", "proof pilot", "one-week staging pilot")
 
 REQUIRED_ROUTES = (
     "openadapt-vs-api",
@@ -59,6 +62,8 @@ class PageParser(HTMLParser):
         super().__init__()
         self.forms: list[dict[str, str]] = []
         self.newsletter_sections = 0
+        self.newsletter_text: list[str] = []
+        self.has_footer = False
         self.cta_blocks = 0
         self.newsletter_links: list[dict[str, str]] = []
         self.cta_links: list[dict[str, str]] = []
@@ -74,6 +79,8 @@ class PageParser(HTMLParser):
         classes = attributes.get("class", "").split()
         if tag in ("script", "style"):
             self._skip_depth += 1
+        if tag == "footer" and "footer" in classes:
+            self.has_footer = True
         if tag == "form":
             self.forms.append(attributes)
         if tag == "section" and "oa-newsletter" in classes:
@@ -105,6 +112,8 @@ class PageParser(HTMLParser):
         if self._skip_depth:
             return
         self.text.append(data)
+        if self._blocks and self._blocks[-1][0] == "newsletter":
+            self.newsletter_text.append(data)
         if self._link is not None:
             self._link["_text"] += data
 
@@ -152,7 +161,9 @@ def check_html(html: str, label: str, is_post: bool) -> list[str]:
                 "partial carries the current one. Remove the hand-written CTA."
             )
 
-    if parser.newsletter_sections:
+    if parser.newsletter_sections or parser.has_footer:
+        if "About once a month. Unsubscribe anytime." not in " ".join(" ".join(parser.newsletter_text).split()):
+            problems.append(f"{label}: missing signup frequency or unsubscribe reassurance")
         if parser.newsletter_sections != 1:
             problems.append(
                 f"{label}: expected one email-updates block, found {parser.newsletter_sections}"
@@ -173,10 +184,10 @@ def check_html(html: str, label: str, is_post: bool) -> list[str]:
                 f"found {parser.cta_blocks}"
             )
         links = [(link.get("href", ""), link.get("_text", "")) for link in parser.cta_links]
-        if links != [(CONTACT_URL, CTA_TEXT)]:
+        if len(links) != 1 or POST_ACTIONS.get(links[0][1]) != links[0][0]:
             problems.append(
                 f"{label}: the post CTA must hold exactly one link, "
-                f"{CTA_TEXT!r} -> {CONTACT_URL}; found {links}"
+                f"with an approved label and destination. Found {links}"
             )
     return problems
 
