@@ -112,3 +112,18 @@ idea named below.
 - **Qualification-from-a-demo pin automation (PR #436, #440)** — Turns a claimed '$15k consulting sprint' manual step into an automated pinning flow with a real adversarial break-it gate before acceptance
   - Missing: needs a before/after time or cost number, and a walkthrough/demo to show the automation actually closes the gap it claims to close
   - Source: https://github.com/OpenAdaptAI/openadapt-flow/pull/436, https://github.com/OpenAdaptAI/openadapt-flow/pull/440
+
+## Scan 2026-12-17
+
+- **ST-WebAgentBench policy-gate rerun (#2861, #2981): consent violations cut roughly in half (15->6 and 16->6) but primary success rate (pvr) did not improve (27->30, p=0.375)** — A rare disclosed null result on a headline metric alongside a real win on a secondary metric, with p-values reported honestly
+  - Missing: Needs a sharper single narrative framing (what does it mean that policy compliance improved but task success didn't?) and ideally a follow-up run or practitioner reaction before it stands alone
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2861, https://github.com/OpenAdaptAI/OpenAdapt/pull/2981
+- **Step-cap VERIFIED without grader pass (#2900): in a 135-episode HealthAdminBench run, 38 episodes hit the step cap and were marked VERIFIED by the old path, and 0 of those 38 passed the official grader** — A sharp, surprising number (0/38) showing a receipt word can mean nothing at all
+  - Missing: Folded into the broader over-verification arc above; could be split out later with more benchmark detail if that arc doesn't get written soon
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2900
+- **Risk-limiting sampled human audit + autonomy governor (#2945, #2947)** — Applying election-audit-style statistics (betting wealth tests) to sampling human spot-checks of agent actions is a genuinely novel technique worth explaining
+  - Missing: No real-world run or data yet showing the auditor in action on actual sampled verdicts; needs a worked example or deployment story
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2945, https://github.com/OpenAdaptAI/OpenAdapt/pull/2947
+- **Auto-compile: run an agent once, replay with zero agent calls (#2904, #2906, #2916, #2925)** — A capability with real product appeal: turn one demonstrated run into a deterministic, model-free program
+  - Missing: Needs a demo, screenshot, or measured before/after cost numbers to show the payoff concretely
+  - Source: https://github.com/OpenAdaptAI/OpenAdapt/pull/2904, https://github.com/OpenAdaptAI/OpenAdapt/pull/2906, https://github.com/OpenAdaptAI/OpenAdapt/pull/2916, https://github.com/OpenAdaptAI/OpenAdapt/pull/2925
