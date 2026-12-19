@@ -31,6 +31,76 @@
   ],
   "figures": [
     {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "20%",
+      "kind": "exempt",
+      "reason": "Hypothetical success probability. Five independent misses have probability (1 - 0.20)^5 = 0.32768.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "39.0%",
+      "kind": "exempt",
+      "reason": "OSWorld-Verified success rate for OpenCUA-72B at 15 steps, checked against https://huggingface.co/xlangai/OpenCUA-72B#online-agent-evaluation.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "31.2%",
+      "kind": "exempt",
+      "reason": "OSWorld-Verified success rate for Claude 4 Sonnet at 15 steps, checked against https://huggingface.co/xlangai/OpenCUA-72B#online-agent-evaluation.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "44.9%",
+      "kind": "exempt",
+      "reason": "OSWorld-Verified success rate for OpenCUA-72B at 50 steps, checked against https://huggingface.co/xlangai/OpenCUA-72B#online-agent-evaluation.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "43.9%",
+      "kind": "exempt",
+      "reason": "OSWorld-Verified success rate for Claude 4 Sonnet at 50 steps, checked against https://huggingface.co/xlangai/OpenCUA-72B#online-agent-evaluation.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "$64000",
+      "kind": "exempt",
+      "reason": "Monthly labor estimate for 10,000 submissions. Intake ($18,000), reruns ($30,000), escalations ($10,000), audits ($1,875) and template review ($4,500) total $64,375 before rounding.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "$1200",
+      "kind": "exempt",
+      "reason": "Monthly compute estimate for 10,000 submissions. Screening, checks and 25,000 attempts cost $1,208.61 before rounding at the assumed rates.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "$45",
+      "kind": "exempt",
+      "reason": "Assumed hourly cost of an independent reviewer in the monthly estimate.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "$30000",
+      "kind": "exempt",
+      "reason": "Additional monthly review cost for 5,000 accepted tasks at 8 extra minutes per task and $45 per hour.",
+      "reviewed": "2026-12-19"
+    },
+    {
+      "file": "content/posts/open-skill-commons/index.md",
+      "token": "10%",
+      "kind": "exempt",
+      "reason": "Planned share of recurring service revenue for public work, as described at https://openadapt.ai/common#funding. This is a budget assumption.",
+      "reviewed": "2026-12-19"
+    },
+    {
       "file": "content/posts/sixty-web-app-upgrades/index.md",
       "token": "42 of 60",
       "kind": "ratio",
